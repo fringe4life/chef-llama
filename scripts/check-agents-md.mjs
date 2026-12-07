@@ -93,7 +93,7 @@ async function main() {
 	}
 
 	const listed = listedDocsPaths(rootText);
-	for (const path of [...listed].sort()) {
+	for (const path of [...listed].sort((a, b) => a.localeCompare(b))) {
 		try {
 			await stat(join(ROOT, path));
 		} catch {
