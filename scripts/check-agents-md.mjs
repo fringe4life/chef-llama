@@ -3,6 +3,7 @@
  * Guardrail for AGENTS.md size, line length, and docs topic index.
  * No dependencies. Exit 1 with clear messages on violation.
  */
+import { execFileSync } from "node:child_process";
 import { readdir, readFile, stat } from "node:fs/promises";
 import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,6 +13,79 @@ const ROOT_AGENTS_MAX = 30;
 const NESTED_AGENTS_MAX = 40;
 const LINE_MAX = 120;
 const errors = [];
+// --staged (pre-commit): read AGENTS.md and docs from the Git index, not the working tree.
+const STAGED = process.argv.includes("--staged");
+
+function git(args) {
+	return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+}
+
+/** Map of repo-relative path -> Git mode for every file in the index. */
+function indexEntries() {
+	const map = new Map();
+	for (const record of git(["ls-files", "-s", "-z"]).split("\0")) {
+		if (!record) continue;
+		const tab = record.indexOf("\t");
+		const mode = record.slice(0, record.indexOf(" "));
+		map.set(record.slice(tab + 1), mode);
+	}
+	return map;
+}
+
+const INDEX = STAGED ? indexEntries() : null;
+
+function isRegularMode(mode) {
+	return mode === "100644" || mode === "100755";
+}
+
+/** "file" | "dir" | "other" | "missing" for a repo-relative path. */
+async function pathKind(rel) {
+	if (STAGED) {
+		if (INDEX.has(rel)) return isRegularMode(INDEX.get(rel)) ? "file" : "other";
+		const prefix = `${rel}/`;
+		for (const path of INDEX.keys()) if (path.startsWith(prefix)) return "dir";
+		return "missing";
+	}
+	try {
+		const s = await stat(join(ROOT, rel));
+		return s.isFile() ? "file" : s.isDirectory() ? "dir" : "other";
+	} catch {
+		return "missing";
+	}
+}
+
+async function readText(rel) {
+	if (STAGED) return git(["show", `:${rel}`]);
+	return readFile(join(ROOT, rel), "utf8");
+}
+
+/** Markdown files (repo-relative) under docs/, recursively. */
+async function listDocsMarkdown() {
+	const out = [];
+	if (STAGED) {
+		for (const [path, mode] of INDEX) {
+			if (path.startsWith("docs/") && path.endsWith(".md") && isRegularMode(mode)) out.push(path);
+		}
+		return out.sort();
+	}
+	async function walk(dir, rel) {
+		let entries = [];
+		try {
+			entries = await readdir(dir, { withFileTypes: true });
+		} catch {
+			return false;
+		}
+		for (const entry of entries) {
+			const childRel = `${rel}/${entry.name}`;
+			if (entry.isDirectory()) await walk(join(dir, entry.name), childRel);
+			else if (entry.isFile() && entry.name.endsWith(".md")) out.push(childRel);
+		}
+		return true;
+	}
+	const ok = await walk(join(ROOT, "docs"), "docs");
+	if (!ok) return null;
+	return out.sort();
+}
 
 function physicalLines(text) {
 	if (text.length === 0) return [];
@@ -29,8 +103,26 @@ function listedDocsPaths(agentsText) {
 	return paths;
 }
 
+/** True when a real (not fenced-code) line is a `## Decided` heading. */
 function hasDecidedHeading(text) {
-	return /^## Decided(?:\s|$)/m.test(text);
+	let fence = null;
+	for (const line of text.split("\n")) {
+		const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+		if (marker) {
+			const run = marker[1];
+			if (fence === null) {
+				// A backtick fence's info string may not contain backticks.
+				if (!(run[0] === "`" && marker[2].includes("`"))) {
+					fence = { char: run[0], length: run.length };
+				}
+			} else if (run[0] === fence.char && run.length >= fence.length && marker[2].trim() === "") {
+				fence = null;
+			}
+			continue;
+		}
+		if (fence === null && /^## Decided(?:\s|$)/.test(line)) return true;
+	}
+	return false;
 }
 
 async function collectAgentsFiles(dir) {
@@ -50,21 +142,19 @@ async function collectAgentsFiles(dir) {
 
 async function main() {
 	const rootAgentsPath = join(ROOT, "AGENTS.md");
-	let rootStat;
-	try {
-		rootStat = await stat(rootAgentsPath);
-	} catch {
-		errors.push("root AGENTS.md is missing");
+	const rootKind = await pathKind("AGENTS.md");
+	if (rootKind === "missing") {
+		errors.push(`root AGENTS.md is missing${STAGED ? " from the Git index" : ""}`);
 		printAndExit();
 		return;
 	}
-	if (!rootStat.isFile()) {
+	if (rootKind !== "file") {
 		errors.push("root AGENTS.md is not a file");
 		printAndExit();
 		return;
 	}
 
-	const rootText = await readFile(rootAgentsPath, "utf8");
+	const rootText = await readText("AGENTS.md");
 	const rootLines = physicalLines(rootText);
 	if (rootLines.length > ROOT_AGENTS_MAX) {
 		errors.push(
@@ -75,7 +165,12 @@ async function main() {
 	const agentsFiles = await collectAgentsFiles(ROOT);
 	for (const file of agentsFiles) {
 		const rel = relative(ROOT, file) || "AGENTS.md";
-		const text = file === rootAgentsPath ? rootText : await readFile(file, "utf8");
+		const text =
+			file === rootAgentsPath
+				? rootText
+				: STAGED && INDEX.has(rel)
+					? await readText(rel)
+					: await readFile(file, "utf8");
 		const lines = physicalLines(text);
 		const isRoot = rel === "AGENTS.md";
 		if (!isRoot && lines.length > NESTED_AGENTS_MAX) {
@@ -94,27 +189,23 @@ async function main() {
 
 	const listed = listedDocsPaths(rootText);
 	for (const path of [...listed].sort((a, b) => a.localeCompare(b))) {
-		try {
-			await stat(join(ROOT, path));
-		} catch {
+		const kind = await pathKind(path);
+		if (kind === "missing") {
 			errors.push(`AGENTS.md lists ${path}, but that file does not exist`);
+		} else if (kind !== "file") {
+			errors.push(`AGENTS.md lists ${path}, but that path is not a regular file`);
 		}
 	}
 
-	const docsDir = join(ROOT, "docs");
-	let docsEntries = [];
-	try {
-		docsEntries = await readdir(docsDir, { withFileTypes: true });
-	} catch {
+	const docsFiles = await listDocsMarkdown();
+	if (docsFiles === null) {
 		errors.push("docs/ directory is missing");
 		printAndExit();
 		return;
 	}
 
-	for (const entry of docsEntries) {
-		if (!entry.isFile() || !entry.name.endsWith(".md")) continue;
-		const rel = `docs/${entry.name}`;
-		const text = await readFile(join(docsDir, entry.name), "utf8");
+	for (const rel of docsFiles) {
+		const text = await readText(rel);
 		if (hasDecidedHeading(text) && !listed.has(rel)) {
 			errors.push(
 				`${rel} has a ## Decided heading but is not listed in AGENTS.md`,

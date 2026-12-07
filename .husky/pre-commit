@@ -1,2 +1,2 @@
-bunx lint-staged
+bun scripts/check-agents-md.mjs --staged
 bun run test
