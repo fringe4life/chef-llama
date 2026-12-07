@@ -64,7 +64,7 @@
 - **No weekly Popular snapshot cron in v1.** Recent is a live (short-cached) query. Counted Popular ingredients (KV `POPULAR`, weekly rebuild, `sitemap-popular.xml`) are **v2** — see [v2.md](./v2.md). No cron ping of `/` to keep it warm. Query strings on `/recent` redirect to the clean URL.
 
 ### Kit 3.2 param matchers
-- A single `src/params.ts` using `defineParams` from `@sveltejs/kit/params`, with Valibot schemas from `#lib/schemas/*` and the brands `RecipeSlug` and `Ulid`. Matchers run on the server **and** in the browser, so they never import `#lib/server/*`. A matcher miss is a 404 before load (no-store via the hook). No `src/id-patterns.ts`.
+- A single `src/params.ts` using `defineParams` from `@sveltejs/kit/params`, with Valibot schemas from `#lib/schemas/*` and the brands `RecipeSlug` and `Ulid`. Matchers run on the server **and** in the browser, so they never import `#lib/server/*`. A matcher miss is a 404 before load (no-store via the hook). No `src/id-patterns.ts`. Mirrors dollar-holler `src/params.ts` + `#lib/schemas/cursor-id.ts`.
 
 ### SEO, robots.txt, sitemaps and llms.txt
 - Indexing, head tags, Open Graph, the sitemaps, `robots.txt`, `llms.txt` and AI-crawler rules live in [seo.md](./seo.md).

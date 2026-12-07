@@ -3,11 +3,19 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "prepare": "husky",
     "test": "vitest run",
+    "check:agents": "bun scripts/check-agents-md.mjs",
     "ingredients:generate": "node scripts/generate-nz-pantry.mjs",
     "ingredients:validate": "node scripts/validate-nz-pantry.mjs"
   },
+  "lint-staged": {
+    "AGENTS.md": "bun scripts/check-agents-md.mjs",
+    "docs/**/*.md": "bun scripts/check-agents-md.mjs"
+  },
   "devDependencies": {
+    "husky": "9.1.7",
+    "lint-staged": "17.7.0",
     "vitest": "4.0.8"
   }
 }
