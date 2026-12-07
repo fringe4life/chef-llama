@@ -16,8 +16,15 @@ const errors = [];
 // --staged (pre-commit): read AGENTS.md and docs from the Git index, not the working tree.
 const STAGED = process.argv.includes("--staged");
 
+const GIT_BIN = "/usr/bin/git";
+
 function git(args) {
-	return execFileSync("git", args, { cwd: ROOT, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+	return execFileSync(GIT_BIN, args, {
+		cwd: ROOT,
+		encoding: "utf8",
+		stdio: ["ignore", "pipe", "pipe"],
+		env: { PATH: "/usr/bin:/bin", HOME: process.env.HOME ?? "" },
+	});
 }
 
 /** Map of repo-relative path -> Git mode for every file in the index. */
@@ -66,7 +73,7 @@ async function listDocsMarkdown() {
 		for (const [path, mode] of INDEX) {
 			if (path.startsWith("docs/") && path.endsWith(".md") && isRegularMode(mode)) out.push(path);
 		}
-		return out.sort();
+		return out.sort((a, b) => a.localeCompare(b));
 	}
 	async function walk(dir, rel) {
 		let entries = [];
@@ -84,7 +91,7 @@ async function listDocsMarkdown() {
 	}
 	const ok = await walk(join(ROOT, "docs"), "docs");
 	if (!ok) return null;
-	return out.sort();
+	return out.sort((a, b) => a.localeCompare(b));
 }
 
 function physicalLines(text) {
@@ -103,24 +110,41 @@ function listedDocsPaths(agentsText) {
 	return paths;
 }
 
+/** Parse an opening/closing fence marker; null if the line is not a fence. */
+function fenceMarker(line) {
+	let i = 0;
+	while (i < 3 && line[i] === " ") i += 1;
+	const ch = line[i];
+	if (ch !== "`" && ch !== "~") return null;
+	let j = i;
+	while (line[j] === ch) j += 1;
+	if (j - i < 3) return null;
+	return { char: ch, length: j - i, info: line.slice(j) };
+}
+
 /** True when a real (not fenced-code) line is a `## Decided` heading. */
 function hasDecidedHeading(text) {
 	let fence = null;
 	for (const line of text.split("\n")) {
-		const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+		const marker = fenceMarker(line);
 		if (marker) {
-			const run = marker[1];
 			if (fence === null) {
 				// A backtick fence's info string may not contain backticks.
-				if (!(run[0] === "`" && marker[2].includes("`"))) {
-					fence = { char: run[0], length: run.length };
+				if (!(marker.char === "`" && marker.info.includes("`"))) {
+					fence = { char: marker.char, length: marker.length };
 				}
-			} else if (run[0] === fence.char && run.length >= fence.length && marker[2].trim() === "") {
+			} else if (
+				marker.char === fence.char &&
+				marker.length >= fence.length &&
+				marker.info.trim() === ""
+			) {
 				fence = null;
 			}
 			continue;
 		}
-		if (fence === null && /^## Decided(?:\s|$)/.test(line)) return true;
+		if (fence === null && line.startsWith("## Decided") && (line.length === 11 || line[11] === " ")) {
+			return true;
+		}
 	}
 	return false;
 }
