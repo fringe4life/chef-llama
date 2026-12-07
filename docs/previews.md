@@ -25,7 +25,7 @@
   - `disableSignUp` on previews.
   - Host-only cookies, never `crossSubDomainCookies`.
   - `baseURL` and `trustedOrigins` are set to the exact stage origin (`https://pr-{n}.preview.chefllama.nz`). No wildcard, and never `advanced.disableOriginCheck`.
-  - OAuth is **off** on previews. Cloudflare Access stays in front of `*.preview.chefllama.nz`; the bot uses the planned Access service token.
+  - OAuth is **off** on previews. Cloudflare Access stays in front of `*.preview.chefllama.nz`; the bot uses one Access **service token per consumer class** (CI, Critiquito, Grok bots).
   - The OTP secret is rotated on the same cadence as the Access token. The fixture is re-seeded on every preview deploy, with a diet and allergy profile so Generate works.
   - The OTP and session cookies never go in PR comments or logs.
   - Preview sessions never share the production `BETTER_AUTH_SECRET`.
@@ -34,11 +34,13 @@
 ### Workers AI on previews
 - Previews call **real Workers AI** for now (~8 neurons per generate is acceptable). A stub or credit-limited QA token is a v2 question.
 
+### `APP_ENV`
+- `APP_ENV = dev | preview | prod` via SvelteKit 3 `defineEnvVars` (`$app/env/private`), set at **build** time. Do not overload `NODE_ENV`. `$env/*` and `$app/environment` are deprecated in Kit 3. Bindings come only from `platform.env`. Preview login's OTP guardrail requires `APP_ENV=preview` (see above).
+
 
 ## Open
 
 ### Proposed (not yet ruled on)
-- `APP_ENV = dev | preview | prod` via SvelteKit 3 `defineEnvVars` (`$app/env/private`), set at **build** time. Do not overload `NODE_ENV`. `$env/*` and `$app/environment` are deprecated in Kit 3. Bindings come only from `platform.env`.
 - Scope classification: `classify-preview-scope.mjs` path heuristic, overridable by labels `preview:ui` / `preview:backend` / `preview:both` / `preview:skip`.
 - Media: screenshots at 390×844, 768×1024 and 1280×720, plus one short primary-flow clip when interaction matters.
 - `Cloudflare.state()` as the CI state store. Workers Builds unused. (Alchemy is pinned to an exact version picked when coding starts, like every dependency; see [ci.md](./ci.md#dependencies).)
