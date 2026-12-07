@@ -13,8 +13,10 @@ const ROOT_AGENTS_MAX = 30;
 const NESTED_AGENTS_MAX = 40;
 const LINE_MAX = 120;
 const errors = [];
+// Flag args only; lint-staged may append staged filenames — ignore those.
+const FLAGS = process.argv.slice(2).filter((arg) => arg.startsWith("-"));
 // --staged (pre-commit): read AGENTS.md and docs from the Git index, not the working tree.
-const STAGED = process.argv.includes("--staged");
+const STAGED = FLAGS.includes("--staged");
 
 const GIT_BIN = "/usr/bin/git";
 
@@ -142,7 +144,11 @@ function hasDecidedHeading(text) {
 			}
 			continue;
 		}
-		if (fence === null && line.startsWith("## Decided") && (line.length === 11 || line[11] === " ")) {
+		if (
+			fence === null &&
+			line.startsWith("## Decided") &&
+			(line.length === "## Decided".length || line["## Decided".length] === " ")
+		) {
 			return true;
 		}
 	}
