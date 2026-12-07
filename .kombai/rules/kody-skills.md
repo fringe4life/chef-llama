@@ -1,0 +1,32 @@
+# Kody-stored skills for Chef Llama
+
+Some agent skills for this repo are stored in private Kody packages, not in this repo.
+All `@fringe4life` packages stay private. Never publish them to the Kody community.
+
+## Cursor agents (Kody connector available)
+
+Load a skill with the Kody `search` tool, passing the exact entity:
+
+- `chef-llama-feature`: any feature, or code under `src/features`.
+  `search({ entity: "package:chef-llama-feature#skills/chef-llama-feature/SKILL.md" })`
+- `see-pr-through`: driving a PR through CI and reviews (never merges unless Coinnich asked).
+  `search({ entity: "package:see-pr-through#skills/see-pr-through/SKILL.md" })`
+
+## Fallback when Kody is not available (Kombai and others)
+
+Kombai loads this file automatically as a Project Rule. Use these short summaries instead.
+
+### chef-llama-feature (summary)
+- Feature code lives in `src/features/<kebab-name>/`. Sibling features never import each other;
+  shared code goes in `src/shared/` or `src/lib/`. No empty folders, no v2 placeholders.
+- Valibot schemas live in `src/lib/schemas/*` (`#lib/schemas/*`). `#lib/server/*` is server-only.
+- All CSS is StyleX plus `src/lib/theme/tokens.css`. Typography is a closed set of 14 variants;
+  weights are 400 and 700 only. No raw colours, lengths or z-index.
+- Workers Cache is on; the default is `private, no-store`. Cache only through `publicCache(...)`.
+- Use bun and exact dependency versions. Decisions live in the `docs/` topic files, written inline.
+
+### see-pr-through (summary)
+- Watches a PR through inbound GitHub webhooks. Never poll GitHub, never post PR comments.
+- Merge only if `userAskedToMerge` is true, which means Coinnich explicitly asked. Otherwise wait.
+
+The `docs/` topic files stay the source of truth for decisions; these summaries only point to skills.

@@ -183,8 +183,9 @@ Its diff-only default also suits agent PRs (noise only on new code).
 **No "deslop" agent skill.** An agent skill that cleans up AI-style code after the fact is not needed: ESLint does that job on every run (slop plus `chef/no-unapproved-comments`, `chef/no-raw-fetch`, the `$effect` ban, the StyleX rules and the rest), in the editor, in the Cursor hooks, at pre-commit and in CI. A skill is a prompt and can be skipped; a lint rule cannot. (The upstream `deslop` skill is also no longer in Matt Pocock's skills repo.) See [skills.md](./skills.md).
 
 ### Pre-commit: husky + lint-staged
-- **husky** (v9) installs the Git hook; **lint-staged** runs ESLint on staged files only. Both are exact-pinned dev dependencies; `package.json` has `"prepare": "husky"`, so `bun install` sets the hook up locally.
-- While the codebase is small, pre-commit also runs whole-project unit tests and `svelte-check --tsgo`, and `bun dedupe --check`, so failures are caught before GitHub Actions (the free allowance is 3,000 minutes/month once the repo is private; hooks can be skipped, so CI is still the gate and still runs everything).
+- **husky** (v9) installs the Git hook; **lint-staged** is an exact-pinned dev dependency (keep it in `package.json` / `bun.lock`). `package.json` has `"prepare": "husky"`, so `bun install` sets the hook up locally.
+- **AGENTS.md index guard:** `bun scripts/check-agents-md.mjs` (also `bun run check:agents`). No deps. Fails when root `AGENTS.md` exceeds 30 physical lines, any nested `AGENTS.md` exceeds 40, any line exceeds 120 chars, a listed `docs/*.md` path is missing or not a regular file, or a `docs/**/*.md` with a real (not fenced) `## Decided` heading is not listed. `--staged` reads AGENTS.md and docs from the Git index (not the working tree), so a broken working tree cannot fail a commit whose staged state is good. Non-flag argv (filenames lint-staged appends) are ignored.
+- While the codebase is small, pre-commit also runs whole-project unit tests and `svelte-check --tsgo`, and `bun dedupe --check`, so failures are caught before GitHub Actions (the free allowance is 3,000 minutes/month once the repo is private; hooks can be skipped, so CI is still the gate and still runs everything). Until the full ESLint stack lands, the minimal hook runs lint-staged, an unconditional staged agents check, then `bun run test`.
 - **`package.json` scripts and lint-staged:**
   ```json
   {
@@ -192,23 +193,25 @@ Its diff-only default also suits agent PRs (noise only on new code).
       "prepare": "husky",
       "lint": "eslint --cache --cache-location node_modules/.cache/eslint/ --max-warnings=0 .",
       "check": "svelte-kit sync && svelte-check --tsgo --tsconfig ./tsconfig.json --output machine",
+      "check:agents": "bun scripts/check-agents-md.mjs",
       "test": "vitest run"
     },
     "lint-staged": {
+      "AGENTS.md": "bun scripts/check-agents-md.mjs --staged",
+      "docs/**/*.md": "bun scripts/check-agents-md.mjs --staged",
       "*.{js,mjs,cjs,ts,mts,svelte}": "eslint --fix --cache --cache-location node_modules/.cache/eslint/ --max-warnings=0",
       "*.{md,json,css}": "eslint --fix --cache --cache-location node_modules/.cache/eslint/ --max-warnings=0 --no-warn-ignored"
     }
   }
   ```
-  `eslint --fix` uses the full merged config (slop included). Fixes are restaged automatically. `svelte-check` is **whole-project** (no per-staged-file mode). Use **TS ~6** for `--tsgo`, not `--tsgo-experimental-api` (see [ci.md](./ci.md#type-check)). Hooks and CI call **`bun run test`** (which runs Vitest); never bare `bun test` (that starts Bun's own runner). See [tests.md](./tests.md).
+  Until ESLint lands, only the AGENTS.md / `docs/**/*.md` lint-staged entries are active. The agents check needs no ESLint. `svelte-check` is **whole-project** (no per-staged-file mode). Use **TS ~6** for `--tsgo`, not `--tsgo-experimental-api` (see [ci.md](./ci.md#type-check)). Hooks and CI call **`bun run test`** (which runs Vitest); never bare `bun test` (that starts Bun's own runner). See [tests.md](./tests.md).
 - **`.husky/pre-commit`:**
   ```sh
   bunx lint-staged
-  bun dedupe --check
+  bun scripts/check-agents-md.mjs --staged
   bun run test
-  bun run check
   ```
-  Order is deliberate: autofix first, then the cheap lockfile check, then tests, then typecheck.
+  Order is deliberate: lint-staged runs the `--staged` agents check when `AGENTS.md` or `docs/**` is staged; then an **unconditional** `--staged` agents check catches deletions (lint-staged may skip when only deletions are staged); then tests. Until `check` / ESLint / `bun dedupe --check` exist in the tree, the minimal installed hook is those three steps.
 - **`.husky/pre-push`:**
   ```sh
   bun audit --audit-level=high
