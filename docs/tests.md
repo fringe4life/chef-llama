@@ -53,7 +53,7 @@
 
 | Zone | Adapter / tests |
 |---|---|
-| Auth / session | Better Auth **`AUTH_DB`** fixtures (opaque D1 sessions). Playwright via the seeded fixture user and the preview-only OTP. Vitest against `getSession`, **never** on public cached routes. |
+| Auth / session | Better Auth **`AUTH_DB`** fixtures (opaque D1 sessions). Playwright via the seeded fixture cook: preview-only OTP through `/sign-in`, or a CI-minted host-scoped cookie. Vitest against `getSession`, **never** on public cached routes. |
 | Cache | `publicCache` helper + default-deny hook, checked by the Playwright route contract. |
 | Route manifest | `routes.manifest.ts`: fail if a route is missing or stale. |
 | Synthetic check | `scripts/synthetic-check.mjs` |
@@ -68,13 +68,14 @@
 - Each custom `chef/*` rule ships with RuleTester cases (see [lint.md](./lint.md)).
 
 ### Previews
-- Preview click-through: seeded fixture user per `pr-{n}` stage; login via the test-only OTP (`APP_ENV=preview`) or a CI-minted session cookie (`context.addCookies`). `testUtils()` only in a CI/unit-test auth factory, never deployed. Screenshots at 390×844, 768×1024 and 1280×720 (see [previews.md](./previews.md)).
-- CI fails if the preview-only OTP symbol appears in the production bundle.
+- Preview click-through uses the **seeded fixture cook** on each `pr-{n}` stage (see [previews.md](./previews.md#preview-login)): sign in through the real `/sign-in` page with the preview-only fixed email OTP (`APP_ENV=preview` + Infisical secret + fixture email), or fall back to a CI-minted host-scoped session cookie for Playwright `storageState` (session row seeded in that preview's `AUTH_DB`). `testUtils()` only in a CI-side auth factory, never deployed.
+- CI fails if the preview-OTP code appears in the production bundle. OTP and session cookies never go in PR comments or logs.
+- Screenshots at 390×844, 768×1024 and 1280×720 (see [previews.md](./previews.md)).
+- Previews call **real Workers AI** for now (~8 neurons per generate). A stub or credit-limited QA token is a v2 question.
 
 ## Open
 
 ### Other open items
 - Whether the route contract should also run against production after deploy (the synthetic check already covers production).
 - Keep the < 2 s suite budget (fail > 5 s) for schema goldens?
-- Dummy user on previews: test OTP, minted cookie, or both.
 - Lighthouse / web-perf budgets: gate or informational?

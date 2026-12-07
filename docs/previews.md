@@ -15,18 +15,32 @@
 ### Not adding
 - Previews get torn down more often than the fortnightly sweep because of the **3-slot cap**, not cost (cost is negligible). The 7-day idle check is optional. **Do not add a `preview:live` label or an idle check yet.**
 
+### Preview login
+- Agents and QA sign in on each `pr-{n}` stage as a **seeded fixture cook**, through the real `/sign-in` page, with a **fixed email OTP** that only works on previews (Better Auth `emailOTP` `generateOTP` hook).
+- **Fallback:** a session cookie minted in CI — seed a session row in that preview's `AUTH_DB`, give the bot a host-scoped cookie for Playwright `storageState`. Better Auth `testUtils()` runs only in a CI-side factory, never in a deployed Worker.
+- Guardrails:
+  - The fixed code is returned only when the build flag `APP_ENV=preview`, the preview-only OTP secret (Infisical), and the fixture email all match.
+  - Each PR gets its own `AUTH_DB`; prod bindings are never attached; no fixture user in prod.
+  - CI fails if the preview-OTP code appears in the production bundle.
+  - `disableSignUp` on previews.
+  - Host-only cookies, never `crossSubDomainCookies`.
+  - `baseURL` and `trustedOrigins` are set to the exact stage origin (`https://pr-{n}.preview.chefllama.nz`). No wildcard, and never `advanced.disableOriginCheck`.
+  - OAuth is **off** on previews. Cloudflare Access stays in front of `*.preview.chefllama.nz`; the bot uses one Access **service token per consumer class** (CI, Critiquito, Grok bots).
+  - The OTP secret is rotated on the same cadence as the Access token. The fixture is re-seeded on every preview deploy, with a diet and allergy profile so Generate works.
+  - The OTP and session cookies never go in PR comments or logs.
+  - Preview sessions never share the production `BETTER_AUTH_SECRET`.
+- **Rejected:** magic link, anonymous plugin, admin impersonation, API key/bearer, Agent Auth, and a preview-only login endpoint.
+
+### Workers AI on previews
+- Previews call **real Workers AI** for now (~8 neurons per generate is acceptable). A stub or credit-limited QA token is a v2 question.
+
+### `APP_ENV`
+- `APP_ENV = dev | preview | prod` via SvelteKit 3 `defineEnvVars` (`$app/env/private`), set at **build** time. Do not overload `NODE_ENV`. `$env/*` and `$app/environment` are deprecated in Kit 3. Bindings come only from `platform.env`. Preview login's OTP guardrail requires `APP_ENV=preview` (see above).
+
 
 ## Open
 
 ### Proposed (not yet ruled on)
-- `APP_ENV = dev | preview | prod` via SvelteKit 3 `defineEnvVars` (`$app/env/private`), set at **build** time. Do not overload `NODE_ENV`. `$env/*` and `$app/environment` are deprecated in Kit 3. Bindings come only from `platform.env`.
-- Better Auth on previews:
-  - `allowedHosts` includes `*.preview.chefllama.nz` only when `APP_ENV=preview`. Production `allowedHosts` is `chefllama.nz` only.
-  - Cookies are host-only; never `crossSubDomainCookies` on `chefllama.nz` or `preview.chefllama.nz`.
-  - A seeded fixture user is reused per stage.
-  - The test-only OTP is guarded three ways: build-time `APP_ENV` guard + preview-only secret + fixed OTP only for the fixture. CI fails if the symbol appears in the prod bundle.
-  - `testUtils()` is never in a deployed Worker.
-  - OAuth is **off** on previews unless a PR uses separate OAuth test apps.
 - Scope classification: `classify-preview-scope.mjs` path heuristic, overridable by labels `preview:ui` / `preview:backend` / `preview:both` / `preview:skip`.
 - Media: screenshots at 390×844, 768×1024 and 1280×720, plus one short primary-flow clip when interaction matters.
 - `Cloudflare.state()` as the CI state store. Workers Builds unused. (Alchemy is pinned to an exact version picked when coding starts, like every dependency; see [ci.md](./ci.md#dependencies).)
@@ -34,7 +48,6 @@
 ### Other open items
 - Human IdP Allow policy on the Access app, or agents-only?
 - Rotation owner for the Infisical-held preview secrets and service tokens, and how bots get them. Access modelled in the dashboard vs Alchemy. Inactive-token cleanup.
-- Dummy user: seed per stage and log in via the test OTP, or a CI-minted cookie. Confirm OAuth stays off.
 - 7-day idle teardown (parked, see above).
 - Viewport matrix and duration caps 20 s / 45 s / 120 s. Classifier rules. State store. Queue timeout.
 - Lighthouse budgets: gate or inform? Video bucket account and jurisdiction. WebSocket DOs → hostname-level Access.
