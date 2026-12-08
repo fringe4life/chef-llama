@@ -28,7 +28,13 @@ Kombai loads this file automatically as a Project Rule. Use these short summarie
 - Use bun and exact dependency versions. Decisions live in the `docs/` topic files, written inline.
 
 ### chef-llama-coordination (summary)
-- Who does what, commit identity, PR flow, and decisions living in `docs/`.
+- Routing: UI goes to Critiquito, code to Engineering Lead, preview QA to QA Tester, and
+  updates go through the Chef Llama Project Coordinator.
+- Identity: noreply author and committer, one Co-authored-by trailer, never a personal email.
+- PRs: open ready for review, run see-pr-through, squash pinned to the head. No merge, payment
+  or email without Coinnich's own-words yes. No force-push or rebase.
+- Decisions: they live in the `docs/` topic files and are indexed in `docs/DECISIONS.md`;
+  comments are context only.
 
 ### see-pr-through (summary)
 - Watches a PR through inbound GitHub webhooks. Never poll GitHub, never post PR comments.
