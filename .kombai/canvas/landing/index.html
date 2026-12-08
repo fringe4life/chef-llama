@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Landing palettes — Chef Llama</title>
+<meta name="description" content="Four token sets for the Chef Llama landing page, with each semantic token's light and dark value side by side."/>
+<!--
+  Palette sheet for the four landing.canvas exports in this folder.
+  Board chrome uses the Saffron Inversion set; each band sets its own palette.
+  Generated from the pages beside it — no colour value is typed here by hand.
+-->
+<style>
+/* Board chrome: the Saffron Inversion set, taken verbatim from that page. */
+:root {
+  color-scheme: light dark;
+    --background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+    --foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+    --card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+    --card-foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+    --popover: var(--card);
+    --popover-foreground: var(--card-foreground);
+    --secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+    --secondary-foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+    --muted: light-dark(oklch(0.926 0.045 90), oklch(0.265 0.024 72));
+    --muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+    --primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+    --primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+    --accent: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+    --accent-foreground: light-dark(oklch(0.985 0.012 140), oklch(0.200 0.045 140));
+    --border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+    --input: light-dark(oklch(0.865 0.034 82), oklch(0.350 0.024 72));
+    --ring: light-dark(oklch(0.500 0.110 65), oklch(0.845 0.160 84));
+
+    --destructive: light-dark(oklch(0.450 0.165 20), oklch(0.640 0.155 20));
+    --destructive-foreground: light-dark(oklch(0.985 0.014 95), oklch(0.190 0.045 20));
+
+    /* the only colour outside the shadcn set: two chart marks, their washes and one rim */
+    --chart-gift: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+    --chart-credit: light-dark(oklch(0.430 0.150 15), oklch(0.560 0.135 15));
+    --chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+    --chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+    --chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+    --chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+    --chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));
+
+
+    --radius: 0.5rem;
+    --radius-sm: calc(var(--radius) * 0.5);
+    --radius-md: var(--radius);
+    --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 3px;
+
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-sans: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", "DejaVu Sans", source-sans-pro, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+    --leading-solid: 1;
+
+    --leading-tight: 1.2;
+    --leading-ui: 1.45;
+    --leading-body: 1.55;
+    --tracking-tight: -0.01em;
+    --tracking-display: -0.02em;
+    --tracking-caps: 0.14em;
+    
+  
+    --spacing: 0.25rem;
+    --font-base: 1rem;
+    --text-2xs: calc(var(--font-base) * 0.625);
+    --text-xs: calc(var(--font-base) * 0.75);
+    --text-sm: calc(var(--font-base) * 0.875);
+    --text-base: calc(var(--font-base) * 1);
+    --text-lg: calc(var(--font-base) * 1.125);
+    --text-xl: calc(var(--font-base) * 1.5);
+    --text-2xl: calc(var(--font-base) * 1.875);
+    --text-4xl: calc(var(--font-base) * 2.5);
+    --space-1: calc(var(--spacing) * 1);
+    --space-2: calc(var(--spacing) * 2);
+    --space-3: calc(var(--spacing) * 3);
+    --space-4: calc(var(--spacing) * 4);
+    --space-5: calc(var(--spacing) * 5);
+    --space-6: calc(var(--spacing) * 6);
+    --space-7: calc(var(--spacing) * 7);
+    --space-8: calc(var(--spacing) * 8);
+    --space-9: calc(var(--spacing) * 9);
+    --space-10: calc(var(--spacing) * 10);
+    --space-11: calc(var(--spacing) * 11);
+    --space-12: calc(var(--spacing) * 12);
+    --space-13: calc(var(--spacing) * 13);
+    --space-14: calc(var(--spacing) * 14);
+    --space-15: calc(var(--spacing) * 15);
+    --space-16: calc(var(--spacing) * 16);
+    --space-17: calc(var(--spacing) * 17);
+    --space-18: calc(var(--spacing) * 18);
+    --space-19: calc(var(--spacing) * 19);
+    --space-20: calc(var(--spacing) * 20);}
+
+  html:has(#scheme-light:checked) { color-scheme: light; }
+  html:has(#scheme-dark:checked) { color-scheme: dark; }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* page frame — docs/theme.md#page-frame, as the exported pages set it */
+:root { --page-measure: 72rem; --space-page: var(--space-5); }
+@media (width >= 48rem) { :root { --space-page: var(--space-8); } }
+
+/* Each band carries its own palette, so a swatch paints from the band's tokens. */
+.band--paprika {
+  --background: light-dark(oklch(0.968 0.026 88), oklch(0.185 0.020 40));
+  --foreground: light-dark(oklch(0.255 0.045 45), oklch(0.945 0.030 85));
+  --card: light-dark(oklch(0.994 0.008 88), oklch(0.235 0.022 40));
+  --card-foreground: light-dark(oklch(0.255 0.045 45), oklch(0.945 0.030 85));
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --secondary: light-dark(oklch(0.940 0.038 86), oklch(0.262 0.024 42));
+  --secondary-foreground: light-dark(oklch(0.255 0.045 45), oklch(0.945 0.030 85));
+  --muted: light-dark(oklch(0.936 0.034 86), oklch(0.258 0.022 42));
+  --muted-foreground: light-dark(oklch(0.470 0.040 48), oklch(0.745 0.032 80));
+  --primary: light-dark(oklch(0.505 0.180 32), oklch(0.700 0.170 33));
+  --primary-foreground: light-dark(oklch(0.990 0.010 90), oklch(0.190 0.045 32));
+  --accent: light-dark(oklch(0.520 0.150 138), oklch(0.780 0.140 138));
+  --accent-foreground: light-dark(oklch(0.985 0.010 90), oklch(0.200 0.040 138));
+  --border: light-dark(oklch(0.885 0.030 70), oklch(0.330 0.022 45));
+  --input: light-dark(oklch(0.865 0.032 68), oklch(0.350 0.024 45));
+  --ring: light-dark(oklch(0.505 0.180 32), oklch(0.700 0.170 33));
+  --destructive: light-dark(oklch(0.480 0.185 22), oklch(0.660 0.170 22));
+  --destructive-foreground: light-dark(oklch(0.990 0.010 90), oklch(0.190 0.045 22));
+  --chart-gift: light-dark(oklch(0.600 0.155 138), oklch(0.800 0.130 138));
+  --chart-credit: light-dark(oklch(0.460 0.165 25), oklch(0.560 0.150 25));
+  --chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+  --chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+  --chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+  --chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+  --chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));
+}
+
+.band--beet {
+  --background: light-dark(oklch(0.962 0.012 92), oklch(0.180 0.012 60));
+  --foreground: light-dark(oklch(0.250 0.030 40), oklch(0.940 0.012 88));
+  --card: light-dark(oklch(0.992 0.005 92), oklch(0.228 0.014 60));
+  --card-foreground: light-dark(oklch(0.250 0.030 40), oklch(0.940 0.012 88));
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --secondary: light-dark(oklch(0.935 0.018 90), oklch(0.258 0.016 60));
+  --secondary-foreground: light-dark(oklch(0.250 0.030 40), oklch(0.940 0.012 88));
+  --muted: light-dark(oklch(0.932 0.016 90), oklch(0.255 0.016 60));
+  --muted-foreground: light-dark(oklch(0.460 0.016 55), oklch(0.740 0.014 80));
+  --primary: light-dark(oklch(0.470 0.195 350), oklch(0.720 0.180 348));
+  --primary-foreground: light-dark(oklch(0.985 0.010 340), oklch(0.180 0.040 348));
+  --accent: light-dark(oklch(0.640 0.140 122), oklch(0.800 0.130 122));
+  --accent-foreground: oklch(0.200 0.045 122);
+  --border: light-dark(oklch(0.880 0.020 80), oklch(0.325 0.014 60));
+  --input: light-dark(oklch(0.860 0.022 80), oklch(0.345 0.016 60));
+  --ring: light-dark(oklch(0.470 0.195 350), oklch(0.720 0.180 348));
+  --destructive: light-dark(oklch(0.455 0.175 18), oklch(0.640 0.165 18));
+  --destructive-foreground: light-dark(oklch(0.985 0.010 340), oklch(0.190 0.045 18));
+  --chart-gift: light-dark(oklch(0.590 0.150 128), oklch(0.815 0.130 128));
+  --chart-credit: light-dark(oklch(0.440 0.170 12), oklch(0.560 0.150 12));
+  --chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+  --chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+  --chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+  --chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+  --chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));
+}
+
+.band--saffron {
+  --background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+  --foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+  --card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+  --card-foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+  --secondary-foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+  --muted: light-dark(oklch(0.926 0.045 90), oklch(0.265 0.024 72));
+  --muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+  --primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+  --primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+  --accent: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+  --accent-foreground: light-dark(oklch(0.985 0.012 140), oklch(0.200 0.045 140));
+  --border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+  --input: light-dark(oklch(0.865 0.034 82), oklch(0.350 0.024 72));
+  --ring: light-dark(oklch(0.500 0.110 65), oklch(0.845 0.160 84));
+  --destructive: light-dark(oklch(0.450 0.165 20), oklch(0.640 0.155 20));
+  --destructive-foreground: light-dark(oklch(0.985 0.014 95), oklch(0.190 0.045 20));
+  --chart-gift: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+  --chart-credit: light-dark(oklch(0.430 0.150 15), oklch(0.560 0.135 15));
+  --chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+  --chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+  --chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+  --chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+  --chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));
+}
+
+.band--moss {
+  --background: light-dark(oklch(0.972 0.016 112), oklch(0.185 0.014 128));
+  --foreground: light-dark(oklch(0.255 0.045 128), oklch(0.945 0.022 108));
+  --card: light-dark(oklch(0.992 0.008 112), oklch(0.235 0.016 128));
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--card-foreground);
+  --primary: light-dark(oklch(0.552 0.142 126.8), oklch(0.735 0.165 128));
+  --primary-foreground: light-dark(oklch(0.992 0.012 100), oklch(0.200 0.045 127));
+  --secondary: light-dark(oklch(0.948 0.026 112), oklch(0.262 0.018 127));
+  --secondary-foreground: light-dark(oklch(0.265 0.045 128), oklch(0.930 0.024 108));
+  --muted: light-dark(oklch(0.935 0.022 110), oklch(0.272 0.016 127));
+  --muted-foreground: light-dark(oklch(0.465 0.038 120), oklch(0.750 0.030 110));
+  --accent: light-dark(oklch(0.760 0.155 78), oklch(0.840 0.140 78));
+  --accent-foreground: oklch(0.200 0.045 78);
+  --destructive: light-dark(oklch(0.470 0.170 25), oklch(0.640 0.170 25));
+  --destructive-foreground: light-dark(oklch(0.992 0.012 100), oklch(0.200 0.045 25));
+  --border: light-dark(oklch(0.885 0.026 112), oklch(0.330 0.018 127));
+  --input: light-dark(oklch(0.862 0.028 112), oklch(0.352 0.020 127));
+  --ring: light-dark(oklch(0.552 0.142 126.8), oklch(0.735 0.165 128));
+  --chart-gift: light-dark(oklch(0.585 0.155 129), oklch(0.790 0.165 129));
+  --chart-credit: light-dark(oklch(0.580 0.190 42), oklch(0.745 0.175 46));
+  --chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+  --chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+  --chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+  --chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+  --chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
+}
+b, strong { font-weight: 700; }
+:focus-visible { outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+
+.frame {
+  inline-size: 100%;
+  max-inline-size: calc(var(--page-measure) + var(--space-page) * 2);
+  margin-inline: auto;
+  padding-inline: var(--space-page);
+}
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  line-height: var(--leading-ui);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+.sr-only {
+  position: absolute; inline-size: 1px; block-size: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* masthead */
+.mast { border-block-end: var(--border-width-thin) solid var(--border); }
+.mast__inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-4); padding-block: var(--space-3);
+}
+.lockup { display: flex; align-items: center; gap: var(--space-3); text-decoration: none; color: inherit; }
+.lockup__name { font-family: var(--font-display); font-size: var(--text-lg); letter-spacing: var(--tracking-display); }
+.lockup__here {
+  padding-inline-start: var(--space-3);
+  border-inline-start: var(--border-width-thin) solid var(--border);
+  color: var(--muted-foreground);
+}
+.scheme { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.scheme legend {
+  margin-bottom: var(--space-1); padding: 0;
+  font-family: var(--font-mono); font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground);
+}
+.switch {
+  display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); background: var(--card);
+}
+.opt {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  min-block-size: 32px; padding: 0 var(--space-2); border-radius: calc(var(--radius-md) - 2px);
+  font-size: var(--text-xs); color: var(--muted-foreground); cursor: pointer;
+}
+.opt input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+.opt span {
+  display: inline-flex; align-items: center; min-block-size: 26px;
+  padding: 0 var(--space-2); border-radius: calc(var(--radius-md) - 3px);
+}
+.opt input:checked + span { background: var(--primary); color: var(--primary-foreground); }
+.opt input:focus-visible + span { outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+
+/* mark */
+.mk { display: block; flex: none; overflow: visible; }
+.mk-band { fill: color-mix(in oklab, var(--accent) 76%, var(--foreground)); }
+.mk-head { fill: var(--primary); }
+.mk-eye { fill: var(--primary-foreground); }
+.mk-blink { transform-box: fill-box; transform-origin: center; }
+.mk-hat { transform-box: view-box; transform-origin: 16px 22px; transform: rotate(-16deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .mk-blink { animation: blink 5.6s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+}
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 93.5%, 95.5% { transform: scaleY(0.1); } }
+
+/* sheet */
+.sheet { padding-block: var(--space-10) var(--space-12); }
+.sheet__head { display: grid; gap: var(--space-3); margin-block-end: var(--space-8); }
+h1 {
+  margin: 0; font-family: var(--font-display); font-weight: 400;
+  font-size: var(--text-2xl); line-height: var(--leading-tight); letter-spacing: var(--tracking-display);
+  max-inline-size: 34ch; text-wrap: balance;
+}
+.sheet__note { margin: 0; max-inline-size: 68ch; color: var(--muted-foreground); }
+code { font-family: var(--font-mono); font-size: 0.94em; }
+
+.matrix__scroll { overflow-x: auto; padding-block-end: var(--space-2); }
+table { border-collapse: collapse; inline-size: 100%; min-inline-size: 52rem; }
+caption { text-align: start; }
+thead th { position: sticky; inset-block-start: 0; background: var(--background); }
+thead th {
+  padding: 0 var(--space-1) var(--space-2); text-align: start; vertical-align: bottom;
+  border-block-end: var(--border-width-thin) solid var(--border); font-weight: 400;
+}
+.col__name { display: block; font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); }
+.col__role { display: block; font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); color: var(--muted-foreground); }
+thead th:first-child, tbody th {
+  inline-size: 12rem; padding-inline-end: var(--space-4); text-align: start;
+  position: sticky; inset-inline-start: 0; z-index: 1; background: var(--background);
+}
+thead th:first-child { z-index: 2; }
+tbody th {
+  padding-block: var(--space-3); vertical-align: top; border-block-start: var(--border-width-thin) solid var(--border);
+  font-weight: 400;
+}
+tbody td {
+  position: relative; padding: var(--space-3) var(--space-1); vertical-align: top;
+  border-block-start: var(--border-width-thin) solid var(--border);
+}
+.band__name {
+  display: block; font-family: var(--font-display); font-size: var(--text-base);
+  line-height: var(--leading-tight); letter-spacing: var(--tracking-tight);
+}
+.band__name a {
+  color: inherit; text-decoration: underline; text-underline-offset: 3px;
+  text-decoration-color: var(--border); text-decoration-thickness: var(--border-width-thin);
+}
+.band__name a:hover { text-decoration-color: currentColor; }
+.band__meta { display: block; margin-block-start: var(--space-1); font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); color: var(--muted-foreground); }
+
+/* the swatch: one seam between the two schemes */
+.swatch {
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--border-width-thin);
+  block-size: 44px; overflow: hidden;
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-sm);
+  background: var(--border);
+}
+.swatch__half { display: grid; place-items: center; color-scheme: light; }
+.swatch__half--dark { color-scheme: dark; }
+.swatch__aa { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 700; line-height: var(--leading-solid); font-style: normal; }
+.divider {
+  display: grid; grid-template-rows: 1fr var(--border-width-thin) 1fr;
+  inline-size: 100%; block-size: 100%; background: var(--border);
+}
+.divider__above { background: var(--card); }
+.divider__below { background: var(--muted); }
+.swatch__spec { display: flex; align-items: flex-end; gap: 3px; block-size: 60%; }
+.swatch__spec i { display: block; inline-size: 9px; border-radius: 1px 1px 0 0; }
+
+.sw-background .swatch__half { background: var(--background); color: var(--foreground); }
+.sw-foreground .swatch__half { background: var(--foreground); color: var(--background); }
+.sw-card .swatch__half { background: var(--card); color: var(--card-foreground); }
+.sw-muted .swatch__half { background: var(--muted); color: var(--foreground); }
+.sw-primary .swatch__half { background: var(--primary); color: var(--primary-foreground); }
+.sw-accent .swatch__half { background: var(--accent); color: var(--accent-foreground); }
+.sw-destructive .swatch__half { background: var(--destructive); color: var(--destructive-foreground); }
+.sw-border .swatch__half { background: var(--card); }
+.sw-chart-gift .swatch__half, .sw-chart-credit .swatch__half { background: var(--background); }
+.sw-chart-gift .swatch__spec i:first-child { background: var(--chart-gift); block-size: 100%; }
+.sw-chart-gift .swatch__spec i:last-child { background: var(--chart-gift-wash); block-size: 62%; box-shadow: inset 0 0 0 var(--border-width-thin) var(--chart-rim); }
+.sw-chart-credit .swatch__spec i:first-child { background: var(--chart-credit); block-size: 100%; }
+.sw-chart-credit .swatch__spec i:last-child { background: var(--chart-credit-wash); block-size: 62%; box-shadow: inset 0 0 0 var(--border-width-thin) var(--chart-rim); }
+
+/* declarations */
+.decls { margin-block-start: var(--space-10); }
+.decls h2 {
+  margin: 0 0 var(--space-4); font-family: var(--font-display); font-weight: 400;
+  font-size: var(--text-lg); letter-spacing: var(--tracking-tight);
+}
+.decls__list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.decl { border-block-start: var(--border-width-thin) solid var(--border); min-inline-size: 0; }
+.decl summary {
+  display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4);
+  padding-block: var(--space-3); cursor: pointer; list-style: none;
+}
+.decl summary::-webkit-details-marker { display: none; }
+.decl summary::after {
+  content: "Open"; font-family: var(--font-mono); font-size: var(--text-2xs);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground);
+}
+.decl[open] summary::after { content: "Close"; }
+.decl__name { font-family: var(--font-display); font-size: var(--text-base); letter-spacing: var(--tracking-tight); }
+.decl__count { margin-inline-start: auto; font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--muted-foreground); }
+.decl__body { padding-block-end: var(--space-5); }
+.decl pre {
+  margin: 0; padding: var(--space-4);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); background: var(--card);
+  font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-body);
+  overflow-x: auto; color: var(--foreground); min-inline-size: 0;
+}
+.copy {
+  margin-block-start: var(--space-2); padding: var(--space-2) var(--space-3);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); background: var(--card);
+  font-family: var(--font-sans); font-size: var(--text-xs); color: var(--foreground); cursor: pointer;
+}
+.copy:hover { background: var(--muted); }
+
+.site-footer { border-block-start: var(--border-width-thin) solid var(--border); background: var(--card); }
+.site-footer p { margin: 0; padding-block: var(--space-5); font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--muted-foreground); }
+
+/* Appearance switch. The board keys its scheme off the radios' :checked state;
+   the script below also mirrors the choice onto body[data-colorscheme] so a
+   reload restores it before the radios exist. These two rules are that mirror. */
+html:has(> body[data-colorscheme="light"]) { color-scheme: light; }
+html:has(> body[data-colorscheme="dark"]) { color-scheme: dark; }
+</style>
+</head>
+<body>
+<script>
+/* First child of body, so it blocks before any content paints: a reload in dark
+   never flashes light. The saved choice is mirrored onto body[data-colorscheme];
+   the footer radios are synced once they exist. */
+(function () {
+  var KEY = "chef-llama-scheme";
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (error) { saved = null; }
+  var scheme = saved === "light" || saved === "dark" ? saved : "system";
+  document.body.setAttribute("data-colorscheme", scheme);
+
+  function onChoice(event) {
+    var value = event.target.value;
+    document.body.setAttribute("data-colorscheme", value);
+    try { localStorage.setItem(KEY, value); } catch (error) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var choice = document.body.getAttribute("data-colorscheme") || "system";
+    var current = document.getElementById("scheme-" + choice);
+    if (current) current.checked = true;
+
+    var radios = document.querySelectorAll('input[name="scheme"]');
+    for (var index = 0; index < radios.length; index += 1) {
+      radios[index].addEventListener("change", onChoice);
+    }
+  });
+}());
+</script>
+<header class="mast">
+<div class="frame mast__inner">
+<a class="lockup" href="index.html" aria-label="Chef Llama landing palettes">
+<svg aria-hidden="true" class="mk" viewBox="0 0 32 32" width="30" height="30"><g class="mk-hat"><rect class="mk-band" x="9.6" y="9.4" width="12.8" height="8.8" rx="1.8"></rect><ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g><circle class="mk-head" cx="16" cy="22" r="8.8"></circle><g class="mk-eyes"><g class="mk-blink"><rect class="mk-eye" x="11.35" y="18.35" width="2.9" height="7.5" rx="1.35"></rect><rect class="mk-eye mk-eye--far" x="17.75" y="18.35" width="2.9" height="7.5" rx="1.35"></rect></g></g></svg>
+<span class="lockup__name">Chef Llama</span>
+<span class="lockup__here label">Landing palettes</span>
+</a>
+<fieldset class="scheme">
+<legend>Appearance</legend>
+<div class="switch">
+<label class="opt"><input checked="" id="scheme-system" name="scheme" type="radio" value="system"/><span>System</span></label>
+<label class="opt"><input id="scheme-light" name="scheme" type="radio" value="light"/><span>Light</span></label>
+<label class="opt"><input id="scheme-dark" name="scheme" type="radio" value="dark"/><span>Dark</span></label>
+</div>
+</fieldset>
+</div>
+</header>
+
+<main class="frame sheet">
+<div class="sheet__head">
+<h1>Four token sets for one landing page</h1>
+<p class="sheet__note">Each swatch is split at the token's <code>light-dark()</code> pair: the left half is the light value, the right half the dark. Letterforms are drawn in the token that sits on that colour, the divider sits between a card and a well, and the chart columns draw the current mark beside its previous-period wash.</p>
+</div>
+
+<div class="matrix__scroll">
+<table>
+<caption class="sr-only">Semantic tokens by palette, light value left of the seam and dark value right</caption>
+<thead>
+<tr><th scope="col"><span class="col__name">Palette</span><span class="col__role">open page</span></th><th scope="col"><span class="col__name">background</span><span class="col__role">page</span></th><th scope="col"><span class="col__name">foreground</span><span class="col__role">body text</span></th><th scope="col"><span class="col__name">card</span><span class="col__role">surfaces</span></th><th scope="col"><span class="col__name">muted</span><span class="col__role">wells</span></th><th scope="col"><span class="col__name">primary</span><span class="col__role">actions</span></th><th scope="col"><span class="col__name">accent</span><span class="col__role">highlights</span></th><th scope="col"><span class="col__name">destructive</span><span class="col__role">remove</span></th><th scope="col"><span class="col__name">border</span><span class="col__role">dividers</span></th><th scope="col"><span class="col__name">chart-gift</span><span class="col__role">gift segment</span></th><th scope="col"><span class="col__name">chart-credit</span><span class="col__role">credit segment</span></th></tr>
+</thead>
+<tbody>
+    <tr class="band--paprika">
+      <th scope="row"><span class="band__name"><a href="paprika-market.html">Paprika Market</a></span><span class="band__meta">var_palettePaprika</span><span class="band__meta">2,312 px, 5 sections</span></th>
+      <td><span class="sr-only">--background: light-dark(oklch(0.968 0.026 88), oklch(0.185 0.020 40))</span><div class="swatch sw-background" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--foreground: light-dark(oklch(0.255 0.045 45), oklch(0.945 0.030 85))</span><div class="swatch sw-foreground" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--card: light-dark(oklch(0.994 0.008 88), oklch(0.235 0.022 40))</span><div class="swatch sw-card" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--muted: light-dark(oklch(0.936 0.034 86), oklch(0.258 0.022 42))</span><div class="swatch sw-muted" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--primary: light-dark(oklch(0.505 0.180 32), oklch(0.700 0.170 33))</span><div class="swatch sw-primary" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--accent: light-dark(oklch(0.520 0.150 138), oklch(0.780 0.140 138))</span><div class="swatch sw-accent" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--destructive: light-dark(oklch(0.480 0.185 22), oklch(0.660 0.170 22))</span><div class="swatch sw-destructive" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--border: light-dark(oklch(0.885 0.030 70), oklch(0.330 0.022 45))</span><div class="swatch sw-border" aria-hidden="true"><span class="swatch__half"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span><span class="swatch__half swatch__half--dark"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span></div></td><td><span class="sr-only">--chart-gift: light-dark(oklch(0.600 0.155 138), oklch(0.800 0.130 138))</span><div class="swatch sw-chart-gift" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td><td><span class="sr-only">--chart-credit: light-dark(oklch(0.460 0.165 25), oklch(0.560 0.150 25))</span><div class="swatch sw-chart-credit" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td>
+    </tr>
+    <tr class="band--beet">
+      <th scope="row"><span class="band__name"><a href="beet-and-pistachio.html">Beet and Pistachio</a></span><span class="band__meta">var_paletteBeet</span><span class="band__meta">2,312 px, 5 sections</span></th>
+      <td><span class="sr-only">--background: light-dark(oklch(0.962 0.012 92), oklch(0.180 0.012 60))</span><div class="swatch sw-background" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--foreground: light-dark(oklch(0.250 0.030 40), oklch(0.940 0.012 88))</span><div class="swatch sw-foreground" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--card: light-dark(oklch(0.992 0.005 92), oklch(0.228 0.014 60))</span><div class="swatch sw-card" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--muted: light-dark(oklch(0.932 0.016 90), oklch(0.255 0.016 60))</span><div class="swatch sw-muted" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--primary: light-dark(oklch(0.470 0.195 350), oklch(0.720 0.180 348))</span><div class="swatch sw-primary" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--accent: light-dark(oklch(0.640 0.140 122), oklch(0.800 0.130 122))</span><div class="swatch sw-accent" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--destructive: light-dark(oklch(0.455 0.175 18), oklch(0.640 0.165 18))</span><div class="swatch sw-destructive" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--border: light-dark(oklch(0.880 0.020 80), oklch(0.325 0.014 60))</span><div class="swatch sw-border" aria-hidden="true"><span class="swatch__half"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span><span class="swatch__half swatch__half--dark"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span></div></td><td><span class="sr-only">--chart-gift: light-dark(oklch(0.590 0.150 128), oklch(0.815 0.130 128))</span><div class="swatch sw-chart-gift" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td><td><span class="sr-only">--chart-credit: light-dark(oklch(0.440 0.170 12), oklch(0.560 0.150 12))</span><div class="swatch sw-chart-credit" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td>
+    </tr>
+    <tr class="band--saffron">
+      <th scope="row"><span class="band__name"><a href="saffron-inversion.html">Saffron Inversion</a></span><span class="band__meta">var_paletteSaffron</span><span class="band__meta">2,312 px, 5 sections</span></th>
+      <td><span class="sr-only">--background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70))</span><div class="swatch sw-background" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92))</span><div class="swatch sw-foreground" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70))</span><div class="swatch sw-card" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--muted: light-dark(oklch(0.926 0.045 90), oklch(0.265 0.024 72))</span><div class="swatch sw-muted" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84))</span><div class="swatch sw-primary" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--accent: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140))</span><div class="swatch sw-accent" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--destructive: light-dark(oklch(0.450 0.165 20), oklch(0.640 0.155 20))</span><div class="swatch sw-destructive" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72))</span><div class="swatch sw-border" aria-hidden="true"><span class="swatch__half"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span><span class="swatch__half swatch__half--dark"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span></div></td><td><span class="sr-only">--chart-gift: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140))</span><div class="swatch sw-chart-gift" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td><td><span class="sr-only">--chart-credit: light-dark(oklch(0.430 0.150 15), oklch(0.560 0.135 15))</span><div class="swatch sw-chart-credit" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td>
+    </tr>
+    <tr class="band--moss">
+      <th scope="row"><span class="band__name"><a href="moss-and-sunflower.html">Moss and Sunflower</a></span><span class="band__meta">var_30e1fa7186c2</span><span class="band__meta">3,208 px, 6 sections</span></th>
+      <td><span class="sr-only">--background: light-dark(oklch(0.972 0.016 112), oklch(0.185 0.014 128))</span><div class="swatch sw-background" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--foreground: light-dark(oklch(0.255 0.045 128), oklch(0.945 0.022 108))</span><div class="swatch sw-foreground" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--card: light-dark(oklch(0.992 0.008 112), oklch(0.235 0.016 128))</span><div class="swatch sw-card" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--muted: light-dark(oklch(0.935 0.022 110), oklch(0.272 0.016 127))</span><div class="swatch sw-muted" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--primary: light-dark(oklch(0.552 0.142 126.8), oklch(0.735 0.165 128))</span><div class="swatch sw-primary" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--accent: light-dark(oklch(0.760 0.155 78), oklch(0.840 0.140 78))</span><div class="swatch sw-accent" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--destructive: light-dark(oklch(0.470 0.170 25), oklch(0.640 0.170 25))</span><div class="swatch sw-destructive" aria-hidden="true"><span class="swatch__half"><em class="swatch__aa">Aa</em></span><span class="swatch__half swatch__half--dark"><em class="swatch__aa">Aa</em></span></div></td><td><span class="sr-only">--border: light-dark(oklch(0.885 0.026 112), oklch(0.330 0.018 127))</span><div class="swatch sw-border" aria-hidden="true"><span class="swatch__half"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span><span class="swatch__half swatch__half--dark"><span class="divider"><i class="divider__above"></i><i class="divider__below"></i></span></span></div></td><td><span class="sr-only">--chart-gift: light-dark(oklch(0.585 0.155 129), oklch(0.790 0.165 129))</span><div class="swatch sw-chart-gift" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td><td><span class="sr-only">--chart-credit: light-dark(oklch(0.580 0.190 42), oklch(0.745 0.175 46))</span><div class="swatch sw-chart-credit" aria-hidden="true"><span class="swatch__half"><span class="swatch__spec"><i></i><i></i></span></span><span class="swatch__half swatch__half--dark"><span class="swatch__spec"><i></i><i></i></span></span></div></td>
+    </tr>
+</tbody>
+</table>
+</div>
+
+<section class="decls">
+<h2>Declarations</h2>
+<ul class="decls__list">
+      <li class="decl band--paprika">
+        <details>
+          <summary><span class="decl__name">Paprika Market</span><span class="decl__count">26 colour tokens</span></summary>
+          <div class="decl__body">
+            <pre id="decl-paprika">--background: light-dark(oklch(0.968 0.026 88), oklch(0.185 0.020 40));
+--foreground: light-dark(oklch(0.255 0.045 45), oklch(0.945 0.030 85));
+--card: light-dark(oklch(0.994 0.008 88), oklch(0.235 0.022 40));
+--card-foreground: light-dark(oklch(0.255 0.045 45), oklch(0.945 0.030 85));
+--popover: var(--card);
+--popover-foreground: var(--card-foreground);
+--secondary: light-dark(oklch(0.940 0.038 86), oklch(0.262 0.024 42));
+--secondary-foreground: light-dark(oklch(0.255 0.045 45), oklch(0.945 0.030 85));
+--muted: light-dark(oklch(0.936 0.034 86), oklch(0.258 0.022 42));
+--muted-foreground: light-dark(oklch(0.470 0.040 48), oklch(0.745 0.032 80));
+--primary: light-dark(oklch(0.505 0.180 32), oklch(0.700 0.170 33));
+--primary-foreground: light-dark(oklch(0.990 0.010 90), oklch(0.190 0.045 32));
+--accent: light-dark(oklch(0.520 0.150 138), oklch(0.780 0.140 138));
+--accent-foreground: light-dark(oklch(0.985 0.010 90), oklch(0.200 0.040 138));
+--border: light-dark(oklch(0.885 0.030 70), oklch(0.330 0.022 45));
+--input: light-dark(oklch(0.865 0.032 68), oklch(0.350 0.024 45));
+--ring: light-dark(oklch(0.505 0.180 32), oklch(0.700 0.170 33));
+--destructive: light-dark(oklch(0.480 0.185 22), oklch(0.660 0.170 22));
+--destructive-foreground: light-dark(oklch(0.990 0.010 90), oklch(0.190 0.045 22));
+--chart-gift: light-dark(oklch(0.600 0.155 138), oklch(0.800 0.130 138));
+--chart-credit: light-dark(oklch(0.460 0.165 25), oklch(0.560 0.150 25));
+--chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+--chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+--chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+--chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+--chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));</pre>
+            <button class="copy" type="button" data-target="decl-paprika">Copy declarations</button>
+          </div>
+        </details>
+      </li>
+      <li class="decl band--beet">
+        <details>
+          <summary><span class="decl__name">Beet and Pistachio</span><span class="decl__count">26 colour tokens</span></summary>
+          <div class="decl__body">
+            <pre id="decl-beet">--background: light-dark(oklch(0.962 0.012 92), oklch(0.180 0.012 60));
+--foreground: light-dark(oklch(0.250 0.030 40), oklch(0.940 0.012 88));
+--card: light-dark(oklch(0.992 0.005 92), oklch(0.228 0.014 60));
+--card-foreground: light-dark(oklch(0.250 0.030 40), oklch(0.940 0.012 88));
+--popover: var(--card);
+--popover-foreground: var(--card-foreground);
+--secondary: light-dark(oklch(0.935 0.018 90), oklch(0.258 0.016 60));
+--secondary-foreground: light-dark(oklch(0.250 0.030 40), oklch(0.940 0.012 88));
+--muted: light-dark(oklch(0.932 0.016 90), oklch(0.255 0.016 60));
+--muted-foreground: light-dark(oklch(0.460 0.016 55), oklch(0.740 0.014 80));
+--primary: light-dark(oklch(0.470 0.195 350), oklch(0.720 0.180 348));
+--primary-foreground: light-dark(oklch(0.985 0.010 340), oklch(0.180 0.040 348));
+--accent: light-dark(oklch(0.640 0.140 122), oklch(0.800 0.130 122));
+--accent-foreground: oklch(0.200 0.045 122);
+--border: light-dark(oklch(0.880 0.020 80), oklch(0.325 0.014 60));
+--input: light-dark(oklch(0.860 0.022 80), oklch(0.345 0.016 60));
+--ring: light-dark(oklch(0.470 0.195 350), oklch(0.720 0.180 348));
+--destructive: light-dark(oklch(0.455 0.175 18), oklch(0.640 0.165 18));
+--destructive-foreground: light-dark(oklch(0.985 0.010 340), oklch(0.190 0.045 18));
+--chart-gift: light-dark(oklch(0.590 0.150 128), oklch(0.815 0.130 128));
+--chart-credit: light-dark(oklch(0.440 0.170 12), oklch(0.560 0.150 12));
+--chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+--chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+--chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+--chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+--chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));</pre>
+            <button class="copy" type="button" data-target="decl-beet">Copy declarations</button>
+          </div>
+        </details>
+      </li>
+      <li class="decl band--saffron">
+        <details>
+          <summary><span class="decl__name">Saffron Inversion</span><span class="decl__count">26 colour tokens</span></summary>
+          <div class="decl__body">
+            <pre id="decl-saffron">--background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+--foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+--card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+--card-foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+--popover: var(--card);
+--popover-foreground: var(--card-foreground);
+--secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+--secondary-foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+--muted: light-dark(oklch(0.926 0.045 90), oklch(0.265 0.024 72));
+--muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+--primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+--primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+--accent: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+--accent-foreground: light-dark(oklch(0.985 0.012 140), oklch(0.200 0.045 140));
+--border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+--input: light-dark(oklch(0.865 0.034 82), oklch(0.350 0.024 72));
+--ring: light-dark(oklch(0.500 0.110 65), oklch(0.845 0.160 84));
+--destructive: light-dark(oklch(0.450 0.165 20), oklch(0.640 0.155 20));
+--destructive-foreground: light-dark(oklch(0.985 0.014 95), oklch(0.190 0.045 20));
+--chart-gift: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+--chart-credit: light-dark(oklch(0.430 0.150 15), oklch(0.560 0.135 15));
+--chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+--chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+--chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+--chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+--chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));</pre>
+            <button class="copy" type="button" data-target="decl-saffron">Copy declarations</button>
+          </div>
+        </details>
+      </li>
+      <li class="decl band--moss">
+        <details>
+          <summary><span class="decl__name">Moss and Sunflower</span><span class="decl__count">26 colour tokens</span></summary>
+          <div class="decl__body">
+            <pre id="decl-moss">--background: light-dark(oklch(0.972 0.016 112), oklch(0.185 0.014 128));
+--foreground: light-dark(oklch(0.255 0.045 128), oklch(0.945 0.022 108));
+--card: light-dark(oklch(0.992 0.008 112), oklch(0.235 0.016 128));
+--card-foreground: var(--foreground);
+--popover: var(--card);
+--popover-foreground: var(--card-foreground);
+--primary: light-dark(oklch(0.552 0.142 126.8), oklch(0.735 0.165 128));
+--primary-foreground: light-dark(oklch(0.992 0.012 100), oklch(0.200 0.045 127));
+--secondary: light-dark(oklch(0.948 0.026 112), oklch(0.262 0.018 127));
+--secondary-foreground: light-dark(oklch(0.265 0.045 128), oklch(0.930 0.024 108));
+--muted: light-dark(oklch(0.935 0.022 110), oklch(0.272 0.016 127));
+--muted-foreground: light-dark(oklch(0.465 0.038 120), oklch(0.750 0.030 110));
+--accent: light-dark(oklch(0.760 0.155 78), oklch(0.840 0.140 78));
+--accent-foreground: oklch(0.200 0.045 78);
+--destructive: light-dark(oklch(0.470 0.170 25), oklch(0.640 0.170 25));
+--destructive-foreground: light-dark(oklch(0.992 0.012 100), oklch(0.200 0.045 25));
+--border: light-dark(oklch(0.885 0.026 112), oklch(0.330 0.018 127));
+--input: light-dark(oklch(0.862 0.028 112), oklch(0.352 0.020 127));
+--ring: light-dark(oklch(0.552 0.142 126.8), oklch(0.735 0.165 128));
+--chart-gift: light-dark(oklch(0.585 0.155 129), oklch(0.790 0.165 129));
+--chart-credit: light-dark(oklch(0.580 0.190 42), oklch(0.745 0.175 46));
+--chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+--chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+--chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+--chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+--chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));</pre>
+            <button class="copy" type="button" data-target="decl-moss">Copy declarations</button>
+          </div>
+        </details>
+      </li>
+</ul>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="frame"><p>Source: .kombai/canvas/landing.canvas. The canvas holds the palettes; these pages and this sheet are exported from it.</p></div>
+</footer>
+<script>
+(function () {
+  var buttons = document.querySelectorAll("button.copy");
+  function fallback(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    document.body.appendChild(area);
+    area.select();
+    try { document.execCommand("copy"); } catch (error) {}
+    document.body.removeChild(area);
+  }
+  for (var index = 0; index < buttons.length; index += 1) {
+    buttons[index].addEventListener("click", function (event) {
+      var button = event.currentTarget;
+      var source = document.getElementById(button.getAttribute("data-target"));
+      var text = source ? source.textContent : "";
+      var done = function () {
+        var was = button.textContent;
+        button.textContent = "Copied";
+        setTimeout(function () { button.textContent = was; }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { fallback(text); done(); });
+      } else {
+        fallback(text);
+        done();
+      }
+    });
+  }
+}());
+</script>
+</body>
+</html>
