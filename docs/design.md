@@ -134,7 +134,7 @@ Do not install third-party login proxies. CLI `paper mcp` (stdio) is already on 
 
 ## Tokens
 
-All tokens — colour, radius, type, spacing and the light/dark switch — are [theme.md](./theme.md#tokens-are-the-theme), including the two chart marks ([§ Chart marks](./theme.md#chart-marks)). That file owns the names, the roles, where values live and how the scheme is chosen; this file carries no token inventory, no values, and no theme override.
+All tokens — colour, radius, type, spacing, dividers and the light/dark switch — are [theme.md](./theme.md#tokens-are-the-theme), including the two chart marks ([§ Chart marks](./theme.md#chart-marks)) and the four [divider variants](./theme.md#dividers). That file owns the names, the roles, where values live and how the scheme is chosen; this file carries no token inventory, no values, and no theme override.
 
 StyleX-on-Svelte is **viable**, not a poor fit: official SvelteKit install (`@stylexjs/unplugin`) and `stylex.attrs` (class, not `className`), per [theme.md § StyleX dev runtime](./theme.md#stylex-dev-runtime).
 
@@ -163,7 +163,7 @@ Do not polyfill custom dropdowns. Focus: `outline: 2px solid var(--ring); outlin
 
 ## Numeric controls
 
-Servings and kcal are **ranges, not steppers or number inputs**: the value is exploratory and the shape of the scale carries information a text box cannot. Specimen: `T1 — Worktop pair` and `T1c — Handle and motion` on `.kombai/canvas/onboarding.canvas`; the surface is the Diet step. Numbers: [product.md § Diet](./product.md#diet).
+Servings and kcal are **ranges, not steppers or number inputs**: the value is exploratory and the shape of the scale carries information a text box cannot. Specimen: `onboarding.canvas#var_sumrecut` (`Diet E`) and `#var_dietphone375` (`Diet phone`) — the rails in place at both widths; the surface is the Diet step. Numbers: [product.md § Diet](./product.md#diet).
 
 - **One native `<input type="range">`, restyled.** No custom slider and no JS drag handling: `appearance: none`, with the thumb drawn on `::-webkit-slider-thumb` and `::-moz-range-thumb`. Keyboard stepping and the browser's own click-to-seek on the track come for free.
 - **No typed entry and no stepper.** The value is a live `<output>` at `--text-2xl` in `mono`, `--leading-solid`, `tabular-nums`, above the track; the caps label sits on the row above it.
@@ -177,7 +177,7 @@ Servings and kcal are **ranges, not steppers or number inputs**: the value is ex
 
 ## Selection controls
 
-One shell serves the Diet step's **Dietary requirements** and the devices field: eight marks, a name, a pocket, one wash. They differ only in what sits in the pocket. Board: `onboarding.canvas#var_9eb82776e647` (`Tile: one shell, tick and rank`). `Diet D` and `Diet D phone` on the same canvas and `Devices E` on `devices.canvas` carry it; the eight device glyphs and their states are [icons.md](./icons.md#the-eight-cooking-methods).
+One shell serves the Diet step's **Dietary requirements** and the devices field: eight marks, a name, a pocket, one wash. They differ only in what sits in the pocket. Board: `onboarding.canvas#var_9eb82776e647` (`Tile: one shell, tick and rank`). `#var_sumrecut` and `#var_dietphone375` apply it at both widths, and `Devices E` on `devices.canvas` carries the other pocket; the eight device glyphs and their states are [icons.md](./icons.md#the-eight-cooking-methods).
 
 - **A `<label>` around a visually hidden `<input type="checkbox">`.** One real input per tile, so the field is a `role="group"` of checkboxes with no ARIA invented on top. The canvases read state from `:has(input:checked)`; in StyleX the same state arrives as a composed style on the label, because a StyleX style selects only the element it is applied to. Six states, all the shell's: rest, hover, focus-visible, filling, checked, at limit. No indication adds one.
 - **One box, one wash.** `--card` on a hairline `--border`, `--radius-sm` 4px, `min-block-size: 92px` (96 at two across), `--space-3 --space-2` padding, content centred. The wash is a single `::before` filled `--primary`: `clip-path: circle(0% at var(--fill-x) var(--fill-y))` at rest, `circle(150% …)` checked, arriving on `--ease-arrive` at `--duration-base` and leaving on `--ease-depart` at `--duration-quick`.
@@ -186,12 +186,24 @@ One shell serves the Diet step's **Dietary requirements** and the devices field:
 - **Checked is a fill, and each indication answers differently.** The tick is 11 px with no frame of its own: the pocket clears and the tick draws over it (`stroke-dasharray: 17`, `--ease-arrive` at `--duration-quick`, delayed `--duration-tick`). The rank inverts the pocket to `--primary-foreground` on `--ease-squish` and seals the numeral in on the same delayed `--ease-arrive`. Over the fill, text is `--primary-foreground` and the name goes 700.
 - **The numeral is data.** It is the index of the app's own selected array, not a CSS counter over the DOM, because a Cook may pick in any order and removing one closes the gap, so the numbers always run 1..n.
 - **The bank owns the cap and the order; a tile knows neither.** Diet passes no cap. The devices field caps at three, and the first is the primary method. At the cap the rest draw dashed with a cold mark ([icons.md](./icons.md#the-states-for-the-form-only)); whether a press there swaps rank 3 or does nothing is still open in that file, and the component forces neither.
+- **The indication follows the question the field asks.** Where the field asks *which you would use*, the pocket holds a rank numeral — 1 is the primary method, and the bank caps at three (`devices.canvas#var_570432bfac83`). Where it asks *what you have*, it holds a tick and no cap: onboarding's Devices step shows five owned and the step bar counts them. Same shell, same pocket, same wash; only the indication changes. Board: `onboarding.canvas#var_devices`.
 - **The count gives way, never the tile.** Eight across at ≥64 rem of the bank's own width, four at ≥30 rem, two below, as container queries on a wrapper — a container cannot query itself, so the wrapper carries `container-type` and the bank reflows inside it. A tile keeps its shape and its 96 px block size at two across, and the mark steps 40 → 48 rather than the tile shrinking.
 - **Paint is the shell's; the mark consumes it.** The shell publishes `--surface`, `--food`, `--leaf`, `--steam`, `--sw` and `--mark-size`; a mark declares no colour of its own, which is what lets sixteen glyphs share one shell with no per-glyph checked rules. Steam is a third layer of the mark, not a feature of the tile.
-- **The chip is the same idea at thumb size.** 32 px tall, a 14 px slot, the same pocket, the same tick draw, the same clear-on-check and the same 4 px corner; only the slot and the label placement differ. That is why the pocket is drawn on the tile too — the smaller version already promised it.
+- **The chip is the same idea at thumb size.** 32 px tall, a 14 px slot, the same pocket, the same tick draw, the same clear-on-check and the same 4 px corner; only the slot and the label placement differ. That is why the pocket is drawn on the tile too — the smaller version already promised it. Board: `onboarding.canvas#var_7df99a16189d` (`Chip: the same shell at thumb size`).
+- **A staple the Cook typed is a token, not a chip.** Same 32 px height, hairline and 4 px corner, but no pocket and no tick: it exists because they said so, so it is removed with a cross rather than unticked. Board: `onboarding.canvas#var_staples` (`Your own`), phone `#var_staplesphone375`.
+- **Where the chip describes the ingredient rather than selecting it, the state is a badge, not a tick and not a word.** `cooked` is a 24 × 18 gold slug — `--primary` ground, `--primary-foreground` ink — carrying a 12 px flame, because gold is heat in this vocabulary ([icons.md § The state badge](./icons.md#the-state-badge-cooked-and-left-out)). It is drawn only when the chip is marked and the chip itself does not tint, so the pair reads as cooked against raw rather than chosen against unchosen; a raw chip simply has no badge. The twin is `left out`, the same slug outlined in `--destructive` with a slash, for the ingredient the Diet strips out (`pantry.canvas#var_3dae9c660aaf`). Boards: `onboarding.canvas#var_cookingstate`, the rejected cuts at `#var_badgetest`.
 - **Focus** is `outline: 2px solid var(--ring)` at `outline-offset: 2px`; **press** is `translateY(1px)` on `--ease-squish`; **hover** moves surface, border and pocket on `--ease-linear` at `--duration-tick`. Everything that travels collapses under `prefers-reduced-motion: reduce`; the colour change stays.
 
 ---
+
+## The setup sheet
+
+The four onboarding steps are one sheet, not four screens: the same frame, the same shelf label, the same two-column grid, the same close, the same actions.
+
+- **Two columns, and the right one is named for its job.** Left is the setting; right is **"What it changes"**. Every note under it answers *what happens if I set this*, so "What it does" is retired (26 Nov 2026) and the one header is used across Devices, Diet, Staples and Cooking state.
+- **A legend marks a change of class; a rule marks a group.** Covered by [theme.md § Dividers](./theme.md#dividers): the catalogue runs under one legend with its sub-heads inside it, and "Your own" takes its own legend because it is a different kind of thing.
+- **The close recaps the settings, and carries a plate only when there is arithmetic.** The Diet sheet's plate multiplies servings by kcal; Staples, Devices and Cooking state have nothing to add up, so they end on the recap alone with the actions beneath. A plate without a sum is a claim the sheet cannot make.
+- Boards on `onboarding.canvas`: Devices `#var_devices`, Diet `#var_sumrecut` and `#var_dietphone375`, Staples `#var_staples` and `#var_staplesphone375`, Cooking state `#var_cookingstate`.
 
 ## Visual direction
 

@@ -1,0 +1,174 @@
+{
+  "contract": "Closed divider vocabulary for Chef Llama. A divider says two things are the same object in different classes. A variant owns a width, an ink and a geometry, so adding one is a decision, not a detail. See docs/theme.md, Dividers.",
+  "budget": {
+    "variants": 4,
+    "inks": 3,
+    "widths": 3,
+    "registers": 3
+  },
+  "values": {
+    "inks": {
+      "rule": "var(--border)",
+      "sum": "color-mix(in oklab, var(--primary) 62%, var(--foreground))",
+      "edge": "color-mix(in oklab, var(--foreground) 58%, var(--background))"
+    },
+    "widths": {
+      "thin": "1px",
+      "medium": "2px",
+      "thick": "3px"
+    }
+  },
+  "variants": {
+    "record": {
+      "width": "thin",
+      "ink": "rule",
+      "geometry": "full content width, inset to the record's own columns",
+      "job": "One per row of a repeating list; holds a row across five columns of figures without the eye slipping to the next",
+      "notFor": "Under four rows, a summary, a stacked phone list",
+      "registers": [
+        "table"
+      ],
+      "firstUse": "/account/billing"
+    },
+    "group": {
+      "width": "thin",
+      "ink": "rule",
+      "geometry": "full content width; stops at the aside gap where the aside carries its own edge",
+      "job": "The first group after a change of class: settings then the result, the work then its arithmetic",
+      "notFor": "Inside a group, or two groups in a row with nothing between them",
+      "registers": [
+        "form",
+        "table"
+      ],
+      "firstUse": "/onboarding, step 2"
+    },
+    "total": {
+      "width": "medium",
+      "ink": "sum",
+      "geometry": "the measurement box only, at the block-start of the result",
+      "job": "An arithmetic boundary: figures above, the sum below. Once per plate, and the one non-state use of medium",
+      "notFor": "A per-row figure, a column of deltas, anything that is not a sum",
+      "registers": [
+        "form",
+        "table"
+      ],
+      "firstUse": "/onboarding, step 2 (dish total)"
+    },
+    "edge": {
+      "width": "thin",
+      "liveWidth": "medium",
+      "ink": "edge",
+      "geometry": "the control's own inline extent, at its block-end",
+      "job": "A field's identity at rest: the 3.2:1 line that says where to type. The live layer repeats it on focus",
+      "notFor": "A container, a group, a list, a card",
+      "registers": [
+        "form",
+        "table",
+        "editorial"
+      ],
+      "firstUse": "/onboarding, step 2 (diet name)"
+    }
+  },
+  "ownership": {
+    "rule": "A divider is drawn by the element that names the class, never by the element beneath it.",
+    "sheetHead": "The line under a sheet's two column names is the head's own border-block-end; the first row draws no start rule, so the line cannot outlive the labels. Below 56rem the head is not drawn and the line leaves with it.",
+    "reason": "An orphaned rule says two things differ when the page has already stopped making the distinction the rule was drawn for."
+  },
+  "registers": {
+    "form": {
+      "dividesBy": "air, rank, column",
+      "permits": [
+        "group",
+        "total",
+        "edge"
+      ],
+      "refuses": [
+        "record",
+        "vertical",
+        "perforation",
+        "offset-shadow-on-a-data-surface",
+        "bleed-band"
+      ],
+      "lineBudget": "one group per group"
+    },
+    "table": {
+      "dividesBy": "the row rule",
+      "permits": [
+        "record",
+        "group",
+        "total",
+        "edge"
+      ],
+      "refuses": [
+        "vertical",
+        "perforation",
+        "offset-shadow",
+        "bleed-band"
+      ],
+      "lineBudget": "one record per row"
+    },
+    "editorial": {
+      "dividesBy": "bleed band, tape, perforation, offset shadow",
+      "permits": [
+        "edge",
+        "perforation",
+        "offset-shadow",
+        "bleed-band"
+      ],
+      "refuses": [
+        "record",
+        "group",
+        "total",
+        "vertical"
+      ],
+      "lineBudget": "zero lines"
+    }
+  },
+  "adoption": {
+    "checks": [
+      "It names a class no variant names: a new kind of boundary, not a fainter amount of an old one.",
+      "It owns its ink. A fourth ink means the vocabulary is wrong, not extended.",
+      "It pays rent: three uses across two surfaces, or it stays a literal and is deleted next pass.",
+      "It is a border. A box-shadow, a gradient, a pseudo-element or an image makes it a device, not a divider."
+    ],
+    "closedAt": 4,
+    "note": "A fifth variant changes this manifest and docs/theme.md in the same commit that first uses it."
+  },
+  "census": {
+    "measuredAt": "2026-11-26T18:45:00.000Z",
+    "scope": [
+      "onboarding (Diet step)",
+      "account (Billing, Account 1)",
+      "landing (Saffron 5)"
+    ],
+    "method": "border and ring declarations counted per node, then classified as divider, surface edge or device",
+    "found": {
+      "onboarding": {
+        "declarations": 24,
+        "inks": 8,
+        "ringShadows": 6,
+        "offsetShadows": 3
+      },
+      "account": {
+        "declarations": 33,
+        "inks": 1,
+        "ringShadows": 1,
+        "offsetShadows": 0
+      },
+      "landing": {
+        "declarations": 10,
+        "inks": 2,
+        "ringShadows": 0,
+        "offsetShadows": 7
+      }
+    },
+    "after": {
+      "closeBlock": {
+        "found": 6,
+        "left": 3
+      },
+      "inks": 3,
+      "violations": 0
+    }
+  }
+}
