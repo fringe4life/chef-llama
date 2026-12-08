@@ -16,6 +16,7 @@ they never carry decisions. Grill-round issue comments are context only.
 Change a decision only by editing that Decided section in a PR Coinnich approves.
 If a task needs a decision, add it to the topic's Open section.
 Write decisions inline in the topic file; ADR-writing skills do that too (see `docs/skills.md`).
+Settled-decision index: `docs/DECISIONS.md`.
 
 Topic files:
 `docs/ads.md` `docs/ai.md` `docs/auth.md` `docs/caching.md` `docs/chart.md`
