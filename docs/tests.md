@@ -79,3 +79,18 @@
 - Whether the route contract should also run against production after deploy (the synthetic check already covers production).
 - Keep the < 2 s suite budget (fail > 5 s) for schema goldens?
 - Lighthouse / web-perf budgets: gate or informational?
+
+## Candidate: TanStack Oracles
+
+Not a decision. Status: under evaluation, not adopted.
+
+- Links: [TanStack Oracles docs](https://tanstack.com/oracles/latest) and
+  [TanStack/oracles on GitHub](https://github.com/TanStack/oracles).
+- What it is: alpha (v0.0.1, Dec 2026). Property-based, model-based and mutation
+  testing of executable "laws" via `oracleProperty`.
+- Requirements: Vitest 4.1 or later, fast-check 4 and Node 20 or later. The Vitest
+  requirement is met: `package.json` pins `"vitest": "5.1.2"`.
+- Mutation runs belong in CI only, never on the maintainer's low-spec local PC.
+- First pilot, when the time comes: the rule that a recipe needs at least 3 pantry
+  chips, not counting staples. Later candidates: credit/payment maths and the
+  commit-identity rules.
