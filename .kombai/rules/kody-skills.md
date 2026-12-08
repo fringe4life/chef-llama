@@ -9,6 +9,8 @@ Load a skill with the Kody `search` tool, passing the exact entity:
 
 - `chef-llama-feature`: any feature, or code under `src/features`.
   `search({ entity: "package:chef-llama-feature#skills/chef-llama-feature/SKILL.md" })`
+- `chef-llama-coordination`: who does what, commit identity, PR flow, and decisions living in docs/.
+  `search({ entity: "package:chef-llama-coordination#skills/chef-llama-coordination/SKILL.md" })`
 - `see-pr-through`: driving a PR through CI and reviews (never merges unless Coinnich asked).
   `search({ entity: "package:see-pr-through#skills/see-pr-through/SKILL.md" })`
 
@@ -24,6 +26,18 @@ Kombai loads this file automatically as a Project Rule. Use these short summarie
   weights are 400 and 700 only. No raw colours, lengths or z-index.
 - Workers Cache is on; the default is `private, no-store`. Cache only through `publicCache(...)`.
 - Use bun and exact dependency versions. Decisions live in the `docs/` topic files, written inline.
+
+### chef-llama-coordination (summary)
+- Routing: UI goes to Critiquito, code to Engineering Lead, preview QA to QA Tester, and
+  updates go through the Chef Llama Project Coordinator.
+- Identity: noreply author and committer, one Co-authored-by trailer, never a personal email.
+  Kody git-lane commits default to the Kody account email, so set `user.email` to
+  `9681404+fringe4life@users.noreply.github.com` in that clone first. Avoid Kody
+  `repoCommit` for repo-backed packages: it has no author field.
+- PRs: open ready for review, run see-pr-through, squash pinned to the head. No merge, payment
+  or email without Coinnich's own-words yes. No force-push or rebase.
+- Decisions: they live in the `docs/` topic files and are indexed in `docs/DECISIONS.md`;
+  comments are context only.
 
 ### see-pr-through (summary)
 - Watches a PR through inbound GitHub webhooks. Never poll GitHub, never post PR comments.
