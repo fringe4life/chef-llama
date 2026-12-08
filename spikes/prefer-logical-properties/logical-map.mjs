@@ -1,0 +1,87 @@
+const SIDES = [
+  ["Top", "BlockStart"],
+  ["Bottom", "BlockEnd"],
+  ["Left", "InlineStart"],
+  ["Right", "InlineEnd"],
+];
+
+export const PROPERTY_PAIRS = Object.freeze(
+  Object.fromEntries([
+    ["width", "inlineSize"],
+    ["height", "blockSize"],
+    ["minWidth", "minInlineSize"],
+    ["maxWidth", "maxInlineSize"],
+    ["minHeight", "minBlockSize"],
+    ["maxHeight", "maxBlockSize"],
+    ["containIntrinsicWidth", "containIntrinsicInlineSize"],
+    ["containIntrinsicHeight", "containIntrinsicBlockSize"],
+    ["borderTopLeftRadius", "borderStartStartRadius"],
+    ["borderTopRightRadius", "borderStartEndRadius"],
+    ["borderBottomRightRadius", "borderEndEndRadius"],
+    ["borderBottomLeftRadius", "borderEndStartRadius"],
+    ...SIDES.flatMap(([physical, logical]) => [
+      [`margin${physical}`, `margin${logical}`],
+      [`padding${physical}`, `padding${logical}`],
+      [`border${physical}Width`, `border${logical}Width`],
+      [`border${physical}Style`, `border${logical}Style`],
+      [`border${physical}Color`, `border${logical}Color`],
+      [`scrollMargin${physical}`, `scrollMargin${logical}`],
+      [`scrollPadding${physical}`, `scrollPadding${logical}`],
+      [physical.toLowerCase(), `inset${logical}`],
+    ]),
+  ]),
+);
+
+export const VALUE_PAIRS = Object.freeze({
+  textAlign: { left: "start", right: "end" },
+  float: { left: "inline-start", right: "inline-end" },
+  clear: { left: "inline-start", right: "inline-end" },
+  resize: { horizontal: "inline", vertical: "block" },
+});
+
+export const NO_LOGICAL_FORM = new Set([
+  "overflowX",
+  "overflowY",
+  "overscrollBehaviorX",
+  "overscrollBehaviorY",
+  "boxShadow",
+  "transform",
+  "transformOrigin",
+  "translate",
+  "rotate",
+  "scale",
+  "background",
+  "backgroundImage",
+  "backgroundPosition",
+  "backgroundPositionX",
+  "backgroundPositionY",
+  "objectFit",
+  "objectPosition",
+  "clipPath",
+  "shapeOutside",
+  "maskPosition",
+  "borderImage",
+  "borderImageSource",
+  "borderImageSlice",
+  "borderImageWidth",
+  "borderImageOutset",
+  "borderImageRepeat",
+  "aspectRatio",
+  "lineHeight",
+  "letterSpacing",
+  "captionSide",
+  "inset",
+  "margin",
+  "padding",
+  "borderWidth",
+  "borderStyle",
+  "borderColor",
+  "borderRadius",
+]);
+
+export const ABOVE_FLOOR = new Set([
+  "overflowInline",
+  "overflowBlock",
+  "overscrollBehaviorInline",
+  "overscrollBehaviorBlock",
+]);

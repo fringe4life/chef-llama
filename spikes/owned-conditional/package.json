@@ -1,0 +1,14 @@
+{
+  "name": "spike-owned-conditional",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.15.0",
+    "svelte": "^5.59.1",
+    "svelte-eslint-parser": "^1.12.0"
+  }
+}
