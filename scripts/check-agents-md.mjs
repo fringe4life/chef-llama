@@ -124,28 +124,46 @@ function fenceMarker(line) {
 	return { char: ch, length: j - i, info: line.slice(j) };
 }
 
-/** True when a real (not fenced-code) line is a `## Decided` heading. */
-function hasDecidedHeading(text) {
+/**
+ * Advance fence state for one line.
+ * Returns { fence, skip } — skip means the line is a fence marker (never content).
+ */
+function advanceFence(fence, line) {
+	const marker = fenceMarker(line);
+	if (!marker) return { fence, skip: false };
+	if (fence === null) {
+		// A backtick fence's info string may not contain backticks.
+		if (!(marker.char === "`" && marker.info.includes("`"))) {
+			return { fence: { char: marker.char, length: marker.length }, skip: true };
+		}
+		return { fence: null, skip: true };
+	}
+	if (
+		marker.char === fence.char &&
+		marker.length >= fence.length &&
+		marker.info.trim() === ""
+	) {
+		return { fence: null, skip: true };
+	}
+	return { fence, skip: true };
+}
+
+/** Yield each non-fenced line of markdown text. */
+function* unfencedLines(text) {
 	let fence = null;
 	for (const line of text.split("\n")) {
-		const marker = fenceMarker(line);
-		if (marker) {
-			if (fence === null) {
-				// A backtick fence's info string may not contain backticks.
-				if (!(marker.char === "`" && marker.info.includes("`"))) {
-					fence = { char: marker.char, length: marker.length };
-				}
-			} else if (
-				marker.char === fence.char &&
-				marker.length >= fence.length &&
-				marker.info.trim() === ""
-			) {
-				fence = null;
-			}
-			continue;
-		}
+		const next = advanceFence(fence, line);
+		fence = next.fence;
+		if (next.skip) continue;
+		if (fence !== null) continue;
+		yield line;
+	}
+}
+
+/** True when a real (not fenced-code) line is a `## Decided` heading. */
+function hasDecidedHeading(text) {
+	for (const line of unfencedLines(text)) {
 		if (
-			fence === null &&
 			line.startsWith("## Decided") &&
 			(line.length === "## Decided".length || line["## Decided".length] === " ")
 		) {
@@ -157,39 +175,36 @@ function hasDecidedHeading(text) {
 
 /** GFM-ish heading id: lowercase, drop punctuation, collapse whitespace to hyphens. */
 export function headingSlug(raw) {
-	return raw
-		.replace(/[ \t]+#+\s*$/, "")
+	let title = raw.trimEnd();
+	// Strip optional trailing ATX closing hashes (` ##`).
+	const hashClose = /[ \t]+#+$/.exec(title);
+	if (hashClose) title = title.slice(0, hashClose.index);
+	return title
 		.toLowerCase()
 		.replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, "")
 		.trim()
 		.replace(/\s+/g, "-");
 }
 
+/** ATX heading line: 1–6 hashes, space, title (no regex backtracking). */
+function atxHeadingTitle(line) {
+	let i = 0;
+	while (i < line.length && i < 6 && line[i] === "#") i += 1;
+	if (i === 0 || i > 6) return null;
+	if (line[i] !== " " && line[i] !== "\t") return null;
+	while (i < line.length && (line[i] === " " || line[i] === "\t")) i += 1;
+	const title = line.slice(i);
+	return title.length > 0 ? title : null;
+}
+
 /** Heading ids in a markdown file, skipping fenced code. Duplicates get -1, -2, … */
 export function headingIds(text) {
 	const ids = new Set();
 	const counts = new Map();
-	let fence = null;
-	for (const line of text.split("\n")) {
-		const marker = fenceMarker(line);
-		if (marker) {
-			if (fence === null) {
-				if (!(marker.char === "`" && marker.info.includes("`"))) {
-					fence = { char: marker.char, length: marker.length };
-				}
-			} else if (
-				marker.char === fence.char &&
-				marker.length >= fence.length &&
-				marker.info.trim() === ""
-			) {
-				fence = null;
-			}
-			continue;
-		}
-		if (fence !== null) continue;
-		const match = /^(#{1,6})[ \t]+(.+)$/.exec(line);
-		if (!match) continue;
-		const slug = headingSlug(match[2].trim());
+	for (const line of unfencedLines(text)) {
+		const title = atxHeadingTitle(line);
+		if (!title) continue;
+		const slug = headingSlug(title.trim());
 		if (!slug) continue;
 		const n = counts.get(slug) ?? 0;
 		counts.set(slug, n + 1);
@@ -198,10 +213,31 @@ export function headingIds(text) {
 	return ids;
 }
 
-const MD_HREF = /(?<!!)\[(?:[^\]]*)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
-
+/** Collect markdown link targets `[text](href)`, skipping image `![...](...)`. */
 export function markdownHrefs(text) {
-	return [...text.matchAll(MD_HREF)].map((match) => match[1]);
+	const hrefs = [];
+	let i = 0;
+	while (i < text.length) {
+		const openParen = text.indexOf("](", i);
+		if (openParen === -1) break;
+		let openBracket = openParen;
+		while (openBracket >= 0 && text[openBracket] !== "[") openBracket -= 1;
+		if (openBracket < 0) {
+			i = openParen + 2;
+			continue;
+		}
+		if (openBracket > 0 && text[openBracket - 1] === "!") {
+			i = openParen + 2;
+			continue;
+		}
+		const closeParen = text.indexOf(")", openParen + 2);
+		if (closeParen === -1) break;
+		const inside = text.slice(openParen + 2, closeParen).trim();
+		const href = inside.split(/\s+/, 1)[0];
+		if (href) hrefs.push(href);
+		i = closeParen + 1;
+	}
+	return hrefs;
 }
 
 function isAbsoluteOrSchemeHref(href) {
