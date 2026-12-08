@@ -31,6 +31,9 @@ Kombai loads this file automatically as a Project Rule. Use these short summarie
 - Routing: UI goes to Critiquito, code to Engineering Lead, preview QA to QA Tester, and
   updates go through the Chef Llama Project Coordinator.
 - Identity: noreply author and committer, one Co-authored-by trailer, never a personal email.
+  Kody git-lane commits default to the Kody account email, so set `user.email` to
+  `9681404+fringe4life@users.noreply.github.com` in that clone first. Avoid Kody
+  `repoCommit` for repo-backed packages: it has no author field.
 - PRs: open ready for review, run see-pr-through, squash pinned to the head. No merge, payment
   or email without Coinnich's own-words yes. No force-push or rebase.
 - Decisions: they live in the `docs/` topic files and are indexed in `docs/DECISIONS.md`;
