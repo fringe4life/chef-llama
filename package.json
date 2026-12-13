@@ -11,6 +11,7 @@
   },
   "lint-staged": {
     "AGENTS.md": "bun scripts/check-agents-md.mjs --staged",
+    "CONTRIBUTING.md": "bun scripts/check-agents-md.mjs --staged",
     "docs/**/*.md": "bun scripts/check-agents-md.mjs --staged"
   },
   "devDependencies": {

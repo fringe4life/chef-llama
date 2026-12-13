@@ -1,24 +1,17 @@
 # Agent rules — Chef Llama
 
-Nothing merges, is paid for, or is emailed without Coinnich's explicit yes.
-No force-push or rebase.
-Author and committer: `9681404+fringe4life@users.noreply.github.com`.
-The only trailer is `Co-authored-by: Coinnich <chefllamanz@gmail.com>`
-(merge commits too). Never put his personal (Proton) address in a commit,
-the repo, or committed config.
+Paid-for and emailed work need Coinnich's yes. Merge is gated auto-merge;
+escalate via `needs-ruling` / `needs-clarity`. Setup: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
-Use bun; pin exact dependency versions (no `^`, `~`, or `*`).
-Do not skip Git hooks (`--no-verify`, `HUSKY=0`); fix the lint error.
+## Docs map
 
-Decisions live only in `docs/` topic files (each has Decided and Open).
-There are no ADRs. GitHub issues are short tasks that link to a topic;
-they never carry decisions. Grill-round issue comments are context only.
-Change a decision only by editing that Decided section in a PR Coinnich approves.
-If a task needs a decision, add it to the topic's Open section.
-Write decisions inline in the topic file; ADR-writing skills do that too (see `docs/skills.md`).
-Settled-decision index: `docs/DECISIONS.md`.
+| Concern | Doc | Read it when |
+| --- | --- | --- |
+| Setup, commands, identity, PR flow | [`CONTRIBUTING.md`](./CONTRIBUTING.md) | installing, committing, opening a PR |
+| Settled-decision index | [`docs/DECISIONS.md`](./docs/DECISIONS.md) | looking up a locked choice |
+| Qodo review | [`REVIEW.md`](./REVIEW.md) | reviewing a PR as Qodo |
 
-Topic files:
+Topic files (Decided / Open; no ADRs — ADR skills write inline in Decided):
 `docs/ads.md` `docs/ai.md` `docs/auth.md` `docs/caching.md` `docs/chart.md`
 `docs/ci.md` `docs/cursor-hooks.md` `docs/data.md` `docs/factory.md`
 `docs/folder-organisation.md` `docs/GLOSSARY.md` `docs/icons.md` `docs/lint.md`
@@ -26,4 +19,11 @@ Topic files:
 `docs/security.md` `docs/seo.md` `docs/skills.md` `docs/tests.md`
 `docs/theme.md` `docs/v2.md`
 
-Kody-stored skills: load them as `.kombai/rules/kody-skills.md` says.
+## Agent skills map
+
+Load with Kody `search({ entity })`. Host: [`.kombai/rules/kody-skills.md`](./.kombai/rules/kody-skills.md).
+- feature: `package:@fringe4life/chef-llama#skills/feature/SKILL.md`
+- coordination: `package:@fringe4life/chef-llama#skills/coordination/SKILL.md`
+- brands: `package:@fringe4life/chef-llama#skills/brands/SKILL.md`
+- design-briefs: `package:@fringe4life/chef-llama#skills/design-briefs/SKILL.md`
+- see-pr-through: `package:see-pr-through#skills/see-pr-through/SKILL.md`

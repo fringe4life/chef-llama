@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Guardrail for AGENTS.md size, line length, and docs topic index.
+ * Guardrail for AGENTS.md size, line length, docs topic index, and front-door links.
  * No dependencies. Exit 1 with clear messages on violation.
  */
 import { execFileSync } from "node:child_process";
@@ -9,9 +9,10 @@ import { dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ROOT_AGENTS_MAX = 30;
+export const ROOT_AGENTS_MAX = 30;
 const NESTED_AGENTS_MAX = 40;
 const LINE_MAX = 120;
+const FRONT_DOORS = ["AGENTS.md", "CONTRIBUTING.md"];
 const errors = [];
 // Flag args only; lint-staged may append staged filenames — ignore those.
 const FLAGS = process.argv.slice(2).filter((arg) => arg.startsWith("-"));
@@ -109,7 +110,82 @@ function listedDocsPaths(agentsText) {
 	for (const match of agentsText.matchAll(re)) {
 		paths.add(match[0].slice(1, -1));
 	}
+	for (const href of markdownHrefs(agentsText)) {
+		if (isAbsoluteOrSchemeHref(href)) continue;
+		const resolved = resolveLocalHref("AGENTS.md", href);
+		if (resolved.error || !resolved.rel) continue;
+		if (resolved.rel.startsWith("docs/") && resolved.rel.endsWith(".md")) {
+			paths.add(resolved.rel);
+		}
+	}
 	return paths;
+}
+
+export function physicalLineCountErrors(rel, text, max) {
+	const count = physicalLines(text).length;
+	if (count > max) {
+		return [`${rel} has ${count} physical lines (max ${max}; blanks count)`];
+	}
+	return [];
+}
+
+function decodeHrefPart(value) {
+	try {
+		return { value: decodeURIComponent(value) };
+	} catch {
+		return { error: "invalid URL escape" };
+	}
+}
+
+function resolveLocalHref(sourceRel, href) {
+	const hashAt = href.indexOf("#");
+	const rawPath = hashAt === -1 ? href : href.slice(0, hashAt);
+	const rawHash = hashAt === -1 ? "" : href.slice(hashAt + 1);
+	const pathDec = rawPath ? decodeHrefPart(rawPath) : { value: "" };
+	if (pathDec.error) return { error: pathDec.error };
+	const hashDec = rawHash ? decodeHrefPart(rawHash) : { value: "" };
+	if (hashDec.error) return { error: hashDec.error };
+	const sourceDir = posix.dirname(sourceRel);
+	const rel = pathDec.value
+		? posix.normalize(posix.join(sourceDir, pathDec.value))
+		: sourceRel;
+	return { rel, hash: hashDec.value ?? "" };
+}
+
+/**
+ * Fail when a markdown link in `sourceRel` points at a missing repo file or heading.
+ * `files` maps repo-relative paths to file text, or null when the path is missing.
+ */
+export function localMarkdownLinkErrors(sourceRel, text, files) {
+	const errors = [];
+	const idCache = new Map();
+	for (const href of markdownHrefs(text)) {
+		if (isAbsoluteOrSchemeHref(href)) continue;
+		const resolved = resolveLocalHref(sourceRel, href);
+		if (resolved.error) {
+			errors.push(`${sourceRel} links to ${href}, which has an invalid URL escape`);
+			continue;
+		}
+		const { rel, hash } = resolved;
+		if (rel === ".." || rel.startsWith("../")) {
+			errors.push(`${sourceRel} links to ${href}, which is outside the repo`);
+			continue;
+		}
+		if (!files.has(rel) || files.get(rel) === null) {
+			errors.push(`${sourceRel} links to ${href}, but that file does not exist`);
+			continue;
+		}
+		if (!hash) continue;
+		let ids = idCache.get(rel);
+		if (!ids) {
+			ids = headingIds(files.get(rel));
+			idCache.set(rel, ids);
+		}
+		if (!ids.has(hash)) {
+			errors.push(`${sourceRel} links to ${href}, but that heading does not exist`);
+		}
+	}
+	return errors;
 }
 
 /** Parse an opening/closing fence marker; null if the line is not a fence. */
@@ -173,7 +249,7 @@ function hasDecidedHeading(text) {
 	return false;
 }
 
-/** GFM-ish heading id: lowercase, drop punctuation, collapse whitespace to hyphens. */
+/** GFM heading id: lowercase, drop punctuation, each remaining space becomes a hyphen. */
 export function headingSlug(raw) {
 	let title = raw.trimEnd();
 	// Strip optional trailing ATX closing hashes (` ##`).
@@ -183,7 +259,7 @@ export function headingSlug(raw) {
 		.toLowerCase()
 		.replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, "")
 		.trim()
-		.replace(/\s+/g, "-");
+		.replace(/\s/g, "-");
 }
 
 /** ATX heading line: 1–6 hashes, space, title (no regex backtracking). */
@@ -213,29 +289,101 @@ export function headingIds(text) {
 	return ids;
 }
 
-/** Collect markdown link targets `[text](href)`, skipping image `![...](...)`. */
+/** Replace inline code spans with spaces so `[text](href)` examples are not links. */
+function stripInlineCode(line) {
+	let out = "";
+	let i = 0;
+	while (i < line.length) {
+		if (line[i] !== "`") {
+			out += line[i];
+			i += 1;
+			continue;
+		}
+		let ticks = 1;
+		while (i + ticks < line.length && line[i + ticks] === "`") ticks += 1;
+		const close = line.indexOf("`".repeat(ticks), i + ticks);
+		if (close === -1) {
+			out += line.slice(i);
+			break;
+		}
+		out += " ".repeat(close + ticks - i);
+		i = close + ticks;
+	}
+	return out;
+}
+
+function linkScanText(text) {
+	const lines = [];
+	for (const line of unfencedLines(text)) {
+		lines.push(stripInlineCode(line));
+	}
+	return lines.join("\n");
+}
+
+function collapseLabel(label) {
+	return label.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+function collectReferenceDestinations(scanText) {
+	const defs = new Map();
+	for (const line of scanText.split("\n")) {
+		const match = /^ {0,3}\[([^\]]+)\]:\s*<?([^\s>]+)>?/.exec(line);
+		if (!match) continue;
+		const label = collapseLabel(match[1]);
+		if (!defs.has(label)) defs.set(label, match[2]);
+	}
+	return defs;
+}
+
+function unwrapAngleHref(href) {
+	if (href.startsWith("<") && href.endsWith(">")) return href.slice(1, -1);
+	return href;
+}
+
+/** Collect markdown link targets, skipping fenced/inline code and resolving references. */
 export function markdownHrefs(text) {
+	const scan = linkScanText(text);
+	const defs = collectReferenceDestinations(scan);
 	const hrefs = [];
 	let i = 0;
-	while (i < text.length) {
-		const openParen = text.indexOf("](", i);
-		if (openParen === -1) break;
-		let openBracket = openParen;
-		while (openBracket >= 0 && text[openBracket] !== "[") openBracket -= 1;
-		if (openBracket < 0) {
-			i = openParen + 2;
+	while (i < scan.length) {
+		if (scan[i] !== "[") {
+			i += 1;
 			continue;
 		}
-		if (openBracket > 0 && text[openBracket - 1] === "!") {
-			i = openParen + 2;
+		if (i > 0 && scan[i - 1] === "!") {
+			i += 1;
 			continue;
 		}
-		const closeParen = text.indexOf(")", openParen + 2);
-		if (closeParen === -1) break;
-		const inside = text.slice(openParen + 2, closeParen).trim();
-		const href = inside.split(/\s+/, 1)[0];
-		if (href) hrefs.push(href);
-		i = closeParen + 1;
+		const close = scan.indexOf("]", i + 1);
+		if (close === -1) break;
+		const after = scan[close + 1];
+		if (after === "(") {
+			const end = scan.indexOf(")", close + 2);
+			if (end === -1) break;
+			const inside = scan.slice(close + 2, end).trim();
+			const href = unwrapAngleHref(inside.split(/\s+/, 1)[0] ?? "");
+			if (href) hrefs.push(href);
+			i = end + 1;
+			continue;
+		}
+		if (after === "[") {
+			const end = scan.indexOf("]", close + 2);
+			if (end === -1) break;
+			const ref = scan.slice(close + 2, end);
+			const label = collapseLabel(ref || scan.slice(i + 1, close));
+			const dest = defs.get(label);
+			if (dest) hrefs.push(dest);
+			i = end + 1;
+			continue;
+		}
+		if (after === ":") {
+			i = close + 1;
+			continue;
+		}
+		const dest = defs.get(collapseLabel(scan.slice(i + 1, close)));
+		if (dest) hrefs.push(dest);
+		i = close + 1;
 	}
 	return hrefs;
 }
@@ -253,10 +401,14 @@ export function decisionLinkErrors(indexText, files) {
 	const idCache = new Map();
 	for (const href of markdownHrefs(indexText)) {
 		if (isAbsoluteOrSchemeHref(href)) continue;
-		const hashAt = href.indexOf("#");
-		const pathPart = hashAt === -1 ? href : href.slice(0, hashAt);
-		const hash = hashAt === -1 ? "" : decodeURIComponent(href.slice(hashAt + 1));
-		const rel = posix.normalize(posix.join("docs", pathPart || "."));
+		const resolved = resolveLocalHref("docs/DECISIONS.md", href);
+		if (resolved.error) {
+			errors.push(
+				`docs/DECISIONS.md links to ${href}, which has an invalid URL escape`,
+			);
+			continue;
+		}
+		const { rel, hash } = resolved;
 		if (rel === ".." || rel.startsWith("../")) {
 			errors.push(
 				`docs/DECISIONS.md links to ${href}, which is outside the repo docs tree`,
@@ -312,12 +464,9 @@ async function main() {
 	}
 
 	const rootText = await readText("AGENTS.md");
-	const rootLines = physicalLines(rootText);
-	if (rootLines.length > ROOT_AGENTS_MAX) {
-		errors.push(
-			`root AGENTS.md has ${rootLines.length} physical lines (max ${ROOT_AGENTS_MAX}; blanks count)`,
-		);
-	}
+	errors.push(
+		...physicalLineCountErrors("AGENTS.md", rootText, ROOT_AGENTS_MAX),
+	);
 
 	const agentsFiles = await collectAgentsFiles(ROOT);
 	for (const file of agentsFiles) {
@@ -376,14 +525,33 @@ async function main() {
 		const files = new Map();
 		for (const href of markdownHrefs(indexText)) {
 			if (isAbsoluteOrSchemeHref(href)) continue;
-			const hashAt = href.indexOf("#");
-			const pathPart = hashAt === -1 ? href : href.slice(0, hashAt);
-			const rel = posix.normalize(posix.join("docs", pathPart || "."));
+			const resolved = resolveLocalHref("docs/DECISIONS.md", href);
+			if (resolved.error) continue;
+			const rel = resolved.rel;
 			if (rel === ".." || rel.startsWith("../") || files.has(rel)) continue;
 			const kind = await pathKind(rel);
 			files.set(rel, kind === "file" ? await readText(rel) : null);
 		}
 		errors.push(...decisionLinkErrors(indexText, files));
+	}
+
+	const frontDoorFiles = new Map();
+	for (const rel of FRONT_DOORS) {
+		if ((await pathKind(rel)) !== "file") continue;
+		const text = rel === "AGENTS.md" ? rootText : await readText(rel);
+		frontDoorFiles.set(rel, text);
+		for (const href of markdownHrefs(text)) {
+			if (isAbsoluteOrSchemeHref(href)) continue;
+			const resolved = resolveLocalHref(rel, href);
+			if (resolved.error) continue;
+			const target = resolved.rel;
+			if (target === ".." || target.startsWith("../") || frontDoorFiles.has(target)) {
+				continue;
+			}
+			const kind = await pathKind(target);
+			frontDoorFiles.set(target, kind === "file" ? await readText(target) : null);
+		}
+		errors.push(...localMarkdownLinkErrors(rel, text, frontDoorFiles));
 	}
 
 	printAndExit();
