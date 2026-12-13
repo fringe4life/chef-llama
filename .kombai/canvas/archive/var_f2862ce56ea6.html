@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+  :root {
+    color-scheme: light dark;
+    --background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+    --foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+    --card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+    --secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+    --muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+    --primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+    --primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+    --accent: light-dark(oklch(0.938 0.060 86), oklch(0.310 0.045 78));
+    --accent-foreground: light-dark(oklch(0.320 0.065 70), oklch(0.915 0.045 86));
+    --border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+    --veg-ink: light-dark(oklch(0.450 0.130 140), oklch(0.790 0.120 140));
+    --radius: 0.5rem;
+    --radius-sm: 4px;
+    --radius-md: var(--radius);
+    --radius-lg: calc(var(--radius) + 4px);
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h2, p, ol, li { margin: 0; padding: 0; }
+  ol { list-style: none; }
+  a { color: inherit; }
+
+  .packs { padding: 64px 0 72px; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .head h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .head p { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
+
+  .grid { margin-top: 24px; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+  .pack {
+    display: flex; flex-direction: column;
+    border: 1px solid var(--border); border-radius: var(--radius-lg);
+    background: var(--card); overflow: hidden; min-height: 236px;
+  }
+  .pack__head { display: flex; justify-content: flex-start; padding: 14px 14px 0; min-height: 36px; }
+  .flag {
+    display: inline-flex; align-items: center; min-height: 22px; padding: 0 7px;
+    border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-foreground);
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  .stub { flex: 1; display: grid; grid-template-columns: 92px minmax(0, 1fr); margin-top: 8px; }
+  .spine {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-start; gap: 3px;
+    padding: 12px 0 0 12px; border-right: 1px solid var(--border);
+    background: color-mix(in oklab, var(--secondary) 72%, var(--card));
+  }
+  .spine i {
+    position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--f) * (100% - 56px));
+    background: linear-gradient(to top, color-mix(in oklab, var(--primary) 70%, var(--foreground)), var(--primary));
+  }
+  .spine__lab {
+    position: relative; z-index: 1;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.13em; text-transform: uppercase;
+    color: color-mix(in oklab, var(--foreground) 62%, transparent);
+  }
+  .spine__n { position: relative; z-index: 1; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 24px; line-height: 1; letter-spacing: -0.02em; }
+
+  .spec { display: flex; flex-direction: column; justify-content: center; padding: 12px 14px 14px; }
+  .price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 30px; line-height: 1; letter-spacing: -0.03em; }
+  .rate { margin-top: 6px; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11px; color: var(--muted-foreground); }
+
+  .buy {
+    margin: 0 14px 14px; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 0 8px; border: 1px solid var(--border); border-radius: var(--radius-md);
+    color: var(--foreground); font-size: 12px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .buy:hover { border-color: var(--foreground); }
+
+  .pack--starter { border-color: color-mix(in oklab, var(--veg-ink) 40%, var(--border)); }
+  .pack--starter .buy { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+  .pack--best { border-color: color-mix(in oklab, var(--primary) 55%, var(--border)); }
+
+  .fine { margin-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); }
+</style>
+<section aria-labelledby="credits-heading" class="packs" data-kid="1" data-name="credits pricing section" id="credits">
+<div class="wrap" data-kid="1-1" data-name="column wrapper for pricing content">
+<div class="head" data-kid="1-1-1" data-name="section heading row">
+<h2 data-kid="1-1-1-1" data-name='heading title "Credits"' id="credits-heading">Credits</h2>
+<p data-kid="1-1-1-2" data-name="heading subtitle about one-time purchase">One-time purchase. No subscription.</p>
+</div>
+<ol class="grid" data-kid="1-1-2" data-name="grid list of credit packs">
+<li class="pack pack--starter" data-kid="1-1-2-1" data-name="starter pack card">
+<div class="pack__head" data-kid="1-1-2-1-1" data-name="pack header slot"><span class="flag" data-kid="1-1-2-1-1-1" data-name="starter pack badge flag">Starter, once only</span></div>
+<div class="stub" data-kid="1-1-2-1-2" data-name="pack body layout container">
+<div class="spine" data-kid="1-1-2-1-2-1" data-name="credit meter spine panel">
+<i data-kid="1-1-2-1-2-1-1" data-name="credit meter fill bar" style="--f:0.29"></i>
+<span class="spine__lab" data-kid="1-1-2-1-2-1-2" data-name="spine unit label">Credits</span>
+<span class="spine__n" data-kid="1-1-2-1-2-1-3" data-name="spine credit count value">10</span>
+</div>
+<div class="spec" data-kid="1-1-2-1-2-2" data-name="pricing spec block">
+<p class="price" data-kid="1-1-2-1-2-2-1" data-name="starter pack price">NZ$4</p>
+<p class="rate" data-kid="1-1-2-1-2-2-2" data-name="starter pack per-credit rate">NZ$0.40 per Credit</p>
+</div>
+</div>
+<a class="buy" data-kid="1-1-2-1-3" data-name="starter pack buy button" href="/pantry">Buy Starter pack</a>
+</li>
+<li class="pack" data-kid="1-1-2-2" data-name="20 credit pack card">
+<div class="pack__head" data-kid="1-1-2-2-1" data-name="pack header slot"></div>
+<div class="stub" data-kid="1-1-2-2-2" data-name="pack body layout container">
+<div class="spine" data-kid="1-1-2-2-2-1" data-name="credit meter spine panel">
+<i data-kid="1-1-2-2-2-1-1" data-name="credit meter fill bar" style="--f:0.41"></i>
+<span class="spine__lab" data-kid="1-1-2-2-2-1-2" data-name="spine unit label">Credits</span>
+<span class="spine__n" data-kid="1-1-2-2-2-1-3" data-name="spine credit count value">20</span>
+</div>
+<div class="spec" data-kid="1-1-2-2-2-2" data-name="pricing spec block">
+<p class="price" data-kid="1-1-2-2-2-2-1" data-name="20 credit pack price">NZ$8</p>
+<p class="rate" data-kid="1-1-2-2-2-2-2" data-name="20 credit pack per-credit rate">NZ$0.40 per Credit</p>
+</div>
+</div>
+<a class="buy" data-kid="1-1-2-2-3" data-name="20 credit pack buy button" href="/pantry">Buy 20 Credits</a>
+</li>
+<li class="pack" data-kid="1-1-2-3" data-name="50 credit pack card">
+<div class="pack__head" data-kid="1-1-2-3-1" data-name="pack header slot"></div>
+<div class="stub" data-kid="1-1-2-3-2" data-name="pack body layout container">
+<div class="spine" data-kid="1-1-2-3-2-1" data-name="credit meter spine panel">
+<i data-kid="1-1-2-3-2-1-1" data-name="credit meter fill bar" style="--f:0.65"></i>
+<span class="spine__lab" data-kid="1-1-2-3-2-1-2" data-name="spine unit label">Credits</span>
+<span class="spine__n" data-kid="1-1-2-3-2-1-3" data-name="spine credit count value">50</span>
+</div>
+<div class="spec" data-kid="1-1-2-3-2-2" data-name="pricing spec block">
+<p class="price" data-kid="1-1-2-3-2-2-1" data-name="50 credit pack price">NZ$16</p>
+<p class="rate" data-kid="1-1-2-3-2-2-2" data-name="50 credit pack per-credit rate">NZ$0.32 per Credit</p>
+</div>
+</div>
+<a class="buy" data-kid="1-1-2-3-3" data-name="50 credit pack buy button" href="/pantry">Buy 50 Credits</a>
+</li>
+<li class="pack pack--best" data-kid="1-1-2-4" data-name="best rate pack card">
+<div class="pack__head" data-kid="1-1-2-4-1" data-name="pack header slot"><span class="flag" data-kid="1-1-2-4-1-1" data-name="best rate badge flag">Best rate</span></div>
+<div class="stub" data-kid="1-1-2-4-2" data-name="pack body layout container">
+<div class="spine" data-kid="1-1-2-4-2-1" data-name="credit meter spine panel">
+<i data-kid="1-1-2-4-2-1-1" data-name="credit meter fill bar" style="--f:1"></i>
+<span class="spine__lab" data-kid="1-1-2-4-2-1-2" data-name="spine unit label">Credits</span>
+<span class="spine__n" data-kid="1-1-2-4-2-1-3" data-name="spine credit count value">120</span>
+</div>
+<div class="spec" data-kid="1-1-2-4-2-2" data-name="pricing spec block">
+<p class="price" data-kid="1-1-2-4-2-2-1" data-name="120 credit pack price">NZ$32</p>
+<p class="rate" data-kid="1-1-2-4-2-2-2" data-name="120 credit pack per-credit rate">NZ$0.27 per Credit</p>
+</div>
+</div>
+<a class="buy" data-kid="1-1-2-4-3" data-name="120 credit pack buy button" href="/pantry">Buy 120 Credits</a>
+</li>
+</ol>
+<p class="fine" data-kid="1-1-3" data-name="footer fine print note">1 Credit pays for 1 Generate. Prices in NZD.</p>
+</div>
+</section></div>
+</body></html>

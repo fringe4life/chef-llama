@@ -138,7 +138,7 @@ All tokens — colour, radius, type, spacing, dividers and the light/dark switch
 
 StyleX-on-Svelte is **viable**, not a poor fit: official SvelteKit install (`@stylexjs/unplugin`) and `stylex.attrs` (class, not `className`), per [theme.md § StyleX dev runtime](./theme.md#stylex-dev-runtime).
 
-One design consequence worth keeping: neither the vegetarian tag nor the time / heat group has a colour token of its own — the tag takes the action colour, and heat is plain figures under a hairline divider.
+One design consequence worth keeping: neither the vegetarian tag nor the time / heat group has a colour token of its own — the tag takes the accent ink mix (`--accent` 62% with `--foreground`) because saffron at 12 px does not hold on the card, and heat is plain figures under a hairline divider.
 
 ---
 
@@ -148,7 +148,7 @@ Prefer these over shadcn JS overlays. Style with the theme's named variables ([t
 
 | Primitive | Where | Behavior |
 | --- | --- | --- |
-| **Popover API** (plain top-layer placement; no CSS anchor) | Ingredient **chips** | Click chip → popover: edit spelling, remove. Esc / light-dismiss. |
+| **Popover API** (plain top-layer placement; no CSS anchor) | Ingredient **chip menu** | Edit spelling, remove. The chip body is not the trigger: it toggles `uncooked` ↔ `cooked` in one tap (`aria-pressed`), and the × beside it always removes. Esc / light-dismiss. |
 | Same | Recipe card **⋯** | Save, copy link, not interested. |
 | Same | **Account** control | Menu: theme, credits, sign out. Top-end of header. |
 | Same or compact control | **Diet switcher** on `/pantry` | Sets the active Diet before Generate (v1 multi-Diet). Not a separate `/diet` route. |
@@ -164,6 +164,8 @@ Do not polyfill custom dropdowns. Focus: `outline: 2px solid var(--ring); outlin
 ## Numeric controls
 
 Servings and kcal are **ranges, not steppers or number inputs**: the value is exploratory and the shape of the scale carries information a text box cannot. Specimen: `onboarding.canvas#var_sumrecut` (`Diet E`) and `#var_dietphone375` (`Diet phone`) — the rails in place at both widths; the surface is the Diet step. Numbers: [product.md § Diet](./product.md#diet).
+
+The three arrangements that were drawn, and the handle study, are one board: `onboarding.canvas#var_88b5b2f45777` (`Numeric — three arrangements`), consolidated on 13 Dec 2026 from the four separate boards. T1's shared band and T1c's handle ship; T2's printed zones ship as the 600/850 bands and its derived total as the plate in the Diet close; T3's notches and focus ladder are dropped.
 
 - **One native `<input type="range">`, restyled.** No custom slider and no JS drag handling: `appearance: none`, with the thumb drawn on `::-webkit-slider-thumb` and `::-moz-range-thumb`. Keyboard stepping and the browser's own click-to-seek on the track come for free.
 - **No typed entry and no stepper.** The value is a live `<output>` at `--text-2xl` in `mono`, `--leading-solid`, `tabular-nums`, above the track; the caps label sits on the row above it.
@@ -191,7 +193,7 @@ One shell serves the Diet step's **Dietary requirements** and the devices field:
 - **Paint is the shell's; the mark consumes it.** The shell publishes `--surface`, `--food`, `--leaf`, `--steam`, `--sw` and `--mark-size`; a mark declares no colour of its own, which is what lets sixteen glyphs share one shell with no per-glyph checked rules. Steam is a third layer of the mark, not a feature of the tile.
 - **The chip is the same idea at thumb size.** 32 px tall, a 14 px slot, the same pocket, the same tick draw, the same clear-on-check and the same 4 px corner; only the slot and the label placement differ. That is why the pocket is drawn on the tile too — the smaller version already promised it. Board: `onboarding.canvas#var_7df99a16189d` (`Chip: the same shell at thumb size`).
 - **A staple the Cook typed is a token, not a chip.** Same 32 px height, hairline and 4 px corner, but no pocket and no tick: it exists because they said so, so it is removed with a cross rather than unticked. Board: `onboarding.canvas#var_staples` (`Your own`), phone `#var_staplesphone375`.
-- **Where the chip describes the ingredient rather than selecting it, the state is a badge, not a tick and not a word.** `cooked` is a 24 × 18 gold slug — `--primary` ground, `--primary-foreground` ink — carrying a 12 px flame, because gold is heat in this vocabulary ([icons.md § The state badge](./icons.md#the-state-badge-cooked-and-left-out)). It is drawn only when the chip is marked and the chip itself does not tint, so the pair reads as cooked against raw rather than chosen against unchosen; a raw chip simply has no badge. The twin is `left out`, the same slug outlined in `--destructive` with a slash, for the ingredient the Diet strips out (`pantry.canvas#var_3dae9c660aaf`). The glyph stays `aria-hidden`; the chip still names `cooked` or `left out` for a screen reader, so the badge is never the only telling. Boards: `onboarding.canvas#var_cookingstate`, the rejected cuts at `#var_badgetest`.
+- **Where the chip describes the ingredient rather than selecting it, the state is a badge, not a tick and not a word.** `cooked` is a 24 × 18 gold slug — `--primary` ground, `--primary-foreground` ink — carrying a 12 px flame, because gold is heat in this vocabulary ([icons.md § The state badge](./icons.md#the-state-badge-cooked-and-left-out)). It is drawn only when the chip is marked and the chip itself does not tint, so the pair reads as cooked against raw rather than chosen against unchosen; a raw chip simply has no badge. The twin is `left out`, the same slug outlined in `--destructive` with a slash, for the ingredient the Diet strips out (`pantry.canvas#var_3dae9c660aaf`). The glyph stays `aria-hidden`; the chip still names `cooked` or `left out` for a screen reader, so the badge is never the only telling. The chip body is the toggle — one press flips `uncooked` ↔ `cooked` with `aria-pressed`, so a mistaken mark costs one press — and the × removes; the × never doubles as edit. Boards: `onboarding.canvas#var_cookingstate`, the rejected cuts at `#var_badgetest`, the working screen at `pantry.canvas#var_3dae9c660aaf`.
 - **Focus** is `outline: 2px solid var(--ring)` at `outline-offset: 2px`; **press** is `translateY(1px)` on `--ease-squish`; **hover** moves surface, border and pocket on `--ease-linear` at `--duration-tick`. Everything that travels collapses under `prefers-reduced-motion: reduce`; the colour change stays.
 
 ---
@@ -220,7 +222,7 @@ One aesthetic: **working kitchen, not generative-AI purple.**
 
 ## Local mock
 
-The mock is the canvases in `.kombai/canvas/` — `index`, `landing`, `account`, `chart`, `type`, split on 2026-11-17 from the single `chef-llama.canvas` that came over from the old `larder` workspace, plus `onboarding` (added 2026-11-23) for the Diet step, its [numeric controls](#numeric-controls) and the [selection control](#selection-controls), and `devices` for the eight device marks with their states and motion. `index.canvas` lists the surface canvases and the node ids the docs cite; it does not carry `onboarding` or `devices` yet. **Fonts: system stacks only** ([theme.md](./theme.md#fonts)). **Not locked.**
+The mock is the canvases in `.kombai/canvas/`, one per surface: `index`, `landing`, `pantry`, `recipe`, `saved`, `account`, `pricing`, `brand`, `chart`, `type`, `onboarding` and `devices`. The split ran on 2026-11-17 from the single `chef-llama.canvas` that came over from the old `larder` workspace; that board was retired on 2026-12-13, with its 17 superseded rounds kept as HTML in `.kombai/canvas/archive/`. `pricing` was dropped on 2026-11-18 and restored on 2026-12-13. `onboarding` (added 2026-11-23) carries the Diet step, its [numeric controls](#numeric-controls) and the [selection control](#selection-controls); `devices` carries the eight device marks with their states and motion. `index.canvas` lists the surface canvases and the node ids the docs cite. **Fonts: system stacks only** ([theme.md](./theme.md#fonts)). **Not locked.**
 
 ---
 
