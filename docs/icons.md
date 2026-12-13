@@ -11,7 +11,7 @@
 - The drawing grammar is the one the Saffron boards already use (Saffron 2–5): an outlined vessel with solid dark handles, saffron for what is being cooked, green for raw garnish, and steam that starts when a surface is hovered or focused.
 
 ### The eight cooking methods
-- The `method` enum is `fry-pan`, `saucepan`, `oven`, `air-fryer`, `slow-cooker`, `pressure-cooker`, `grill`, `no-cook`. `devices` is an optional array of these with a maximum of three, in order.
+- The `method` enum is `fry-pan`, `saucepan`, `oven`, `air-fryer`, `slow-cooker`, `pressure-cooker`, `grill`, `no-cook`. Ownership is every method the Cook has, with no cap, recorded at onboarding. For a cook, `devices` is an optional array of three ranked choices from that set, in order — a separate list from ownership.
 - One glyph per method, and one only. Labels are **Fry pan** (not skillet — that is not the NZ word), **Saucepan**, **Oven**, **Air fryer**, **Slow cooker**, **Pressure cooker**, **Grill**, **No cook**.
 - The control shows them in enum order, which is also the physical order of a kitchen: hob (`fry-pan`, `saucepan`), oven, appliance (`air-fryer`, `slow-cooker`, `pressure-cooker`), fire (`grill`), none (`no-cook`). Fry pan and saucepan are adjacent at the head of the hob group so the pair is compared where it is most likely to be confused.
 - Every glyph is drawn on a 24-unit grid with a 1.9-unit outline at 24 px, and is built from the same five parts.
@@ -51,6 +51,13 @@
 | Chosen | `--primary` fill, `--primary-foreground` ink | the part holds its open pose, tendrils rise once | 20 px pocket at the tile's top corner, inverted to `--primary-foreground`, digit `--primary` |
 | At limit | dashed `--border`, transparent | cold again: no gold, no leaf, no tendrils, part at rest | — |
 
+### The state badge: cooked and left out
+- **Two badges, one geometry, and neither is a word.** A 24 × 18 slug at the 2 px corner carrying a 12 px mark: `cooked` is `--primary` with `--primary-foreground` ink, `left out` is a `--card` ground tinted 15% `--destructive` behind a 38% border, in 78% destructive ink. Both sit inside a chip after its name. The glyph is `aria-hidden` so it is never the accessible name; the chip still names `cooked` or `left out` in its accessible name or description — including on a descriptive chip that has no checkbox. A checkbox, when present, is selection only and does not stand in for those words.
+- **Gold is heat, so `cooked` is gold.** The three codes set out above already answer this: gold is contents or heat, green is raw, steam is an opening. An ingredient that has been cooked has had heat, so it takes gold; a raw one takes nothing at all, and the absence is the message, exactly as the no-cook glyph carries its meaning by having no gold and no steam.
+- **The mark is a flame at 12 px, not a three-layer glyph.** The device marks are drawn on a 24-unit grid so a part can move; a badge never moves, so it is one filled path on a 12-unit grid with no tendril layer and no states of its own. It is the only mark in the set that is a silhouette rather than a line, which is what lets it survive being 12 px.
+- **Four cuts were drawn and three dropped** (`onboarding.canvas#var_badgetest`): the two-arc steam pair read as a quotation mark, one arc read as a stray slash, a pan read as a cup and blurred with the stove-top method mark it would have shared a file with, and the earlier 1.6-stroke pair at 11 px read as `≈`. The flame was the only cut that said heat on its own.
+- **A slash for `left out`, and an outline rather than a fill.** The chip's own removal affordance is a cross in its corner; the badge marks the reason, not the action, so it takes a single slash — and an exclusion is not a fact, so it stays outlined where `cooked` is solid.
+
 ### Motion: each method moves its own part
 - The glyph is **three stacked layers, not one drawing**, so a part can move without redrawing the mark: **body** (vessel, case, fixed handles), **part** (the one thing the method opens, lifts or throws) and **tendrils** (steam or heat). Each is its own `<symbol>` referenced from its own `<svg>` inside the tile, so a CSS transform on the layer moves the part alone and the body stays still.
 - Rest is a cold kitchen. Hover and focus light it, chosen keeps it lit, pressed snaps it shut. The movement is what says "you could cook in this"; the surface change only confirms it.
@@ -78,7 +85,8 @@
 - **The rank is array order.** 1 is the primary method, 2 and 3 are fallbacks; removing one closes the gap, so the numbers always run 1..n. The boards number the tiles from the checked inputs in DOM order, which is correct only while the array order equals it; the app renders the index of its own array, because a Cook may pick in any order.
 
 ### Where they are used
-- `/pantry`, the devices field: all eight, 40 px marks in 92 px tiles, states on. Selection is capped at three and the first is the primary method. The tile, its wash and its pocket are one control shared with the Diet requirements bank ([design.md § Selection controls](./design.md#selection-controls)).
+- `/pantry`, the devices field for **this cook**: all eight, 40 px marks in 92 px tiles, states on. Selection is three ranked choices and the first is the primary method. The tile, its wash and its pocket are one control shared with the Diet requirements bank ([design.md § Selection controls](./design.md#selection-controls)).
+- Onboarding's Devices step, and any field that asks what the Cook has: the same eight tiles, but the pocket holds a **tick** and there is no cap. Owned devices are that uncapped list; the numeral and the three-method cap belong only to the field that ranks methods for a cook. Board: `onboarding.canvas#var_devices`.
 - Recipe page and recipe card: the single chosen method as an inline mark, 16 or 20 px, no states. See the Open item below for which size.
 
 ## Open

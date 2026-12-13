@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+:root{
+  color-scheme: light dark;
+  --background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+  --foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+  --card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+  --secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+  --muted: light-dark(oklch(0.926 0.045 90), oklch(0.265 0.024 72));
+  --muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+  --primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+  --primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+  --primary-text: light-dark(oklch(0.470 0.120 68), oklch(0.870 0.140 84));
+  --accent: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+  --accent-text: color-mix(in oklab, var(--accent) 60%, var(--foreground));
+  --border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+  --input: light-dark(oklch(0.865 0.034 82), oklch(0.350 0.024 72));
+  --ring: light-dark(oklch(0.500 0.110 65), oklch(0.845 0.160 84));
+  --destructive: light-dark(oklch(0.450 0.165 20), oklch(0.640 0.155 20));
+
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", "DejaVu Sans", source-sans-pro, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  --leading-solid: 1;
+  --leading-tight: 1.2;
+  --leading-ui: 1.45;
+  --leading-body: 1.55;
+  --tracking-tight: -0.01em;
+  --tracking-display: -0.02em;
+  --tracking-caps: 0.14em;
+
+  --spacing: 0.25rem;
+  --font-base: 1rem;
+  --text-2xs: calc(var(--font-base) * 0.625);
+  --text-xs: calc(var(--font-base) * 0.75);
+  --text-sm: calc(var(--font-base) * 0.875);
+  --text-base: calc(var(--font-base) * 1);
+  --text-lg: calc(var(--font-base) * 1.125);
+  --text-xl: calc(var(--font-base) * 1.5);
+  --space-1: calc(var(--spacing) * 1);
+  --space-2: calc(var(--spacing) * 2);
+  --space-3: calc(var(--spacing) * 3);
+  --space-4: calc(var(--spacing) * 4);
+  --space-5: calc(var(--spacing) * 5);
+  --space-6: calc(var(--spacing) * 6);
+  --space-7: calc(var(--spacing) * 7);
+  --space-8: calc(var(--spacing) * 8);
+  --space-10: calc(var(--spacing) * 10);
+  --space-12: calc(var(--spacing) * 12);
+  --space-16: calc(var(--spacing) * 16);
+  --page-measure: 72rem;
+  --space-page: var(--space-5);
+
+  --food: color-mix(in oklab, var(--primary) 68%, var(--foreground));
+  --leaf: var(--accent-text);
+  --steam: color-mix(in oklab, var(--foreground) 52%, var(--background));
+}
+@media (width >= 48rem){ :root{ --space-page: var(--space-8); } }
+
+*{ box-sizing: border-box; }
+body{ margin: 0; background: var(--secondary); color: var(--foreground); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+h1,h2,p,ol,ul,dl,dd,fieldset,legend,figure{ margin: 0; }
+ul,ol{ padding: 0; list-style: none; }
+fieldset{ border: 0; padding: 0; }
+button{ font: inherit; color: inherit; }
+:is(a,button,input,label):focus-visible{ outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+.sr-only{ position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.label{ font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.frame{ box-sizing: border-box; inline-size: 100%; max-inline-size: calc(var(--page-measure) + var(--space-page) * 2); margin-inline: auto; padding-inline: var(--space-page); }
+
+.board{ display: grid; gap: var(--space-10); padding: var(--space-10) var(--space-8) var(--space-16); }
+@media (width >= 64rem){ .board{ padding: var(--space-12) var(--space-10) var(--space-16); } }
+.flow{ display: grid; gap: var(--space-2); }
+.screen{ display: grid; overflow: hidden; background: var(--background); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg); container-type: inline-size; }
+
+.bar{ border-block-end: var(--border-width-thin) solid var(--border); }
+.bar .frame{ display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); block-size: 60px; }
+.lockup{ display: flex; align-items: center; gap: var(--space-2); text-decoration: none; color: inherit; }
+.mk{ display: block; flex: none; }
+.mk-crown{ fill: var(--accent); }
+.mk-band{ fill: color-mix(in oklab, var(--accent) 76%, var(--foreground)); }
+.mk-head{ fill: var(--primary); }
+.mk-eye{ fill: var(--primary-foreground); }
+.wordmark{ font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; line-height: var(--leading-solid); letter-spacing: var(--tracking-tight); }
+.nav{ display: none; align-items: center; gap: var(--space-6); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+@media (width >= 48rem){ .nav{ display: flex; } }
+
+.steps{ border-block-end: var(--border-width-thin) solid var(--border); background: color-mix(in oklab, var(--primary) 9%, var(--background)); }
+.steps .frame{ display: flex; align-items: stretch; gap: var(--space-5); overflow-x: auto; }
+.step{ display: flex; align-items: center; gap: var(--space-2); block-size: 48px; padding-block-start: 2px; font-size: var(--text-sm); color: var(--muted-foreground); text-decoration: none; border-block-end: var(--border-width-medium) solid transparent; white-space: nowrap; }
+.step__n{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-2xs); }
+.step[aria-current="step"]{ color: var(--foreground); font-weight: 700; border-block-end-color: var(--primary); }
+.step--done{ color: var(--foreground); }
+.step--done .step__n{ color: var(--accent-text); }
+
+.page{ display: grid; gap: var(--space-6); padding-block: var(--space-3) var(--space-8); }
+/* the section header: paper laid on the boundary, barely off level */
+.shelf{ position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-block-start: calc(var(--space-2) * -1); }
+.shelf__label{ position: relative; z-index: 4; display: inline-grid; gap: 2px; padding: var(--space-3) var(--space-5); background: var(--card); border-radius: 2px; transform: rotate(-1deg); box-shadow: 3px 4px 0 color-mix(in oklab, var(--foreground) 13%, transparent); }
+.shelf__h{ font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
+.shelf__facts{ display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.count{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--muted-foreground); }
+
+/* control + the column that says what it changes */
+.split{ display: grid; gap: var(--space-5); align-items: start; }
+@container (inline-size >= 880px){ .split{ grid-template-columns: minmax(0,1fr) 296px; column-gap: var(--space-8); } }
+.panel{ display: grid; gap: var(--space-5); padding: var(--space-5); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.field__head{ display: grid; gap: 2px; }
+.field__label{ font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-tight); }
+.field__hint{ font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--muted-foreground); }
+
+.why{ display: grid; gap: var(--space-4); padding-inline-start: var(--space-5); border-inline-start: var(--border-width-thin) solid var(--border); }
+.why__label{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.why__text{ font-size: var(--text-sm); line-height: var(--leading-body); }
+.why__text b{ font-weight: 700; }
+.ex{ display: grid; gap: var(--space-2); padding: var(--space-3); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+.ex__row{ display: flex; align-items: center; gap: var(--space-2); }
+.ex__k{ font-size: var(--text-xs); font-weight: 700; }
+.ex__v{ margin-inline-start: auto; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-2xs); color: var(--muted-foreground); white-space: nowrap; }
+.ex__note{ font-size: var(--text-2xs); line-height: var(--leading-ui); color: var(--muted-foreground); }
+
+/* devices: an inventory, not an order */
+.rail{ display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-2); }
+.in{ position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tile{
+  position: relative; display: grid; justify-items: center; align-content: start; gap: var(--space-1);
+  min-block-size: 100px; padding: var(--space-3) var(--space-2);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); color: var(--foreground); cursor: pointer;
+  transition: background-color 140ms linear, border-color 140ms linear, transform 110ms cubic-bezier(0.23,1,0.32,1);
+}
+.tile__name{ font-size: var(--text-2xs); line-height: var(--leading-tight); text-align: center; }
+.tile:hover{ background: var(--secondary); border-color: color-mix(in oklab, var(--border) 48%, var(--foreground)); }
+.in:focus-visible + .tile{ outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+.tile:active{ transform: translateY(1px); background: var(--muted); }
+.in:checked + .tile{ background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); --food: color-mix(in oklab, var(--background) 84%, var(--primary)); --leaf: var(--accent); --steam: color-mix(in oklab, var(--primary-foreground) 76%, var(--primary)); }
+
+.defs{ position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+.ic{ position: relative; display: block; --sw: 1.4; --sw-s: 1.15; }
+.lay{ position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.ic48{ inline-size: 48px; block-size: 48px; }
+.ic20{ inline-size: 20px; block-size: 20px; --sw: 2.1; --sw-s: 1.8; }
+.ic16{ inline-size: 16px; block-size: 16px; --sw: 2.55; --sw-s: 2.2; }
+.ic16 .tend{ display: none; }
+.part{ transform-origin: var(--org, 50% 50%); transition: transform 300ms cubic-bezier(0.23,1,0.32,1); }
+.tend{ opacity: 0.3; transform: translateY(7%); transition: opacity 180ms linear; }
+.m-fry{ --mv-h: translateY(-9%) rotate(-7deg); --mv-on: translateY(-4%) rotate(-3deg); }
+.m-sauce{ --mv-h: translateY(-13%) rotate(-8deg); --mv-on: translateY(-21%) rotate(-13deg); --org: 50% 40%; }
+.m-oven{ --mv-h: translateY(7%) scaleY(0.9); --mv-on: translateY(11%) scaleY(0.83); --org: 50% 100%; }
+.m-air{ --mv-h: translateX(14%); --mv-on: translateX(22%); }
+.m-slow{ --mv-h: translateY(-8%) rotate(-4deg); --mv-on: translateY(-13%) rotate(-7deg); --org: 50% 40%; }
+.m-press{ --mv-h: rotate(-11deg); --mv-on: rotate(10deg); --org: 50% 80%; }
+.m-grill{ --mv-h: scaleY(1.28); --mv-on: scaleY(1.45); --org: 50% 100%; }
+.m-nocook{ --mv-h: translateY(-11%) rotate(6deg); --mv-on: translateY(-6%) rotate(3deg); --org: 50% 70%; }
+.tile:hover .part, .in:focus-visible + .tile .part{ transform: var(--mv-h); }
+.in:checked + .tile .part{ transform: var(--mv-on); }
+.tile:active .part{ transform: none; }
+.tile:hover .tend, .in:focus-visible + .tile .tend, .in:checked + .tile .tend{ opacity: 1; animation: tend 2.2s ease-in-out infinite alternate; }
+.tile.m-press:hover .part, .in:focus-visible + .tile.m-press .part{ animation: rock 1.7s ease-in-out infinite; }
+.tile.m-grill:hover .part{ animation: flick 1.1s ease-in-out infinite alternate; }
+.in:checked + .tile.m-press .tend{ animation: jet 1.4s ease-in-out infinite alternate; }
+@keyframes tend{ from{ transform: translateY(8%) scaleY(0.94); opacity: 0.72; } to{ transform: translateY(-7%) scaleY(1.06); opacity: 1; } }
+@keyframes rock{ 0%{ transform: rotate(-11deg); } 50%{ transform: rotate(9deg); } 100%{ transform: rotate(-11deg); } }
+@keyframes flick{ from{ transform: scaleY(1.2); } to{ transform: scaleY(1.34); } }
+@keyframes jet{ from{ transform: scaleX(0.45); opacity: 0.4; } to{ transform: scaleX(1.15); opacity: 1; } }
+
+.actions{ display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+.actions--split{ justify-content: space-between; }
+.btn{ display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-block-size: 44px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: var(--border-width-thin) solid var(--border); background: var(--card); font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-tight); cursor: pointer; transition: background-color 120ms linear, transform 120ms cubic-bezier(0.23,1,0.32,1); }
+.btn:hover{ background: var(--muted); }
+.btn:active{ transform: translateY(1px); }
+.btn--primary{ border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.btn--primary:hover{ background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); }
+.btn--quiet{ border-color: transparent; background: transparent; color: var(--muted-foreground); font-weight: 400; }
+.btn--quiet:hover{ background: var(--muted); color: var(--foreground); }
+.x{ display: block; flex: none; }
+
+/* diet */
+.diet{ display: grid; gap: var(--space-6); }
+@container (inline-size >= 640px){ .diet{ grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); column-gap: var(--space-6); } }
+.diet__col{ display: grid; gap: var(--space-4); align-content: start; }
+@container (inline-size >= 640px){ .diet__col--right{ padding-inline-start: var(--space-5); border-inline-start: var(--border-width-thin) solid var(--border); } }
+.f{ display: grid; gap: var(--space-2); }
+.f__label{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.input{ inline-size: 100%; min-block-size: 44px; padding: 0 var(--space-3); border: var(--border-width-thin) solid var(--input); border-radius: var(--radius-md); background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: var(--text-sm); }
+.flag{ display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.flag input{ inline-size: 16px; block-size: 16px; margin: 0; accent-color: var(--primary-text); }
+.row{ display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.row__k{ font-size: var(--text-sm); white-space: nowrap; }
+.row__k span{ margin-inline-start: var(--space-1); color: var(--muted-foreground); }
+.stepper{ display: flex; align-items: center; border: var(--border-width-thin) solid var(--input); border-radius: var(--radius-md); background: var(--background); overflow: hidden; }
+.stepper button{ inline-size: 34px; block-size: 40px; border: 0; background: transparent; color: var(--foreground); cursor: pointer; font-size: var(--text-base); }
+.stepper button:hover{ background: var(--muted); }
+.stepper output{ min-inline-size: 38px; text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-sm); }
+.narrow{ inline-size: 104px; }
+.chipset{ display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip{ display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 32px; padding: 0 var(--space-1) 0 var(--space-2); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-sm); background: var(--background); font-size: var(--text-xs); line-height: var(--leading-solid); white-space: nowrap; }
+.chip__x{ display: grid; place-items: center; inline-size: 20px; block-size: 20px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); cursor: pointer; }
+.chip__x:hover{ color: var(--foreground); background: var(--muted); }
+.presets{ display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.pre{ display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 32px; padding: 0 var(--space-2); border: var(--border-width-thin) solid var(--input); border-radius: var(--radius-sm); background: var(--background); font-size: var(--text-xs); cursor: pointer; }
+.pre input{ inline-size: 12px; block-size: 12px; margin: 0; accent-color: var(--primary-text); }
+.pre:has(input:checked){ background: var(--secondary); border-color: color-mix(in oklab, var(--border) 40%, var(--foreground)); font-weight: 700; }
+.rule{ display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); font-size: var(--text-xs); color: var(--muted-foreground); }
+.rule b{ font-weight: 700; color: var(--foreground); }
+
+/* staples: the basics and your own on the left, the spice rack on the right */
+.staples{ display: grid; gap: var(--space-6); }
+@container (inline-size >= 720px){ .staples{ grid-template-columns: minmax(0,1fr) minmax(0,1.15fr); column-gap: var(--space-7); } }
+.staples__col{ display: grid; gap: var(--space-4); align-content: start; min-inline-size: 0; }
+.staples__group{ display: grid; gap: var(--space-2); min-inline-size: 0; }
+.spices{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: var(--space-5); }
+.staple{ display: grid; grid-template-columns: 16px minmax(0,1fr); align-items: center; gap: var(--space-3); min-block-size: 44px; padding: 0 var(--space-2); border-block-end: var(--border-width-thin) solid var(--border); font-size: var(--text-sm); cursor: pointer; }
+.staple:first-of-type{ border-block-start: var(--border-width-thin) solid var(--border); }
+.staple input{ inline-size: 16px; block-size: 16px; margin: 0; accent-color: var(--primary-text); }
+.mine{ display: grid; gap: var(--space-2); }
+.mine__list{ display: grid; gap: var(--space-2); }
+.mine__chip{ display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-block-size: 36px; padding: 0 var(--space-1) 0 var(--space-3); border: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 46%, var(--border)); border-radius: var(--radius-sm); background: color-mix(in oklab, var(--primary) 14%, var(--card)); font-size: var(--text-sm); }
+
+/* cooked / uncooked */
+.pairs{ display: grid; gap: var(--space-4); }
+@container (inline-size >= 720px){ .pairs{ grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-6); } }
+.pair{ display: grid; gap: var(--space-2); padding: var(--space-4); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.pair__name{ font-family: var(--font-display); font-size: var(--text-base); font-weight: 700; letter-spacing: var(--tracking-tight); }
+.prow{ display: grid; grid-template-columns: auto minmax(0,1fr) auto; align-items: center; gap: var(--space-3); min-block-size: 44px; border-block-end: var(--border-width-thin) solid var(--border); }
+.prow:last-child{ border-block-end: 0; }
+.prow__method{ display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); color: var(--foreground); }
+.prow__min{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--muted-foreground); }
+.chip--cooked{ background: color-mix(in oklab, var(--primary) 17%, var(--card)); border-color: color-mix(in oklab, var(--primary) 46%, var(--border)); --food: var(--primary-text); --leaf: var(--accent-text); --steam: color-mix(in oklab, var(--foreground) 40%, var(--background)); }
+</style>
+<svg aria-hidden="true" class="defs" data-kid="1" data-name="hidden SVG sprite of reusable icon symbols" focusable="false"><defs>
+<symbol id="b-fry" viewbox="0 0 24 24">
+<path d="M3.2 10.1c0 3.3 3 5.2 6.7 5.2s6.7-1.9 6.7-5.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+<rect fill="currentColor" height="1.9" rx="0.95" transform="rotate(-8 16.7 9.95)" width="6.8" x="15.9" y="9"></rect>
+</symbol>
+<symbol id="p-fry" viewbox="0 0 24 24">
+<path d="M6.3 10.4c1.7-0.9 9.1-0.9 11.3 0.3-0.7 1-3 1.7-5.7 1.7s-5-0.8-5.6-2z" fill="var(--food)"></path>
+<path d="M8.9 8.5l2.8-0.8 0.5 1.3-2.8 0.8z" fill="var(--leaf)"></path>
+</symbol>
+<symbol id="s-fry" viewbox="0 0 24 24">
+<g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+<path d="M7.1 6.7c1.2 1-0.6 1.8 0 2.9"></path><path d="M10.3 5.4c1.2 1-0.6 1.8 0 2.9"></path>
+</g>
+</symbol>
+<symbol id="b-sauce" viewbox="0 0 24 24">
+<path d="M7 9.6h10v6.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+<path d="M6.2 9.6h11.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<rect fill="currentColor" height="1.7" rx="0.85" width="2.4" x="4.6" y="12"></rect>
+<rect fill="currentColor" height="1.7" rx="0.85" width="2.4" x="17" y="12"></rect>
+<rect fill="var(--food)" height="1.2" rx="0.6" width="6.8" x="8.6" y="10.3"></rect>
+</symbol>
+<symbol id="p-sauce" viewbox="0 0 24 24">
+<path d="M7 9.3a5 1.9 0 0 1 10 0" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+<path d="M11 5.5h2a1 1 0 0 1 0 2h-2a1 1 0 0 1 0-2z" fill="currentColor"></path>
+</symbol>
+<symbol id="s-sauce" viewbox="0 0 24 24">
+<g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+<path d="M9.6 2.6c1.2 1-0.6 1.8 0 2.7"></path><path d="M13 2.2c1.2 1-0.6 1.8 0 2.7"></path>
+</g>
+</symbol>
+<symbol id="b-oven" viewbox="0 0 24 24">
+<rect fill="none" height="16.8" rx="1.9" stroke="currentColor" stroke-width="var(--sw)" width="16" x="4" y="3.6"></rect>
+<path d="M4 8.2h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<circle cx="7.4" cy="5.9" fill="currentColor" r="1"></circle><circle cx="10.7" cy="5.9" fill="currentColor" r="1"></circle>
+<rect fill="var(--food)" height="1.4" rx="0.7" width="7.8" x="8.1" y="14.4"></rect>
+</symbol>
+<symbol id="p-oven" viewbox="0 0 24 24">
+<rect fill="none" height="7.4" rx="1" stroke="currentColor" stroke-width="var(--sw)" width="10.6" x="6.7" y="10.6"></rect>
+<rect fill="currentColor" height="1.5" rx="0.75" width="10.2" x="6.9" y="9.4"></rect>
+</symbol>
+<symbol id="s-oven" viewbox="0 0 24 24">
+<g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+<path d="M9.4 7.2c1 1-0.5 1.6 0 2.4"></path><path d="M13.6 6.8c1 1-0.5 1.6 0 2.4"></path>
+</g>
+</symbol>
+<symbol id="b-air" viewbox="0 0 24 24">
+<rect fill="none" height="17.4" rx="4" stroke="currentColor" stroke-width="var(--sw)" width="13.8" x="5.1" y="3.3"></rect>
+<path d="M9.6 6.5h4.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<path d="M10.6 8.4h2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<rect fill="var(--food)" height="1.4" rx="0.7" width="8.2" x="7.9" y="10"></rect>
+</symbol>
+<symbol id="p-air" viewbox="0 0 24 24">
+<path d="M5.1 13.2h13.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<rect fill="currentColor" height="1.7" rx="0.85" width="5.2" x="9.4" y="14.5"></rect>
+</symbol>
+<symbol id="b-slow" viewbox="0 0 24 24">
+<path d="M4.2 9.7h15.6v5.1a2.6 2.6 0 0 1-2.6 2.6H6.8a2.6 2.6 0 0 1-2.6-2.6z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+<rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="2" y="11.4"></rect>
+<rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="19.6" y="11.4"></rect>
+<rect fill="var(--food)" height="1.2" rx="0.6" width="10.8" x="6.6" y="11.5"></rect>
+<rect fill="currentColor" height="1.3" rx="0.65" width="7.2" x="8.4" y="18.6"></rect>
+</symbol>
+<symbol id="p-slow" viewbox="0 0 24 24">
+<ellipse cx="12" cy="9.4" fill="none" rx="7.8" ry="1.9" stroke="currentColor" stroke-width="var(--sw)"></ellipse>
+<path d="M11 6.4h2a1.1 1.1 0 0 1 0 2.2h-2a1.1 1.1 0 0 1 0-2.2z" fill="currentColor"></path>
+</symbol>
+<symbol id="s-slow" viewbox="0 0 24 24">
+<g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+<path d="M8.2 2.8c1.2 1-0.6 1.8 0 2.7"></path><path d="M15.6 2.4c1.2 1-0.6 1.8 0 2.7"></path>
+</g>
+</symbol>
+<symbol id="b-press" viewbox="0 0 24 24">
+<path d="M5 9.9h14v5.3a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 15.2z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+<path d="M4.2 9.9h15.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<rect fill="currentColor" height="1.9" rx="0.6" width="2.4" x="4.8" y="9"></rect>
+<rect fill="currentColor" height="1.9" rx="0.6" width="2.4" x="16.8" y="9"></rect>
+<rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="2.6" y="11.9"></rect>
+<rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="19" y="11.9"></rect>
+<rect fill="var(--food)" height="1.2" rx="0.6" width="10" x="7" y="10.7"></rect>
+</symbol>
+<symbol id="p-press" viewbox="0 0 24 24">
+<rect fill="currentColor" height="2.8" rx="0.5" width="1.8" x="11.1" y="6.4"></rect>
+<circle cx="12" cy="5.4" fill="currentColor" r="1.8"></circle>
+</symbol>
+<symbol id="s-press" viewbox="0 0 24 24">
+<g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+<path d="M9.2 3.8h-1.9"></path><path d="M14.8 3.8h1.9"></path>
+</g>
+</symbol>
+<symbol id="b-grill" viewbox="0 0 24 24">
+<path d="M4.4 10.2h15.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<path d="M4.4 12.7h15.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<path d="M4.4 15.2h15.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<path d="M8 9.2v6.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+<path d="M16 9.2v6.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+</symbol>
+<symbol id="p-grill" viewbox="0 0 24 24">
+<path d="M4.6 21.6v-1.4l1.9-1.5 1.9 1.5 1.9-1.5 1.9 1.5 1.9-1.5 1.9 1.5 1.9-1.5 1.9 1.5v1.4z" fill="var(--food)"></path>
+</symbol>
+<symbol id="s-grill" viewbox="0 0 24 24">
+<g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+<path d="M9.4 7.6c1.1 1-0.5 1.6 0 2.4"></path><path d="M14.2 7.2c1.1 1-0.5 1.6 0 2.4"></path>
+</g>
+</symbol>
+<symbol id="b-nocook" viewbox="0 0 24 24">
+<path d="M3.4 11.5h17.2c0 4.7-3.8 7.7-8.6 7.7s-8.6-3-8.6-7.7z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+<path d="M9.3 19.6h5.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+</symbol>
+<symbol id="p-nocook" viewbox="0 0 24 24">
+<path d="M11.4 3.2c3.1 0.5 4.6 2.5 4.1 5.1-3 0.8-5.2-0.7-5.7-2.8-0.2-0.9 0.5-1.7 1.6-2.3z" fill="var(--leaf)"></path>
+<path d="M9.1 6.7c1.9 0.6 2.7 2 2.2 3.7-1.9 0.2-3.2-0.7-3.4-2.1-0.1-0.7 0.4-1.3 1.2-1.6z" fill="var(--leaf)"></path>
+</symbol>
+<symbol id="m-cooked" viewbox="0 0 24 24">
+<path d="M3.9 18.9c0-4.4 3.6-7.3 8.1-7.3s8.1 2.9 8.1 7.3z" fill="var(--food)"></path>
+<g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="2.2">
+<path d="M9.1 8.1c1.2 1.15-0.6 2.05 0 3"></path><path d="M13.9 7.7c1.2 1.15-0.6 2.05 0 3"></path>
+</g>
+</symbol>
+<symbol id="m-raw" viewbox="0 0 24 24">
+<path d="M12.4 3.4c3.6 0.6 5.4 2.9 4.8 5.9-3.5 0.9-6.1-0.8-6.6-3.2-0.2-1.1 0.5-2 1.8-2.7z" fill="var(--leaf)"></path>
+<path d="M10.9 17.8c-0.6 1.3-1.8 2.1-3.6 2.5" fill="none" stroke="var(--leaf)" stroke-linecap="round" stroke-width="1.9"></path>
+</symbol>
+<symbol id="x" viewbox="0 0 16 16">
+<path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"></path>
+</symbol>
+</defs></svg>
+<div class="board" data-kid="2" data-name="main onboarding board with four setup screens">
+<section class="flow" data-kid="2-1" data-name="devices setup step screen">
+<p class="label" data-dynamic="true" data-kid="2-1-1" data-name="step label" data-reason="false">Step 1 — Devices</p>
+<div class="screen" data-kid="2-1-2" data-name="devices screen mock frame">
+<header class="bar" data-kid="2-1-2-1" data-name="top app bar"><div class="frame" data-kid="2-1-2-1-1" data-name="top bar content frame">
+<a class="lockup" data-kid="2-1-2-1-1-1" data-name="brand lockup linking to home" href="/">
+<svg aria-hidden="true" class="mk" data-kid="2-1-2-1-1-1-1" data-name="chef llama mascot logo icon" height="28" viewbox="0 0 32 32" width="28">
+<g><rect class="mk-band" height="8.8" rx="1.8" width="12.8" x="9.6" y="9.4"></rect>
+<ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g>
+<circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+<g><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="11.35" y="18.35"></rect>
+<rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="17.75" y="18.35"></rect></g>
+</svg>
+<span class="wordmark" data-kid="2-1-2-1-1-1-2" data-name="brand wordmark text">Chef Llama</span>
+</a>
+<nav aria-label="Site" class="nav" data-kid="2-1-2-1-1-2" data-name="site primary navigation"><span data-dynamic="true" data-kid="2-1-2-1-1-2-1" data-name="nav link" data-reason="false">Pantry</span><span data-kid="2-1-2-1-1-2-2" data-name="nav link">Saved</span><span data-dynamic="true" data-kid="2-1-2-1-1-2-3" data-name="nav link" data-reason="false">Account</span></nav>
+</div></header>
+<nav aria-label="Setup" class="steps" data-kid="2-1-2-2" data-name="setup progress step indicator"><div class="frame" data-kid="2-1-2-2-1" data-name="setup steps row">
+<a aria-current="step" class="step" data-kid="2-1-2-2-1-1" data-name="current setup step link" href="#"><span class="step__n" data-kid="2-1-2-2-1-1-1" data-name="step number badge">1</span>Devices</a>
+<a class="step" data-dynamic="true" data-kid="2-1-2-2-1-2" data-name="upcoming setup step link" data-reason="false" href="#"><span class="step__n" data-kid="2-1-2-2-1-2-1" data-name="step number badge">2</span>Diet</a>
+<a class="step" data-dynamic="true" data-kid="2-1-2-2-1-3" data-name="upcoming setup step link" data-reason="false" href="#"><span class="step__n" data-kid="2-1-2-2-1-3-1" data-name="step number badge">3</span>Staples</a>
+<a class="step" data-dynamic="true" data-kid="2-1-2-2-1-4" data-name="upcoming setup step link" data-reason="false" href="#"><span class="step__n" data-kid="2-1-2-2-1-4-1" data-name="step number badge">4</span>Cooking state</a>
+</div></nav>
+<main class="frame page" data-kid="2-1-2-3" data-name="devices page main content">
+<header class="shelf" data-kid="2-1-2-3-1" data-name="section header">
+<div class="shelf__label" data-kid="2-1-2-3-1-1">
+<h1 class="shelf__h" data-kid="2-1-2-3-1-1-1" data-name="page title">Devices</h1>
+<p class="shelf__facts" data-kid="2-1-2-3-1-1-2" data-name="selected device count">5 selected</p>
+</div>
+</header>
+<div class="split" data-kid="2-1-2-3-2" data-name="devices split two-column layout">
+<fieldset class="panel" data-kid="2-1-2-3-2-1" data-name="device picker panel">
+<legend class="sr-only" data-kid="2-1-2-3-2-1-1" data-name="fieldset screen region label">Devices you have</legend>
+<div class="field__head" data-kid="2-1-2-3-2-1-2" data-name="device picker field header">
+<span class="field__label" data-dynamic="true" data-kid="2-1-2-3-2-1-2-1" data-name="field label" data-reason="false">Your kitchen</span>
+<span class="field__hint" data-kid="2-1-2-3-2-1-2-2" data-name="field hint text">Pick everything you have.</span>
+</div>
+<div class="rail" data-kid="2-1-2-3-2-1-3" data-name="device tile rail grid">
+<input checked="" class="in" data-kid="2-1-2-3-2-1-3-1" data-name="fry pan selection checkbox" id="a2-fry" type="checkbox"/>
+<label class="tile m-fry" data-kid="2-1-2-3-2-1-3-2" data-name="fry pan device tile" for="a2-fry">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-2-1" data-name="fry pan icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-2-1-1" data-name="fry pan icon base layer" viewbox="0 0 24 24"><use href="#b-fry"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-2-1-2" data-name="fry pan icon movable part layer" viewbox="0 0 24 24"><use href="#p-fry"></use></svg><svg class="lay tend" data-kid="2-1-2-3-2-1-3-2-1-3" data-name="fry pan steam tendril layer" viewbox="0 0 24 24"><use href="#s-fry"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-2-2" data-name="fry pan device tile label">Fry pan</span>
+</label>
+<input checked="" class="in" data-kid="2-1-2-3-2-1-3-3" data-name="saucepan selection checkbox" id="a2-sauce" type="checkbox"/>
+<label class="tile m-sauce" data-kid="2-1-2-3-2-1-3-4" data-name="saucepan device tile" for="a2-sauce">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-4-1" data-name="saucepan icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-4-1-1" data-name="saucepan icon base layer" viewbox="0 0 24 24"><use href="#b-sauce"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-4-1-2" data-name="saucepan icon movable part layer" viewbox="0 0 24 24"><use href="#p-sauce"></use></svg><svg class="lay tend" data-kid="2-1-2-3-2-1-3-4-1-3" data-name="saucepan steam tendril layer" viewbox="0 0 24 24"><use href="#s-sauce"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-4-2" data-name="saucepan device tile label">Saucepan</span>
+</label>
+<input checked="" class="in" data-kid="2-1-2-3-2-1-3-5" data-name="oven selection checkbox" id="a2-oven" type="checkbox"/>
+<label class="tile m-oven" data-kid="2-1-2-3-2-1-3-6" data-name="oven device tile" for="a2-oven">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-6-1" data-name="oven icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-6-1-1" data-name="oven icon base layer" viewbox="0 0 24 24"><use href="#b-oven"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-6-1-2" data-name="oven icon movable part layer" viewbox="0 0 24 24"><use href="#p-oven"></use></svg><svg class="lay tend" data-kid="2-1-2-3-2-1-3-6-1-3" data-name="oven steam tendril layer" viewbox="0 0 24 24"><use href="#s-oven"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-6-2" data-name="oven device tile label">Oven</span>
+</label>
+<input checked="" class="in" data-kid="2-1-2-3-2-1-3-7" data-name="air fryer selection checkbox" id="a2-air" type="checkbox"/>
+<label class="tile m-air" data-kid="2-1-2-3-2-1-3-8" data-name="air fryer device tile" for="a2-air">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-8-1" data-name="air fryer icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-8-1-1" data-name="air fryer icon base layer" viewbox="0 0 24 24"><use href="#b-air"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-8-1-2" data-name="air fryer icon movable part layer" viewbox="0 0 24 24"><use href="#p-air"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-8-2" data-name="air fryer device tile label">Air fryer</span>
+</label>
+<input class="in" data-kid="2-1-2-3-2-1-3-9" data-name="slow cooker selection checkbox" id="a2-slow" type="checkbox"/>
+<label class="tile m-slow" data-kid="2-1-2-3-2-1-3-10" data-name="slow cooker device tile" for="a2-slow">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-10-1" data-name="slow cooker icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-10-1-1" data-name="slow cooker icon base layer" viewbox="0 0 24 24"><use href="#b-slow"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-10-1-2" data-name="slow cooker icon movable part layer" viewbox="0 0 24 24"><use href="#p-slow"></use></svg><svg class="lay tend" data-kid="2-1-2-3-2-1-3-10-1-3" data-name="slow cooker steam tendril layer" viewbox="0 0 24 24"><use href="#s-slow"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-10-2" data-name="slow cooker device tile label">Slow cooker</span>
+</label>
+<input class="in" data-kid="2-1-2-3-2-1-3-11" data-name="pressure cooker selection checkbox" id="a2-press" type="checkbox"/>
+<label class="tile m-press" data-kid="2-1-2-3-2-1-3-12" data-name="pressure cooker device tile" for="a2-press">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-12-1" data-name="pressure cooker icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-12-1-1" data-name="pressure cooker icon base layer" viewbox="0 0 24 24"><use href="#b-press"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-12-1-2" data-name="pressure cooker icon movable part layer" viewbox="0 0 24 24"><use href="#p-press"></use></svg><svg class="lay tend" data-kid="2-1-2-3-2-1-3-12-1-3" data-name="pressure cooker steam tendril layer" viewbox="0 0 24 24"><use href="#s-press"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-12-2" data-name="pressure cooker device tile label">Pressure cooker</span>
+</label>
+<input checked="" class="in" data-kid="2-1-2-3-2-1-3-13" data-name="grill selection checkbox" id="a2-grill" type="checkbox"/>
+<label class="tile m-grill" data-kid="2-1-2-3-2-1-3-14" data-name="grill device tile" for="a2-grill">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-14-1" data-name="grill icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-14-1-1" data-name="grill icon base layer" viewbox="0 0 24 24"><use href="#b-grill"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-14-1-2" data-name="grill icon movable part layer" viewbox="0 0 24 24"><use href="#p-grill"></use></svg><svg class="lay tend" data-kid="2-1-2-3-2-1-3-14-1-3" data-name="grill steam tendril layer" viewbox="0 0 24 24"><use href="#s-grill"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-14-2" data-name="grill device tile label">Grill</span>
+</label>
+<input class="in" data-kid="2-1-2-3-2-1-3-15" data-name="no cook selection checkbox" id="a2-nocook" type="checkbox"/>
+<label class="tile m-nocook" data-kid="2-1-2-3-2-1-3-16" data-name="no cook device tile" for="a2-nocook">
+<span class="ic ic48" data-kid="2-1-2-3-2-1-3-16-1" data-name="no cook icon container"><svg class="lay body" data-kid="2-1-2-3-2-1-3-16-1-1" data-name="no cook icon base layer" viewbox="0 0 24 24"><use href="#b-nocook"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-1-3-16-1-2" data-name="no cook icon movable part layer" viewbox="0 0 24 24"><use href="#p-nocook"></use></svg></span>
+<span class="tile__name" data-kid="2-1-2-3-2-1-3-16-2" data-name="no cook device tile label">No cook</span>
+</label>
+</div>
+</fieldset>
+<aside class="why" data-kid="2-1-2-3-2-2" data-name="device feature explanation aside">
+<p class="why__label" data-dynamic="true" data-kid="2-1-2-3-2-2-1" data-name="explanation label" data-reason="false">What this changes</p>
+<p class="why__text" data-kid="2-1-2-3-2-2-2" data-name="device feature explanation text">One Recipe, one method. A fry pan is minutes and a slow cooker is hours, so the method sets the cooking time.</p>
+<figure class="ex" data-kid="2-1-2-3-2-2-3" data-name="device method comparison example">
+<div class="ex__row" data-kid="2-1-2-3-2-2-3-1" data-name="example method row">
+<span class="ic ic20" data-kid="2-1-2-3-2-2-3-1-1" data-name="example row fry pan icon container"><svg class="lay body" data-kid="2-1-2-3-2-2-3-1-1-1" data-name="example row fry pan icon base layer" viewbox="0 0 24 24"><use href="#b-fry"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-2-3-1-1-2" data-name="example row fry pan icon movable part layer" viewbox="0 0 24 24"><use href="#p-fry"></use></svg></span>
+<span class="ex__k" data-kid="2-1-2-3-2-2-3-1-2" data-name="example method name">Fry pan</span>
+<span class="ex__v" data-kid="2-1-2-3-2-2-3-1-3" data-name="example method time">12 min</span>
+</div>
+<div class="ex__row" data-kid="2-1-2-3-2-2-3-2" data-name="example method row">
+<span class="ic ic20" data-kid="2-1-2-3-2-2-3-2-1" data-name="example row slow cooker icon container"><svg class="lay body" data-kid="2-1-2-3-2-2-3-2-1-1" data-name="example row slow cooker icon base layer" viewbox="0 0 24 24"><use href="#b-slow"></use></svg><svg class="lay part" data-kid="2-1-2-3-2-2-3-2-1-2" data-name="example row slow cooker icon movable part layer" viewbox="0 0 24 24"><use href="#p-slow"></use></svg></span>
+<span class="ex__k" data-kid="2-1-2-3-2-2-3-2-2" data-name="example method name">Slow cooker</span>
+<span class="ex__v" data-kid="2-1-2-3-2-2-3-2-3" data-name="example method time">7 h</span>
+</div>
+<figcaption class="ex__note" data-kid="2-1-2-3-2-2-3-3" data-name="example row note">The same dish, two methods.</figcaption>
+</figure>
+</aside>
+</div>
+<div class="actions" data-kid="2-1-2-3-3" data-name="primary action button bar"><button class="btn btn--primary" data-kid="2-1-2-3-3-1" data-name="continue to next step button" type="button">Continue</button></div>
+</main>
+</div>
+</section>
+<section class="flow" data-kid="2-2" data-name="diet step screen">
+<p class="label" data-dynamic="true" data-kid="2-2-1" data-name="step label" data-reason="false">Step 2 — Diet</p>
+<div class="screen" data-kid="2-2-2" data-name="diet screen mock frame">
+<header class="bar" data-kid="2-2-2-1" data-name="top app bar"><div class="frame" data-kid="2-2-2-1-1" data-name="top bar content frame">
+<a class="lockup" data-kid="2-2-2-1-1-1" data-name="brand lockup linking to home" href="/">
+<svg aria-hidden="true" class="mk" data-kid="2-2-2-1-1-1-1" data-name="chef llama mascot logo icon" height="28" viewbox="0 0 32 32" width="28">
+<g><rect class="mk-band" height="8.8" rx="1.8" width="12.8" x="9.6" y="9.4"></rect>
+<ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g>
+<circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+<g><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="11.35" y="18.35"></rect>
+<rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="17.75" y="18.35"></rect></g>
+</svg>
+<span class="wordmark" data-kid="2-2-2-1-1-1-2" data-name="brand wordmark text">Chef Llama</span>
+</a>
+<nav aria-label="Site" class="nav" data-kid="2-2-2-1-1-2" data-name="site primary navigation"><span data-dynamic="true" data-kid="2-2-2-1-1-2-1" data-name="nav link" data-reason="false">Pantry</span><span data-kid="2-2-2-1-1-2-2" data-name="nav link">Saved</span><span data-dynamic="true" data-kid="2-2-2-1-1-2-3" data-name="nav link" data-reason="false">Account</span></nav>
+</div></header>
+<nav aria-label="Setup" class="steps" data-kid="2-2-2-2" data-name="setup progress step indicator"><div class="frame" data-kid="2-2-2-2-1" data-name="setup steps row">
+<a class="step step--done" data-kid="2-2-2-2-1-1" data-name="completed setup step link" href="#"><span class="step__n" data-kid="2-2-2-2-1-1-1" data-name="step number badge">1</span>Devices</a>
+<a aria-current="step" class="step" data-dynamic="true" data-kid="2-2-2-2-1-2" data-name="current setup step link" data-reason="false" href="#"><span class="step__n" data-kid="2-2-2-2-1-2-1" data-name="step number badge">2</span>Diet</a>
+<a class="step" data-dynamic="true" data-kid="2-2-2-2-1-3" data-name="upcoming setup step link" data-reason="false" href="#"><span class="step__n" data-kid="2-2-2-2-1-3-1" data-name="step number badge">3</span>Staples</a>
+<a class="step" data-dynamic="true" data-kid="2-2-2-2-1-4" data-name="upcoming setup step link" data-reason="false" href="#"><span class="step__n" data-kid="2-2-2-2-1-4-1" data-name="step number badge">4</span>Cooking state</a>
+</div></nav>
+<main class="frame page" data-kid="2-2-2-3" data-name="diet page main content">
+<header class="shelf" data-kid="2-2-2-3-1" data-name="section header">
+<div class="shelf__label" data-kid="2-2-2-3-1-1">
+<h1 class="shelf__h" data-kid="2-2-2-3-1-1-1" data-name="page title">Diet</h1>
+<p class="shelf__facts" data-kid="2-2-2-3-1-1-2" data-name="step subtitle text">Required before the first cook</p>
+</div>
+</header>
+<div class="split" data-kid="2-2-2-3-2" data-name="diet split two-column layout">
+<form class="panel" data-kid="2-2-2-3-2-1" data-name="diet form panel">
+<div class="diet" data-kid="2-2-2-3-2-1-1" data-name="diet form two-column layout">
+<div class="diet__col" data-kid="2-2-2-3-2-1-1-1" data-name="diet form left column">
+<div class="f" data-kid="2-2-2-3-2-1-1-1-1" data-name="diet name text field">
+<label class="f__label" data-kid="2-2-2-3-2-1-1-1-1-1" data-name="diet name field label" for="a2-diet">Diet name</label>
+<input class="input" data-kid="2-2-2-3-2-1-1-1-1-2" data-name="diet name input field" id="a2-diet" type="text" value="Home"/>
+</div>
+<fieldset class="f" data-kid="2-2-2-3-2-1-1-1-2" data-name="diet flags fieldset">
+<legend class="f__label" data-kid="2-2-2-3-2-1-1-1-2-1" data-name="flags legend">Flags</legend>
+<label class="flag" data-kid="2-2-2-3-2-1-1-1-2-2"><input data-kid="2-2-2-3-2-1-1-1-2-2-1" type="checkbox"/>vegan</label>
+<label class="flag" data-kid="2-2-2-3-2-1-1-1-2-3"><input checked="" data-kid="2-2-2-3-2-1-1-1-2-3-1" type="checkbox"/>vegetarian</label>
+<label class="flag" data-kid="2-2-2-3-2-1-1-1-2-4"><input data-kid="2-2-2-3-2-1-1-1-2-4-1" type="checkbox"/>gluten free</label>
+</fieldset>
+<div class="f" data-kid="2-2-2-3-2-1-1-1-3" data-name="allergy presets field">
+<p class="f__label" data-kid="2-2-2-3-2-1-1-1-3-1">Allergies <span class="count" data-kid="2-2-2-3-2-1-1-1-3-1-1">2 / 15</span></p>
+<div class="presets" data-kid="2-2-2-3-2-1-1-1-3-2" data-name="fifteen pre-made allergy options">
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-1"><input data-kid="2-2-2-3-2-1-1-1-3-2-1-1" type="checkbox"/>milk</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-2"><input data-kid="2-2-2-3-2-1-1-1-3-2-2-1" type="checkbox"/>egg</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-3"><input checked="" data-kid="2-2-2-3-2-1-1-1-3-2-3-1" type="checkbox"/>peanut</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-4"><input data-kid="2-2-2-3-2-1-1-1-3-2-4-1" type="checkbox"/>tree nuts</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-5"><input checked="" data-kid="2-2-2-3-2-1-1-1-3-2-5-1" type="checkbox"/>sesame</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-6"><input data-kid="2-2-2-3-2-1-1-1-3-2-6-1" type="checkbox"/>soy</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-7"><input data-kid="2-2-2-3-2-1-1-1-3-2-7-1" type="checkbox"/>wheat</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-8"><input data-kid="2-2-2-3-2-1-1-1-3-2-8-1" type="checkbox"/>fish</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-9"><input data-kid="2-2-2-3-2-1-1-1-3-2-9-1" type="checkbox"/>shellfish</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-10"><input data-kid="2-2-2-3-2-1-1-1-3-2-10-1" type="checkbox"/>mollusc</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-11"><input data-kid="2-2-2-3-2-1-1-1-3-2-11-1" type="checkbox"/>sulphites</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-12"><input data-kid="2-2-2-3-2-1-1-1-3-2-12-1" type="checkbox"/>lupin</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-13"><input data-kid="2-2-2-3-2-1-1-1-3-2-13-1" type="checkbox"/>celery</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-14"><input data-kid="2-2-2-3-2-1-1-1-3-2-14-1" type="checkbox"/>mustard</label>
+<label class="pre" data-kid="2-2-2-3-2-1-1-1-3-2-15"><input data-kid="2-2-2-3-2-1-1-1-3-2-15-1" type="checkbox"/>kiwi fruit</label>
+</div>
+<input aria-label="Another allergy" class="input" data-kid="2-2-2-3-2-1-1-1-3-3" placeholder="Another allergy" type="text">
+</input></div>
+</div>
+<div class="diet__col diet__col--right" data-kid="2-2-2-3-2-1-1-2">
+<div class="row" data-kid="2-2-2-3-2-1-1-2-1">
+<p class="row__k" data-kid="2-2-2-3-2-1-1-2-1-1">Servings</p>
+<div class="stepper" data-kid="2-2-2-3-2-1-1-2-1-2"><button aria-label="One fewer serving" data-kid="2-2-2-3-2-1-1-2-1-2-1" type="button">−</button><output data-kid="2-2-2-3-2-1-1-2-1-2-2">2</output><button aria-label="One more serving" data-kid="2-2-2-3-2-1-1-2-1-2-3" type="button">+</button></div>
+</div>
+<div class="row" data-kid="2-2-2-3-2-1-1-2-2">
+<p class="row__k" data-kid="2-2-2-3-2-1-1-2-2-1">kcal per serving <span data-kid="2-2-2-3-2-1-1-2-2-1-1">optional</span></p>
+<input aria-label="kcal per serving" class="input narrow" data-kid="2-2-2-3-2-1-1-2-2-2" type="text" value="600">
+</input></div>
+<p class="rule" data-kid="2-2-2-3-2-1-1-2-3" data-name="diet hard limits note"><b data-kid="2-2-2-3-2-1-1-2-3-1">Flags and allergies are hard limits.</b> kcal is a target.</p>
+</div>
+</div>
+</form>
+<aside class="why" data-kid="2-2-2-3-2-2">
+<p class="why__label" data-kid="2-2-2-3-2-2-1">What this changes</p>
+<p class="why__text" data-kid="2-2-2-3-2-2-2">A hard limit is never traded away. When one of your ingredients breaks it, the Recipe keeps the dish and swaps the ingredient.</p>
+<figure class="ex" data-kid="2-2-2-3-2-2-3">
+<div class="ex__row" data-kid="2-2-2-3-2-2-3-1">
+<span class="ex__k" data-kid="2-2-2-3-2-2-3-1-1">chicken</span>
+<span class="ex__v" data-kid="2-2-2-3-2-2-3-1-2">breaks vegetarian</span>
+</div>
+<div class="ex__row" data-kid="2-2-2-3-2-2-3-2">
+<span class="ex__k" data-kid="2-2-2-3-2-2-3-2-1">firm tofu</span>
+<span class="ex__v" data-kid="2-2-2-3-2-2-3-2-2">in the Recipe</span>
+</div>
+<figcaption class="ex__note" data-kid="2-2-2-3-2-2-3-3">Shown on the Recipe as a swap, so you can see what changed and why.</figcaption>
+</figure>
+</aside>
+</div>
+<div class="actions actions--split" data-kid="2-2-2-3-3">
+<button class="btn btn--quiet" data-kid="2-2-2-3-3-1" type="button">Back</button>
+<button class="btn btn--primary" data-kid="2-2-2-3-3-2" type="button">Save Diet</button>
+</div>
+</main>
+</div>
+</section>
+<section class="flow" data-kid="2-3">
+<p class="label" data-kid="2-3-1">Step 3 — Staples</p>
+<div class="screen" data-kid="2-3-2">
+<header class="bar" data-kid="2-3-2-1"><div class="frame" data-kid="2-3-2-1-1">
+<a class="lockup" data-kid="2-3-2-1-1-1" href="/">
+<svg aria-hidden="true" class="mk" data-kid="2-3-2-1-1-1-1" height="28" viewbox="0 0 32 32" width="28">
+<g><rect class="mk-band" height="8.8" rx="1.8" width="12.8" x="9.6" y="9.4"></rect>
+<ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g>
+<circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+<g><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="11.35" y="18.35"></rect>
+<rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="17.75" y="18.35"></rect></g>
+</svg>
+<span class="wordmark" data-kid="2-3-2-1-1-1-2">Chef Llama</span>
+</a>
+<nav aria-label="Site" class="nav" data-kid="2-3-2-1-1-2"><span data-kid="2-3-2-1-1-2-1">Pantry</span><span data-kid="2-3-2-1-1-2-2">Saved</span><span data-kid="2-3-2-1-1-2-3">Account</span></nav>
+</div></header>
+<nav aria-label="Setup" class="steps" data-kid="2-3-2-2"><div class="frame" data-kid="2-3-2-2-1">
+<a class="step step--done" data-kid="2-3-2-2-1-1" href="#"><span class="step__n" data-kid="2-3-2-2-1-1-1">1</span>Devices</a>
+<a class="step step--done" data-kid="2-3-2-2-1-2" href="#"><span class="step__n" data-kid="2-3-2-2-1-2-1">2</span>Diet</a>
+<a aria-current="step" class="step" data-kid="2-3-2-2-1-3" href="#"><span class="step__n" data-kid="2-3-2-2-1-3-1">3</span>Staples</a>
+<a class="step" data-kid="2-3-2-2-1-4" href="#"><span class="step__n" data-kid="2-3-2-2-1-4-1">4</span>Cooking state</a>
+</div></nav>
+<main class="frame page" data-kid="2-3-2-3">
+<header class="shelf" data-kid="2-3-2-3-1" data-name="section header">
+<div class="shelf__label" data-kid="2-3-2-3-1-1">
+<h1 class="shelf__h" data-kid="2-3-2-3-1-1-1" data-name="page title">Staples</h1>
+<p class="shelf__facts" data-kid="2-3-2-3-1-1-2" data-name="ticked staple count">5 ticked</p>
+</div>
+</header>
+<div class="split" data-kid="2-3-2-3-2">
+<div class="panel" data-kid="2-3-2-3-2-1">
+<div class="field__head" data-kid="2-3-2-3-2-1-1">
+<span class="field__label" data-kid="2-3-2-3-2-1-1-1">Things you always have</span>
+<span class="field__hint" data-kid="2-3-2-3-2-1-1-2" data-name="staples picker hint text">Ticked staples are left off the Recipe's ingredient list.</span>
+</div>
+<div class="staples" data-kid="2-3-2-3-2-1-2" data-name="staples grouped picker">
+<div class="staples__col" data-kid="2-3-2-3-2-1-2-1">
+<div class="staples__group" data-kid="2-3-2-3-2-1-2-1-1">
+<p class="f__label" data-kid="2-3-2-3-2-1-2-1-1-1">The basics</p>
+<label class="staple" data-kid="2-3-2-3-2-1-2-1-1-2"><input checked="" data-kid="2-3-2-3-2-1-2-1-1-2-1" type="checkbox"/>salt</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-1-1-3"><input checked="" data-kid="2-3-2-3-2-1-2-1-1-3-1" type="checkbox"/>oil</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-1-1-4"><input data-kid="2-3-2-3-2-1-2-1-1-4-1" type="checkbox"/>water</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-1-1-5"><input checked="" data-kid="2-3-2-3-2-1-2-1-1-5-1" type="checkbox"/>pepper</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-1-1-6"><input data-kid="2-3-2-3-2-1-2-1-1-6-1" type="checkbox"/>butter</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-1-1-7"><input data-kid="2-3-2-3-2-1-2-1-1-7-1" type="checkbox"/>sugar</label>
+</div>
+<div class="staples__group" data-kid="2-3-2-3-2-1-2-1-2">
+<p class="f__label" data-kid="2-3-2-3-2-1-2-1-2-1">Your own</p>
+<div class="mine__list" data-kid="2-3-2-3-2-1-2-1-2-2">
+<span class="mine__chip" data-kid="2-3-2-3-2-1-2-1-2-2-1">soy sauce<button aria-label="Remove soy sauce" class="chip__x" data-kid="2-3-2-3-2-1-2-1-2-2-1-1" type="button"><svg class="x" data-kid="2-3-2-3-2-1-2-1-2-2-1-1-1" height="10" width="10"><use href="#x"></use></svg></button></span>
+<span class="mine__chip" data-kid="2-3-2-3-2-1-2-1-2-2-2">stock<button aria-label="Remove stock" class="chip__x" data-kid="2-3-2-3-2-1-2-1-2-2-2-1" type="button"><svg class="x" data-kid="2-3-2-3-2-1-2-1-2-2-2-1-1" height="10" width="10"><use href="#x"></use></svg></button></span>
+</div>
+<input aria-label="Add a staple" class="input" data-kid="2-3-2-3-2-1-2-1-2-3" placeholder="Add a staple" type="text"/>
+</div>
+</div>
+<div class="staples__col" data-kid="2-3-2-3-2-1-2-2">
+<div class="staples__group" data-kid="2-3-2-3-2-1-2-2-1">
+<p class="f__label" data-kid="2-3-2-3-2-1-2-2-1-1">Spices</p>
+<div class="spices" data-kid="2-3-2-3-2-1-2-2-1-2">
+<div data-kid="2-3-2-3-2-1-2-2-1-2-1">
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-1-1"><input data-kid="2-3-2-3-2-1-2-2-1-2-1-1-1" type="checkbox"/>chilli flakes</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-1-2"><input checked="" data-kid="2-3-2-3-2-1-2-2-1-2-1-2-1" type="checkbox"/>cumin</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-1-3"><input checked="" data-kid="2-3-2-3-2-1-2-2-1-2-1-3-1" type="checkbox"/>paprika</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-1-4"><input data-kid="2-3-2-3-2-1-2-2-1-2-1-4-1" type="checkbox"/>oregano</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-1-5"><input data-kid="2-3-2-3-2-1-2-2-1-2-1-5-1" type="checkbox"/>turmeric</label>
+</div>
+<div data-kid="2-3-2-3-2-1-2-2-1-2-2">
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-2-1"><input data-kid="2-3-2-3-2-1-2-2-1-2-2-1-1" type="checkbox"/>cinnamon</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-2-2"><input data-kid="2-3-2-3-2-1-2-2-1-2-2-2-1" type="checkbox"/>curry powder</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-2-3"><input data-kid="2-3-2-3-2-1-2-2-1-2-2-3-1" type="checkbox"/>garlic powder</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-2-4"><input data-kid="2-3-2-3-2-1-2-2-1-2-2-4-1" type="checkbox"/>ginger</label>
+<label class="staple" data-kid="2-3-2-3-2-1-2-2-1-2-2-5"><input data-kid="2-3-2-3-2-1-2-2-1-2-2-5-1" type="checkbox"/>coriander</label>
+</div>
+</div>
+</div>
+</div>
+</div>
+<p class="field__hint" data-kid="2-3-2-3-2-1-3" data-name="staples picker hint">Tick what you always have, or add your own.</p>
+</div>
+<aside class="why" data-kid="2-3-2-3-2-2">
+<p class="why__label" data-kid="2-3-2-3-2-2-1">What this changes</p>
+<p class="why__text" data-kid="2-3-2-3-2-2-2">Staples are left off the ingredient list, because you already have them. The Recipe can still call for one you forgot.</p>
+<figure class="ex" data-kid="2-3-2-3-2-2-3">
+<div class="ex__row" data-kid="2-3-2-3-2-2-3-1">
+<span class="ex__k" data-kid="2-3-2-3-2-2-3-1-1">firm tofu</span>
+<span class="ex__v" data-kid="2-3-2-3-2-2-3-1-2">listed</span>
+</div>
+<div class="ex__row" data-kid="2-3-2-3-2-2-3-2">
+<span class="ex__k" data-kid="2-3-2-3-2-2-3-2-1">rice</span>
+<span class="ex__v" data-kid="2-3-2-3-2-2-3-2-2">listed</span>
+</div>
+<div class="ex__row" data-kid="2-3-2-3-2-2-3-3" data-name="example staple line">
+<span class="ex__k" data-kid="2-3-2-3-2-2-3-3-1" data-name="example staple names text">salt, oil, pepper</span>
+<span class="ex__v" data-kid="2-3-2-3-2-2-3-3-2" data-name="example staple state text">not listed</span>
+</div>
+<figcaption class="ex__note" data-kid="2-3-2-3-2-2-3-4">Anything you did not name is listed under need.</figcaption>
+</figure>
+</aside>
+</div>
+<div class="actions actions--split" data-kid="2-3-2-3-3">
+<button class="btn btn--quiet" data-kid="2-3-2-3-3-1" type="button">Back</button>
+<button class="btn btn--primary" data-kid="2-3-2-3-3-2" type="button">Continue</button>
+</div>
+</main>
+</div>
+</section>
+<section class="flow" data-kid="2-4">
+<p class="label" data-kid="2-4-1">Step 4 — Cooking state</p>
+<div class="screen" data-kid="2-4-2">
+<header class="bar" data-kid="2-4-2-1"><div class="frame" data-kid="2-4-2-1-1">
+<a class="lockup" data-kid="2-4-2-1-1-1" href="/">
+<svg aria-hidden="true" class="mk" data-kid="2-4-2-1-1-1-1" height="28" viewbox="0 0 32 32" width="28">
+<g><rect class="mk-band" height="8.8" rx="1.8" width="12.8" x="9.6" y="9.4"></rect>
+<ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g>
+<circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+<g><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="11.35" y="18.35"></rect>
+<rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="17.75" y="18.35"></rect></g>
+</svg>
+<span class="wordmark" data-kid="2-4-2-1-1-1-2">Chef Llama</span>
+</a>
+<nav aria-label="Site" class="nav" data-kid="2-4-2-1-1-2"><span data-kid="2-4-2-1-1-2-1">Pantry</span><span data-kid="2-4-2-1-1-2-2">Saved</span><span data-kid="2-4-2-1-1-2-3">Account</span></nav>
+</div></header>
+<nav aria-label="Setup" class="steps" data-kid="2-4-2-2"><div class="frame" data-kid="2-4-2-2-1">
+<a class="step step--done" data-kid="2-4-2-2-1-1" href="#"><span class="step__n" data-kid="2-4-2-2-1-1-1">1</span>Devices</a>
+<a class="step step--done" data-kid="2-4-2-2-1-2" href="#"><span class="step__n" data-kid="2-4-2-2-1-2-1">2</span>Diet</a>
+<a class="step step--done" data-kid="2-4-2-2-1-3" href="#"><span class="step__n" data-kid="2-4-2-2-1-3-1">3</span>Staples</a>
+<a aria-current="step" class="step" data-kid="2-4-2-2-1-4" href="#"><span class="step__n" data-kid="2-4-2-2-1-4-1">4</span>Cooking state</a>
+</div></nav>
+<main class="frame page" data-kid="2-4-2-3">
+<header class="shelf" data-kid="2-4-2-3-1" data-name="section header">
+<div class="shelf__label" data-kid="2-4-2-3-1-1">
+<h1 class="shelf__h" data-kid="2-4-2-3-1-1-1" data-name="page title">Cooked or uncooked</h1>
+<p class="shelf__facts" data-kid="2-4-2-3-1-1-2" data-name="example count">Two examples</p>
+</div>
+</header>
+<div class="pairs" data-kid="2-4-2-3-2">
+<figure class="pair" data-kid="2-4-2-3-2-1">
+<figcaption class="pair__name" data-kid="2-4-2-3-2-1-1">rice</figcaption>
+<div class="prow" data-kid="2-4-2-3-2-1-2">
+<span class="chip" data-kid="2-4-2-3-2-1-2-1"><span class="ic ic16" data-kid="2-4-2-3-2-1-2-1-1"><svg class="lay body" data-kid="2-4-2-3-2-1-2-1-1-1" viewbox="0 0 24 24"><use href="#m-raw"></use></svg></span>uncooked</span>
+<span class="prow__method" data-kid="2-4-2-3-2-1-2-2"><span class="ic ic20" data-kid="2-4-2-3-2-1-2-2-1"><svg class="lay body" data-kid="2-4-2-3-2-1-2-2-1-1" viewbox="0 0 24 24"><use href="#b-sauce"></use></svg><svg class="lay part" data-kid="2-4-2-3-2-1-2-2-1-2" viewbox="0 0 24 24"><use href="#p-sauce"></use></svg></span>Saucepan</span>
+<span class="prow__min" data-kid="2-4-2-3-2-1-2-3">18 min</span>
+</div>
+<div class="prow" data-kid="2-4-2-3-2-1-3">
+<span class="chip chip--cooked" data-kid="2-4-2-3-2-1-3-1"><span class="ic ic16" data-kid="2-4-2-3-2-1-3-1-1"><svg class="lay body" data-kid="2-4-2-3-2-1-3-1-1-1" viewbox="0 0 24 24"><use href="#m-cooked"></use></svg></span>already cooked</span>
+<span class="prow__method" data-kid="2-4-2-3-2-1-3-2"><span class="ic ic20" data-kid="2-4-2-3-2-1-3-2-1"><svg class="lay body" data-kid="2-4-2-3-2-1-3-2-1-1" viewbox="0 0 24 24"><use href="#b-fry"></use></svg><svg class="lay part" data-kid="2-4-2-3-2-1-3-2-1-2" viewbox="0 0 24 24"><use href="#p-fry"></use></svg></span>Fry pan</span>
+<span class="prow__min" data-kid="2-4-2-3-2-1-3-3">6 min</span>
+</div>
+</figure>
+<figure class="pair" data-kid="2-4-2-3-2-2">
+<figcaption class="pair__name" data-kid="2-4-2-3-2-2-1">chicken</figcaption>
+<div class="prow" data-kid="2-4-2-3-2-2-2">
+<span class="chip" data-kid="2-4-2-3-2-2-2-1"><span class="ic ic16" data-kid="2-4-2-3-2-2-2-1-1"><svg class="lay body" data-kid="2-4-2-3-2-2-2-1-1-1" viewbox="0 0 24 24"><use href="#m-raw"></use></svg></span>uncooked</span>
+<span class="prow__method" data-kid="2-4-2-3-2-2-2-2"><span class="ic ic20" data-kid="2-4-2-3-2-2-2-2-1"><svg class="lay body" data-kid="2-4-2-3-2-2-2-2-1-1" viewbox="0 0 24 24"><use href="#b-oven"></use></svg><svg class="lay part" data-kid="2-4-2-3-2-2-2-2-1-2" viewbox="0 0 24 24"><use href="#p-oven"></use></svg></span>Oven</span>
+<span class="prow__min" data-kid="2-4-2-3-2-2-2-3">35 min</span>
+</div>
+<div class="prow" data-kid="2-4-2-3-2-2-3">
+<span class="chip chip--cooked" data-kid="2-4-2-3-2-2-3-1"><span class="ic ic16" data-kid="2-4-2-3-2-2-3-1-1"><svg class="lay body" data-kid="2-4-2-3-2-2-3-1-1-1" viewbox="0 0 24 24"><use href="#m-cooked"></use></svg></span>already cooked</span>
+<span class="prow__method" data-kid="2-4-2-3-2-2-3-2"><span class="ic ic20" data-kid="2-4-2-3-2-2-3-2-1"><svg class="lay body" data-kid="2-4-2-3-2-2-3-2-1-1" viewbox="0 0 24 24"><use href="#b-fry"></use></svg><svg class="lay part" data-kid="2-4-2-3-2-2-3-2-1-2" viewbox="0 0 24 24"><use href="#p-fry"></use></svg></span>Fry pan</span>
+<span class="prow__min" data-kid="2-4-2-3-2-2-3-3">8 min</span>
+</div>
+</figure>
+</div>
+<p class="rule" data-kid="2-4-2-3-3"><b data-kid="2-4-2-3-3-1">A cooked ingredient is reheated or folded in at the end.</b> An uncooked one is cooked through, which is why the time and the device change. Mark it in the Pantry when the food is already cooked.</p>
+<div class="actions actions--split" data-kid="2-4-2-3-4">
+<button class="btn btn--quiet" data-kid="2-4-2-3-4-1" type="button">Back</button>
+<button class="btn btn--primary" data-kid="2-4-2-3-4-2" type="button">Open pantry</button>
+</div>
+</main>
+</div>
+</section>
+</div></div>
+</body></html>

@@ -1,0 +1,1051 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<meta name="color-scheme" content="light dark"/>
+<title>Chef Llama — Pantry to Recipe (Moss and Sunflower)</title>
+<meta name="description" content="Your Diet and allergies are hard limits. You cook the Recipe, save it, and find similar dishes from the same Pantry."/>
+<!--
+  Chef Llama landing page, Moss and Sunflower palette (the moss and sunflower set).
+  Exported from .kombai/canvas/landing.canvas node var_30e1fa7186c2.
+  The canvas is the source: change the palette there, then re-export.
+-->
+<style>
+  :root {
+    color-scheme: light dark;
+
+
+
+    /* every value inline, one per scheme: no primitive layer */
+    --background: light-dark(oklch(0.972 0.016 112), oklch(0.185 0.014 128));
+    --foreground: light-dark(oklch(0.255 0.045 128), oklch(0.945 0.022 108));
+    --card: light-dark(oklch(0.992 0.008 112), oklch(0.235 0.016 128));
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--card-foreground);
+    --primary: light-dark(oklch(0.552 0.142 126.8), oklch(0.735 0.165 128));
+    --primary-foreground: light-dark(oklch(0.992 0.012 100), oklch(0.200 0.045 127));
+    --secondary: light-dark(oklch(0.948 0.026 112), oklch(0.262 0.018 127));
+    --secondary-foreground: light-dark(oklch(0.265 0.045 128), oklch(0.930 0.024 108));
+    --muted: light-dark(oklch(0.935 0.022 110), oklch(0.272 0.016 127));
+    --muted-foreground: light-dark(oklch(0.465 0.038 120), oklch(0.750 0.030 110));
+    --accent: light-dark(oklch(0.760 0.155 78), oklch(0.840 0.140 78));
+    --accent-foreground: oklch(0.200 0.045 78);
+    /* blaze orange holds the paid mark, so destructive drops to a deeper, redder value */
+    --destructive: light-dark(oklch(0.470 0.170 25), oklch(0.640 0.170 25));
+    --destructive-foreground: light-dark(oklch(0.992 0.012 100), oklch(0.200 0.045 25));
+    --border: light-dark(oklch(0.885 0.026 112), oklch(0.330 0.018 127));
+    --input: light-dark(oklch(0.862 0.028 112), oklch(0.352 0.020 127));
+    --ring: light-dark(oklch(0.552 0.142 126.8), oklch(0.735 0.165 128));
+
+
+    /* the chart takes two marks, not five slots: gift and credit.
+       mark values sit a step below the brand swatches: at 0.64-0.68 lightness
+       blaze orange and lime moss reach only 2.8-3.0:1 on the paper ground. */
+    --chart-gift: light-dark(oklch(0.585 0.155 129), oklch(0.790 0.165 129));
+    --chart-credit: light-dark(oklch(0.580 0.190 42), oklch(0.745 0.175 46));
+    --chart-gift-ink: color-mix(in oklab, var(--chart-gift) 70%, var(--foreground));
+    --chart-credit-ink: color-mix(in oklab, var(--chart-credit) 70%, var(--foreground));
+    --chart-gift-wash: color-mix(in oklab, var(--chart-gift) 45%, var(--background));
+    --chart-credit-wash: color-mix(in oklab, var(--chart-credit) 45%, var(--background));
+    --chart-rim: color-mix(in oklab, var(--foreground) 40%, var(--background));
+
+
+    --radius: 0.5rem;
+    --radius-sm: calc(var(--radius) * 0.5);
+    --radius-md: var(--radius);
+    --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+  --border-width-thick: 3px;
+
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-sans: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", "DejaVu Sans", source-sans-pro, sans-serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+    --leading-solid: 1;
+
+    --leading-tight: 1.2;
+    --leading-ui: 1.45;
+    --leading-body: 1.55;
+    --tracking-tight: -0.01em;
+    --tracking-display: -0.02em;
+    --tracking-caps: 0.14em;
+    
+  
+    --spacing: 0.25rem;
+    --font-base: 1rem;
+    --text-2xs: calc(var(--font-base) * 0.625);
+    --text-xs: calc(var(--font-base) * 0.75);
+    --text-sm: calc(var(--font-base) * 0.875);
+    --text-base: calc(var(--font-base) * 1);
+    --text-lg: calc(var(--font-base) * 1.125);
+    --text-xl: calc(var(--font-base) * 1.5);
+    --text-2xl: calc(var(--font-base) * 1.875);
+    --text-4xl: calc(var(--font-base) * 2.5);
+    --space-1: calc(var(--spacing) * 1);
+    --space-2: calc(var(--spacing) * 2);
+    --space-3: calc(var(--spacing) * 3);
+    --space-4: calc(var(--spacing) * 4);
+    --space-5: calc(var(--spacing) * 5);
+    --space-6: calc(var(--spacing) * 6);
+    --space-7: calc(var(--spacing) * 7);
+    --space-8: calc(var(--spacing) * 8);
+    --space-9: calc(var(--spacing) * 9);
+    --space-10: calc(var(--spacing) * 10);
+    --space-11: calc(var(--spacing) * 11);
+    --space-12: calc(var(--spacing) * 12);
+    --space-13: calc(var(--spacing) * 13);
+    --space-14: calc(var(--spacing) * 14);
+    --space-15: calc(var(--spacing) * 15);
+    --space-16: calc(var(--spacing) * 16);
+    --space-17: calc(var(--spacing) * 17);
+    --space-18: calc(var(--spacing) * 18);
+    --space-19: calc(var(--spacing) * 19);
+    --space-20: calc(var(--spacing) * 20);}
+
+  html:has(#scheme-light:checked) { color-scheme: light; }
+  html:has(#scheme-dark:checked) { color-scheme: dark; }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, p, dl, dd, dt, ol, ul, fieldset, legend { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+
+  .wrap {
+  box-sizing: border-box; inline-size: 100%; max-inline-size: calc(var(--page-measure) + var(--space-page) * 2); margin-inline: auto; padding-inline: var(--space-page)
+}
+  
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    line-height: var(--leading-ui);
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  .site-header { border-block-end: var(--border-width-thin) solid var(--border); }
+  .site-header .wrap { display: flex; align-items: center; gap: var(--space-8); block-size: 80px; }
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    line-height: var(--leading-solid);
+    letter-spacing: var(--tracking-tight);
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .site-nav { display: none; align-items: center; gap: var(--space-6); }
+  @media (width >= 768px) { .site-nav { display: flex; } }
+  .site-nav a { font-size: var(--text-sm); color: var(--muted-foreground); text-decoration: none; }
+  .site-nav a:hover { color: var(--foreground); }
+  .btn {
+    margin-inline-start: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    padding: 0 var(--space-5);
+    border: var(--border-width-thin) solid var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 120ms cubic-bezier(0.23, 1, 0.32, 1), transform 120ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .btn:hover { background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); }
+  .btn:active { transform: scale(0.97); }
+
+  .hero__inner { padding-block: var(--space-10); }
+  @media (width >= 768px) { .hero__inner { padding-block: var(--space-12); } }
+  .hero__grid { display: grid; gap: var(--space-6); }
+  @media (width >= 768px) { .hero__grid { grid-template-columns: minmax(0, 1fr) 336px; gap: var(--space-16); align-items: end; } }
+  .hero__title { max-inline-size: 700px; font-size: var(--text-2xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
+  .hero__title .ln { display: inline; }
+  @media (width >= 768px) { .hero__title { font-size: var(--text-4xl); } .hero__title .ln { display: block; } }
+  .hero__note { max-inline-size: 340px; padding-top: var(--space-4); border-block-start: var(--border-width-thin) solid var(--border); font-size: var(--text-sm); color: var(--muted-foreground); }
+  @media (width >= 768px) { .hero__note { padding-top: 0; border-block-start: 0; } }
+
+  .specimen {
+    margin-top: var(--space-8);
+    display: grid;
+    overflow: hidden;
+    border: var(--border-width-thin) solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+  }
+  @media (width >= 768px) { .specimen { margin-top: var(--space-10); } }
+  @media (width >= 1024px) { .specimen { grid-template-columns: 300px minmax(0, 1fr); } }
+  .specimen__pantry {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding: var(--space-5);
+    border-block-end: var(--border-width-thin) solid var(--border);
+    background: var(--secondary);
+  }
+  @media (width >= 1024px) { .specimen__pantry { border-block-end: 0; border-inline-end: var(--border-width-thin) solid var(--border); } }
+  .pantry__list { margin-top: var(--space-3); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .tape {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 32px;
+    padding: 0 var(--space-3);
+    border: var(--border-width-thin) dashed color-mix(in oklab, var(--border) 55%, var(--foreground));
+    border-radius: var(--radius-sm);
+    background: var(--card);
+    color: var(--foreground);
+    font-size: var(--text-sm);
+    line-height: var(--leading-solid);
+    white-space: nowrap;
+  }
+  .pantry__attrs { display: grid; gap: var(--space-2); padding-top: var(--space-4); border-block-start: var(--border-width-thin) solid var(--border); }
+  .attr { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .attr dt { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+  .attr dd { font-size: var(--text-xs); }
+
+  .specimen__body { padding: var(--space-5); }
+  @media (width >= 768px) { .specimen__body { padding: var(--space-6); } }
+  .specimen__meta { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
+  .tag { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: 400; color: var(--primary); }
+  .tag__dot { inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--primary); }
+  .specimen__title { margin-top: var(--space-2); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
+  @media (width >= 768px) { .specimen__title { font-size: var(--text-2xl); } }
+
+  .stats {
+    margin-top: var(--space-4);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-4);
+    padding: var(--space-3) 0;
+    border-block-start: var(--border-width-thin) solid var(--border);
+    border-block-end: var(--border-width-thin) solid var(--border);
+  }
+  .stat dd { margin-top: var(--space-1); font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-sm); font-weight: 400; letter-spacing: var(--tracking-display); }
+
+  .pairs { margin-top: var(--space-4); display: grid; gap: var(--space-3); }
+  @media (width >= 640px) { .pairs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .pairs p { margin-top: var(--space-1); font-size: var(--text-sm); }
+  .swap__from { color: var(--muted-foreground); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .swap__arrow { padding: 0 var(--space-1); color: var(--muted-foreground); }
+  .swap__to { font-weight: 400; color: color-mix(in oklab, var(--accent) 60%, var(--foreground)); }
+
+  .steps { margin-top: var(--space-4); padding-top: var(--space-4); border-block-start: var(--border-width-thin) solid var(--border); display: grid; gap: var(--space-2); font-size: var(--text-sm); }
+  .step { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: var(--space-2); }
+  .step__n { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); line-height: var(--leading-body); color: var(--muted-foreground); }
+
+  .field {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-block-start: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 78%, var(--primary-foreground));
+    border-block-end: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 78%, var(--primary-foreground));
+  }
+  .field__inner { padding-block: var(--space-11); }
+  .field__grid { display: grid; gap: 0; }
+  @media (width >= 768px) { .field__grid { grid-template-columns: 0.8fr 1.35fr 1fr; } }
+  .field__step { padding-top: var(--space-8); border-block-start: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 78%, var(--primary-foreground)); }
+  .field__step:first-child { padding-top: 0; border-block-start: 0; }
+  @media (width >= 768px) {
+    .field__step { padding: 0 0 0 var(--space-6); border-block-start: 0; border-inline-start: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 78%, var(--primary-foreground)); }
+    .field__step:first-child { padding: 0 var(--space-6) 0 0; border-inline-start: 0; }
+  }
+  .field__step h3 {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-2);
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: var(--tracking-tight);
+    color: var(--primary-foreground);
+  }
+  .field__step h3 span {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-xs);
+    font-weight: 400;
+    color: color-mix(in oklab, var(--primary-foreground) 72%, var(--primary));
+  }
+  .field .tape { background: transparent; border-color: color-mix(in oklab, var(--primary) 78%, var(--primary-foreground)); color: var(--primary-foreground); }
+  .field .label { color: color-mix(in oklab, var(--primary-foreground) 72%, var(--primary)); }
+  .field .note { color: color-mix(in oklab, var(--primary-foreground) 72%, var(--primary)); }
+  .field .constraint dt { color: color-mix(in oklab, var(--primary-foreground) 72%, var(--primary)); }
+  .field .copylist li { border-color: color-mix(in oklab, var(--primary) 78%, var(--primary-foreground)); }
+  .field .copylist li span:last-child { color: color-mix(in oklab, var(--primary-foreground) 72%, var(--primary)); }
+
+  .chips { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .note { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--muted-foreground); }
+  .constraints { margin-top: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); }
+  .constraint { display: flex; align-items: baseline; gap: var(--space-2); }
+  .constraint dt { font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+  .constraint dd { font-size: var(--text-xs); }
+  .copylist { margin-top: var(--space-4); display: grid; gap: var(--space-2); font-size: var(--text-xs); }
+  .copylist li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding-bottom: var(--space-2); border-block-end: var(--border-width-thin) solid var(--border); }
+  .copylist li:last-child { padding-bottom: 0; border-block-end: 0; }
+  .copylist li span:last-child { color: var(--muted-foreground); }
+
+  .free {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border-block-start: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 78%, var(--primary-foreground));
+    border-block-end: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 78%, var(--primary-foreground));
+  }
+  .free__inner { padding-block: var(--space-7); }
+  .free__grid { display: grid; gap: var(--space-4); }
+  @media (width >= 768px) { .free__grid { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-8); align-items: center; } }
+  .free__title { font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
+  .free__note { margin-top: var(--space-2); font-size: var(--text-xs); color: color-mix(in oklab, var(--primary-foreground) 72%, var(--primary)); }
+  .free__note a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  .free__link { font-size: var(--text-sm); font-weight: 700; color: var(--primary-foreground); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  .free__link:hover { text-decoration-thickness: 2px; }
+
+  .strip--plain { background: transparent; border-color: var(--border); }
+  .strip .field__step { border-color: var(--border); }
+  .strip .field__step h3 { color: var(--foreground); }
+  .strip .field__step h3 span { color: var(--muted-foreground); }
+  .strip .note { color: var(--muted-foreground); }
+  .strip .constraint dt { color: var(--muted-foreground); }
+  .strip .copylist li { border-color: var(--border); }
+  .strip .copylist li span:last-child { color: var(--muted-foreground); }
+
+  .pop { background: color-mix(in oklab, var(--primary) 6%, var(--background)); border-block-start: var(--border-width-thin) solid var(--border); border-block-end: var(--border-width-thin) solid var(--border); }
+  .pop__inner { padding-block: var(--space-12) var(--space-14); }
+  @media (width >= 768px) { .pop__inner { padding-block: var(--space-14) var(--space-16); } }
+  .pop__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .pop__head h2 { font-size: var(--text-xl); font-weight: 700; letter-spacing: var(--tracking-tight); }
+  .pop__head p { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--muted-foreground); }
+  .cards { margin-top: var(--space-6); display: grid; gap: var(--space-3); }
+  .cards > li { display: grid; container: card / inline-size; }
+  @media (width >= 768px) {
+    .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+    .cards > li:first-child { grid-column: 1 / -1; }
+    .cards > li:first-child .card { padding: var(--space-6) var(--space-6) var(--space-6); }
+    .cards > li:first-child .card__title { font-size: var(--text-2xl); }
+    .cards > li:first-child .card__ings { -webkit-line-clamp: 1; line-clamp: 1; }
+  }
+  .card {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-areas:
+      "rank title"
+      "rank ings"
+      "rank meta";
+    align-content: start;
+    column-gap: var(--space-4);
+    padding: var(--space-5) var(--space-5) var(--space-5);
+    border: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 30%, var(--border));
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    color: var(--foreground);
+    text-decoration: none;
+    transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1), border-color 220ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  .card:hover { transform: scale(0.984); border-color: var(--primary); }
+  .card:active { transform: scale(0.972); }
+  .card__body { display: contents; }
+  .card__rank { grid-area: rank; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xl); line-height: var(--leading-solid); color: var(--muted-foreground); }
+  .card__title { grid-area: title; font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-tight); transition: transform 220ms cubic-bezier(0.23, 1, 0.32, 1); transform-origin: left center; }
+  @media (width >= 768px) { .card__title { font-size: var(--text-xl); } }
+  .card:hover .card__title { transform: scale(1.02); }
+  .card__ings { grid-area: ings; min-inline-size: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; margin-top: var(--space-2); padding-bottom: var(--space-3); border-block-end: var(--border-width-thin) solid var(--border); font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--muted-foreground); }
+  @media (width <= 767.98px) { .card__rank { font-size: var(--text-lg); } }
+  .card__meta { grid-area: meta; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-2); margin-top: var(--space-4); min-inline-size: 0; }
+  .card__meta > span { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--space-3); min-inline-size: 0; }
+  .card__fig { grid-column: 2; grid-row: 1; text-align: end; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); line-height: var(--leading-tight); letter-spacing: var(--tracking-display); white-space: nowrap; }
+  .card__unit { grid-column: 1; grid-row: 1; font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; white-space: nowrap; color: var(--muted-foreground); }
+  @container card (inline-size >= 380px) and (inline-size <= 779.98px) {
+    .card__meta { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr); gap: 0 var(--space-3); }
+    .card__meta > span { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+    .card__fig { grid-column: 1; grid-row: 1; text-align: start; }
+    .card__unit { grid-column: 1; grid-row: 2; }
+  }
+  @container card (inline-size >= 780px) {
+    .card { grid-template-columns: 40px minmax(0, 1fr) 264px; grid-template-areas: "rank title meta" "rank ings meta"; column-gap: var(--space-6); }
+    .card__title { align-self: start; }
+    .card__ings { align-self: end; padding-bottom: 0; border-block-end: none; }
+    .card__meta { margin-top: 0; padding-inline-start: var(--space-6); border-inline-start: var(--border-width-thin) solid var(--border); gap: var(--space-3); align-content: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card__title { transition: none; }
+    .card:hover, .card:active { transform: none; }
+    .card:hover .card__title { transform: none; }
+  }
+
+  .packs { border-block-start: var(--border-width-thin) solid var(--border); }
+  .packs__inner { padding-block: var(--space-12) var(--space-14); }
+  @media (width >= 768px) { .packs__inner { padding-block: var(--space-14) var(--space-16); } }
+  .packs__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .packs__head h2 { font-size: var(--text-xl); font-weight: 700; letter-spacing: var(--tracking-tight); }
+  .packs__head p { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+  .packs__grid { margin-top: var(--space-6); display: grid; gap: var(--space-3); grid-template-columns: minmax(0, 1fr); }
+  @media (width >= 640px) { .packs__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (width >= 1024px) { .packs__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .pack { display: flex; flex-direction: column; padding: var(--space-5) var(--space-5) var(--space-5); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+  .pack--starter { border-color: color-mix(in oklab, var(--primary) 40%, var(--border)); }
+  .pack--best { border-color: color-mix(in oklab, var(--primary) 55%, var(--border)); }
+  .pack__top { min-block-size: 26px; }
+  .pack__flag { display: inline-flex; align-items: center; min-block-size: 22px; padding: 0 var(--space-2); border-radius: var(--radius-sm); background: var(--accent); color: var(--accent-foreground); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; }
+  .pack__price { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-2xl); line-height: var(--leading-solid); letter-spacing: var(--tracking-display); }
+  .pack__credits { margin-top: var(--space-2); font-size: var(--text-sm); font-weight: 700; }
+  .pack__rate { margin-top: var(--space-1); margin-bottom: var(--space-5); font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--muted-foreground); }
+  .pack__buy { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; min-block-size: 40px; padding: 0 var(--space-4); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); color: var(--foreground); font-size: var(--text-xs); font-weight: 700; text-decoration: none; }
+  .pack__buy:hover { border-color: var(--foreground); }
+  .pack--starter .pack__buy { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+  .pack--starter .pack__buy:hover { background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); border-color: transparent; }
+  .packs__fine { margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+
+  .tokens { border-block-start: var(--border-width-thin) solid var(--border); background: var(--card); }
+  .tokens__inner { padding-block: var(--space-11) var(--space-13); }
+  .tokens__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  .tokens__head h2 { font-size: var(--text-xl); font-weight: 700; letter-spacing: var(--tracking-tight); }
+  .tokens__head p { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+  .swatches { margin-top: var(--space-5); display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (width >= 640px) { .swatches { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (width >= 1024px) { .swatches { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .swatch { border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg); overflow: hidden; background: var(--background); }
+  .swatch__chip { block-size: 56px; }
+  .swatch__body { padding: var(--space-3) var(--space-3) var(--space-3); }
+  .swatch__name { font-size: var(--text-xs); font-weight: 700; line-height: var(--leading-tight); }
+  .swatch__val { margin-top: 3px; font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-body); letter-spacing: var(--tracking-tight); color: var(--muted-foreground); overflow-wrap: anywhere; }
+  .swatch__role { margin-top: var(--space-2); padding-top: var(--space-2); border-block-start: var(--border-width-thin) solid var(--border); font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); letter-spacing: 0; text-transform: uppercase; color: var(--muted-foreground); }
+  .chip--orange { background: oklch(0.684 0.204 42.1); }
+  .chip--glow { background: oklch(0.891 0.177 102); }
+  .chip--lime { background: oklch(0.707 0.181 129.2); }
+  .chip--forest { background: oklch(0.552 0.142 126.8); }
+  .chip--sunflower { background: oklch(0.809 0.159 75.4); }
+
+  .tokens__sub { margin-top: var(--space-7); display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+  .tokens__sub h3 { font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-tight); }
+  .tokens__sub p { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+  .semantics { margin-top: var(--space-3); display: grid; gap: var(--space-3); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (width >= 640px) { .semantics { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (width >= 1024px) { .semantics { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+  .sem { border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+  .sem__pair { display: grid; grid-template-columns: 1fr 1fr; block-size: 40px; }
+  .sem__name { display: block; padding: var(--space-2) var(--space-3); border-block-start: var(--border-width-thin) solid var(--border); background: var(--background); font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); letter-spacing: var(--tracking-tight); color: var(--muted-foreground); }
+
+  /* usage chart specimen: two marks, one wash, one rim */
+  .legend { margin-top: var(--space-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); font-size: var(--text-xs); color: var(--muted-foreground); }
+  .legend li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .sw { display: inline-block; inline-size: 11px; block-size: 11px; border-radius: 1px; }
+  .sw--gift { background: var(--chart-gift); }
+  .sw--credit { background: var(--chart-credit); }
+  .sw--prev {
+    background: linear-gradient(to top,
+      var(--chart-gift-wash) 0 calc(50% - 1px),
+      var(--background) calc(50% - 1px) calc(50% + 1px),
+      var(--chart-credit-wash) calc(50% + 1px) 100%);
+    box-shadow: inset 0 0 0 var(--border-width-thin) var(--chart-rim);
+  }
+
+  .lanes { margin-top: var(--space-2); border-block-start: var(--border-width-thin) solid var(--border); }
+  .lane {
+    display: grid;
+    grid-template-columns: 104px minmax(0, 1fr) 2.4em 2.6em 2.6em;
+    grid-template-areas:
+      "head  head  hk    hnow  hprev"
+      "tagN  now   kfree fN    fP"
+      "tagP  prev  kpaid pN    pP";
+    column-gap: var(--space-3);
+    row-gap: 3px;
+    align-items: center;
+    padding: var(--space-3) 0;
+    border-block-end: var(--border-width-thin) solid var(--border);
+  }
+  .lane:last-child { border-block-end: 0; }
+  .lane__head { grid-area: head; display: flex; align-items: baseline; gap: var(--space-2); }
+  .lane__date { font-family: var(--font-mono); font-size: var(--text-xs); }
+  .lane__nodash { margin-inline-start: auto; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted-foreground); }
+  .lane__tag { font-size: var(--text-xs); color: var(--muted-foreground); }
+  .lane__tag--now { grid-area: tagN; }
+  .lane__tag--prev { grid-area: tagP; }
+
+  .bar {
+    display: block;
+    align-self: center;
+    block-size: 11px;
+    inline-size: calc(var(--t) / var(--max) * 100%);
+    --split: calc(var(--g) / var(--t) * 100%);
+    background-image: linear-gradient(to right,
+      var(--chart-gift) 0 var(--split),
+      var(--background) var(--split) calc(var(--split) + 2px),
+      var(--chart-credit) calc(var(--split) + 2px) 100%);
+    background-repeat: no-repeat;
+  }
+  .bar--now { grid-area: now; }
+  .bar--prev {
+    grid-area: prev;
+    block-size: 9px;
+    inline-size: calc(var(--pt) / var(--max) * 100%);
+    --split: calc(var(--pg) / var(--pt) * 100%);
+    background-image: linear-gradient(to right,
+      var(--chart-gift-wash) 0 var(--split),
+      var(--background) var(--split) calc(var(--split) + 2px),
+      var(--chart-credit-wash) calc(var(--split) + 2px) 100%);
+    box-shadow: inset 0 0 0 var(--border-width-thin) var(--chart-rim);
+  }
+  .bar--absent { inline-size: 0; background-image: none; box-shadow: none; }
+
+  .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); text-align: end; align-self: center; }
+  .v--free { color: var(--chart-gift-ink); }
+  .v--paid { color: var(--chart-credit-ink); }
+  .v--prev { color: var(--muted-foreground); }
+  .v--now-free { grid-area: fN; }
+  .v--now-paid { grid-area: pN; }
+  .v--prev-free { grid-area: fP; }
+  .v--prev-paid { grid-area: pP; }
+  .k, .h { font-size: var(--text-2xs); color: var(--muted-foreground); align-self: center; }
+  .k--free { grid-area: kfree; }
+  .k--paid { grid-area: kpaid; }
+  .h--blank { grid-area: hk; }
+  .h--now { grid-area: hnow; }
+  .h--prev { grid-area: hprev; }
+
+  .site-footer { background: var(--secondary); border-block-start: var(--border-width-thin) solid var(--border); }
+  .site-footer .wrap { padding-top: var(--space-8); padding-bottom: var(--space-8); }
+  .footer__grid { display: grid; gap: var(--space-8); }
+  @media (width >= 768px) { .footer__grid { grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-16); align-items: end; } }
+  .footer__brand { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; line-height: var(--leading-solid); letter-spacing: var(--tracking-display); }
+  .footer__note { margin-top: var(--space-3); max-inline-size: 46ch; font-size: var(--text-xs); color: var(--muted-foreground); }
+  .footer__links { margin-top: var(--space-4); display: flex; gap: var(--space-6); }
+  .footer__links a { font-size: var(--text-xs); color: var(--foreground); text-decoration: none; }
+  .footer__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .scheme { min-inline-size: 0; padding: 0; border: 0; }
+  .scheme legend { margin-bottom: var(--space-2); padding: 0; font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+  .switch { display: inline-flex; align-items: center; gap: var(--space-1); padding: var(--space-1); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); background: var(--card); }
+  .opt { position: relative; display: inline-flex; align-items: center; justify-content: center; min-block-size: 36px; padding: 0 var(--space-3); border-radius: calc(var(--radius-md) - 2px); font-size: var(--text-xs); color: var(--muted-foreground); cursor: pointer; }
+  .opt input { position: absolute; inline-size: 1px; block-size: 1px; opacity: 0; }
+  .opt span { display: inline-flex; align-items: center; min-block-size: 30px; padding: 0 var(--space-2); border-radius: calc(var(--radius-md) - 3px); }
+  .opt input:checked + span { background: var(--primary); color: var(--primary-foreground); }
+  .opt input:focus-visible + span { outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:active { transform: none; }
+  }
+
+  /* site sign: mark, mono nav, plate set on the CTA's edge */
+  .sign { position: sticky; inset-block-start: 0; z-index: 20; background: var(--background); border-block-end: var(--border-width-thin) solid var(--border); }
+  .deck--sign { block-size: 72px; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: var(--space-6); }
+  .lockup { display: inline-flex; align-items: center; gap: var(--space-3); justify-self: start; text-decoration: none; }
+  .wordmark { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 400; line-height: var(--leading-solid); letter-spacing: var(--tracking-display); color: var(--foreground); }
+  .nav { display: none; align-items: center; gap: var(--space-7); justify-self: center; font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+  @media (width >= 768px) { .nav { display: flex; } }
+  .nav a { color: inherit; text-decoration: none; transition: color 130ms linear; }
+  .nav a:hover { color: var(--foreground); }
+  .cta { position: relative; justify-self: end; display: inline-flex; align-items: center; min-block-size: 44px; padding: 0 var(--space-5) 0 var(--space-8); border: var(--border-width-thin) solid var(--primary); border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-tight); text-decoration: none; white-space: nowrap; transition: background 150ms linear, color 150ms linear; }
+  .cta:hover { background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); color: var(--primary-foreground); }
+  .cta:active { transform: scale(0.97); }
+  .cta__plate { position: absolute; inset-inline-start: -19px; inset-block-start: 50%; margin-top: calc(var(--space-5) * -1); inline-size: 40px; block-size: 40px; border-radius: 50%; background: var(--card); border: var(--border-width-thin) solid var(--border); display: grid; place-items: center; color: var(--foreground); transition: border-color 150ms linear; }
+  .cta:hover .cta__plate { border-color: var(--primary); }
+  .plate { display: block; overflow: visible; }
+  .mk { display: block; flex: none; overflow: visible; }
+  /* the mark: face on primary, toque on accent, eyes punched in primary-foreground */
+  .mk-crown { fill: var(--accent); }
+  .mk-band { fill: color-mix(in oklab, var(--accent) 76%, var(--foreground)); }
+  .mk-head { fill: var(--primary); }
+  .mk-eye { fill: var(--primary-foreground); }
+  .mk-blink, .fork__rock, .knife__rock { transform-box: fill-box; transform-origin: center; }
+  .mk-hat { transform-box: view-box; transform-origin: 16px 22px; transform: rotate(-16deg); }
+  @media (prefers-reduced-motion: no-preference) {
+    .mk-blink { animation: blink 5.6s cubic-bezier(0.23, 1, 0.32, 1) infinite; }
+    .fork__rock { animation: rock 3.8s ease-in-out infinite; }
+    .knife__rock { animation: rock 3.8s ease-in-out infinite -1.9s; }
+  }
+  @keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 93.5%, 95.5% { transform: scaleY(0.1); } }
+  @keyframes rock { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @media (width <= 767.98px) { .deck--sign { grid-template-columns: minmax(0, 1fr) auto; } }
+  .hero__note .ln { display: block; }
+  .hero__note { max-inline-size: 100%; font-size: var(--text-sm); text-align: end; }
+  @media (width >= 768px) { .hero__grid { align-items: center; } }
+  @media (width >= 1024px) { .hero__grid { grid-template-columns: minmax(0, 1fr) 480px; gap: var(--space-8); } }
+
+  /* credits: credit-count rail down the left edge of each pack */
+  .pack { position: relative; overflow: hidden; padding-inline-start: var(--space-8); }
+  .rail { position: absolute; inset-inline-start: 0; inset-block-start: 0; inset-block-end: 0; inline-size: 16px; background: var(--secondary); border-inline-end: var(--border-width-thin) solid var(--border); }
+  .rail i { position: absolute; inset-inline-start: 0; inset-inline-end: 0; inset-block-end: 0; block-size: calc(var(--f) * 100%); background: linear-gradient(to top, color-mix(in oklab, var(--primary) 86%, var(--foreground)), var(--primary)); }
+  .pack--best .rail { border-right-color: color-mix(in oklab, var(--primary) 55%, var(--border)); }
+
+  /* pack flag: a highlighter stroke, two passes, under the lower half of the label */
+  .pack__top { margin-bottom: var(--space-2); }
+  .pack__flag { position: relative; isolation: isolate; padding: 2px var(--space-2) var(--space-1); border-radius: 0; background: none; color: var(--foreground); line-height: var(--leading-tight); }
+  .pack__flag::before { content: ""; position: absolute; z-index: -1; inset-inline-start: -4px; inset-inline-end: -4px; inset-block-start: 38%; inset-block-end: 2px; background: color-mix(in oklab, var(--accent) 26%, var(--background)); transform: skewX(-1.6deg) rotate(-0.8deg); border-radius: 2px; }
+  .pack__flag::after { content: ""; position: absolute; z-index: -2; inset-inline-start: -1px; inset-inline-end: -7px; inset-block-start: 46%; inset-block-end: 0; background: color-mix(in oklab, var(--accent) 14%, transparent); transform: skewX(1.2deg) rotate(0.6deg); border-radius: 2px; }
+
+/* page frame — docs/theme.md#page-frame */
+:root { --page-measure: 72rem; --space-page: var(--space-5); }
+@media (width >= 48rem) { :root { --space-page: var(--space-8); } }
+
+.sr-only{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;font-size:var(--text-xs)}
+/* Appearance switch. The board keys its scheme off the radios' :checked state;
+   the script below also mirrors the choice onto body[data-colorscheme] so a
+   reload restores it before the radios exist. These two rules are that mirror. */
+html:has(> body[data-colorscheme="light"]) { color-scheme: light; }
+html:has(> body[data-colorscheme="dark"]) { color-scheme: dark; }
+</style>
+</head>
+<body>
+<script>
+/* First child of body, so it blocks before any content paints: a reload in dark
+   never flashes light. The saved choice is mirrored onto body[data-colorscheme];
+   the footer radios are synced once they exist. */
+(function () {
+  var KEY = "chef-llama-scheme";
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (error) { saved = null; }
+  var scheme = saved === "light" || saved === "dark" ? saved : "system";
+  document.body.setAttribute("data-colorscheme", scheme);
+
+  function onChoice(event) {
+    var value = event.target.value;
+    document.body.setAttribute("data-colorscheme", value);
+    try { localStorage.setItem(KEY, value); } catch (error) {}
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    var choice = document.body.getAttribute("data-colorscheme") || "system";
+    var current = document.getElementById("scheme-" + choice);
+    if (current) current.checked = true;
+
+    var radios = document.querySelectorAll('input[name="scheme"]');
+    for (var index = 0; index < radios.length; index += 1) {
+      radios[index].addEventListener("change", onChoice);
+    }
+  });
+}());
+</script>
+<header class="sign">
+<div class="wrap">
+<div class="deck--sign">
+<a aria-label="Chef Llama, home" class="lockup" href="/">
+<svg aria-hidden="true" class="mk" height="38" viewBox="0 0 32 32" width="38">
+<g class="mk-hat">
+<rect class="mk-band" height="8.8" rx="1.8" width="12.8" x="9.6" y="9.4"></rect>
+<ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse>
+</g>
+<circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+<g class="mk-eyes"><g class="mk-blink">
+<rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="11.35" y="18.35"></rect>
+<rect class="mk-eye mk-eye--far" height="7.5" rx="1.35" width="2.9" x="17.75" y="18.35"></rect>
+</g></g>
+</svg>
+<span class="wordmark">Chef Llama</span>
+</a>
+<nav aria-label="Site" class="nav">
+<a href="#popular">Popular</a>
+<a href="#credits">Pricing</a>
+<a href="/how-to">How to cook</a>
+</nav>
+<a class="cta" href="/pantry">
+<span class="cta__plate">
+<svg aria-hidden="true" class="plate" height="24" viewBox="0 0 22 22" width="24">
+<g transform="translate(11 11) scale(1.5) translate(-10.35 -10.8)"><g class="fork"><g class="fork__rock">
+<rect fill="currentColor" height="6.1" rx="0.55" width="1.1" x="7.1" y="9.3"></rect>
+<rect fill="currentColor" height="2.7" rx="0.5" width="1" x="6.5" y="6.2"></rect>
+<rect fill="currentColor" height="2.7" rx="0.5" width="1" x="7.8" y="6.2"></rect>
+</g></g>
+<g class="knife"><g class="knife__rock">
+<path d="M13.6 6.2c1.3 1.5 1.6 3.5.6 5.2h-1.5V8c0-.8.3-1.3.9-1.8z" fill="currentColor"></path>
+<rect fill="currentColor" height="3.9" rx="0.55" width="1.1" x="12.8" y="11.5"></rect>
+</g></g>
+</g></svg>
+
+
+</span>
+<span>Start cooking</span>
+</a>
+</div>
+</div>
+</header>
+<main id="content">
+<section aria-labelledby="site-hero" class="hero">
+<div class="wrap hero__inner">
+<div class="hero__grid">
+<h1 class="hero__title" id="site-hero"><span class="ln">You’ve got the Pantry.</span> <span class="ln">Chef Llama’s got the Recipe.</span></h1>
+<p class="hero__note"><span class="ln">Your Diet and allergies are hard limits.</span> <span class="ln">You cook it, save it, and find similar dishes from the same Pantry.</span></p>
+</div>
+<article aria-labelledby="specimen-title" class="specimen">
+<div class="specimen__pantry">
+<div>
+<h2 class="label" style="font-size: var(--text-xs); letter-spacing:var(--tracking-caps)">Pantry</h2>
+<ul class="pantry__list">
+<li class="tape">firm tofu</li>
+<li class="tape">day-old rice</li>
+<li class="tape">soy sauce</li>
+</ul>
+</div>
+<dl class="pantry__attrs">
+<div class="attr"><dt>Diet</dt><dd>vegan</dd></div>
+<div class="attr"><dt>Allergy</dt><dd>sesame</dd></div>
+<div class="attr"><dt>Servings</dt><dd>2</dd></div>
+</dl>
+</div>
+<div class="specimen__body">
+<div class="specimen__meta">
+<p class="label" style="font-size: var(--text-2xs); letter-spacing:var(--tracking-caps)">Example Recipe</p>
+<p class="tag"><span aria-hidden="true" class="tag__dot"></span>vegan</p>
+</div>
+<h2 class="specimen__title" id="specimen-title">Tofu fried rice</h2>
+<dl class="stats">
+<div class="stat"><dt class="label">Minutes</dt><dd>25</dd></div>
+<div class="stat"><dt class="label">Servings</dt><dd>2</dd></div>
+<div class="stat"><dt class="label">kcal per serving</dt><dd>480</dd></div>
+</dl>
+<div class="pairs">
+<div>
+<p class="label">Staples</p>
+<p>neutral oil, salt</p>
+</div>
+<div>
+<p class="label">Swap</p>
+<p><span class="swap__from">chicken</span><span aria-hidden="true" class="swap__arrow">→</span><span class="swap__to">firm tofu</span></p>
+</div>
+</div>
+<ol class="steps">
+<li class="step"><span aria-hidden="true" class="step__n">1</span><span>Heat the oil in a wide pan until it shimmers.</span></li>
+<li class="step"><span aria-hidden="true" class="step__n">2</span><span>Fry the tofu in a single layer until the edges crisp, then push it to one side.</span></li>
+<li class="step"><span aria-hidden="true" class="step__n">3</span><span>Add the rice, break it up, and press it flat for a minute.</span></li>
+<li class="step"><span aria-hidden="true" class="step__n">4</span><span>Splash in the soy sauce, toss hard, and serve from the pan.</span></li>
+</ol>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="free-heading" class="free">
+<div class="wrap free__inner">
+<div class="free__grid">
+<div>
+<h2 class="free__title" id="free-heading">Up to 3 free cooks a day.</h2>
+<p class="free__note">First come first served from a shared pool. <a href="#credits">Credits</a> when you need more.</p>
+</div>
+<a class="free__link" href="/pantry">Start cooking</a>
+</div>
+</div>
+</section>
+<section aria-labelledby="process-heading" class="strip strip--plain">
+<div class="wrap field__inner">
+<h2 class="sr-only" id="process-heading" style="position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)">How a cook runs</h2>
+<ol class="field__grid">
+<li class="field__step">
+<h3><span aria-hidden="true">1</span>Add Pantry ingredients</h3>
+<ul class="chips">
+<li class="tape">firm tofu</li>
+<li class="tape">day-old rice</li>
+<li class="tape">soy sauce</li>
+</ul>
+<p class="note">3 or more ingredients.</p>
+</li>
+<li class="field__step">
+<h3><span aria-hidden="true">2</span>Chef Llama writes one Recipe</h3>
+<dl class="constraints">
+<div class="constraint"><dt>Diet</dt><dd>vegan</dd></div>
+<div class="constraint"><dt>Allergy</dt><dd>sesame</dd></div>
+<div class="constraint"><dt>Servings</dt><dd>2</dd></div>
+</dl>
+<p class="note" style="max-inline-size:44ch">Diet and allergies are hard limits. kcal and cook time are targets. A chip that breaks the Diet comes back as a Swap.</p>
+</li>
+<li class="field__step">
+<h3><span aria-hidden="true">3</span>Cook the Recipe</h3>
+<ul class="copylist">
+<li><span>Method</span><span>every step, numbered</span></li>
+<li><span>Save</span><span>one tap to Saved</span></li>
+<li><span>Similar</span><span>dishes near this one</span></li>
+</ul>
+</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="popular-heading" class="pop" id="popular">
+<div class="wrap pop__inner">
+<div class="pop__head">
+<h2 id="popular-heading">Popular</h2>
+<p>Ranked by saves in the last 7 days</p>
+</div>
+<ol class="cards">
+<li>
+<a class="card" href="/recipes/skillet-beans">
+<span class="card__rank">1</span>
+<span class="card__body">
+<span class="card__title">Skillet beans and greens</span>
+<span class="card__ings">butter beans, cavolo nero, garlic, olive oil</span>
+<span class="card__meta"><span><span class="card__fig">25 min</span><span class="card__unit">Cook</span></span><span><span class="card__fig">410 kcal</span><span class="card__unit">Per serving</span></span><span><span class="card__fig">86</span><span class="card__unit">Saves</span></span></span>
+</span>
+</a>
+</li>
+<li>
+<a class="card" href="/recipes/lemon-lentils">
+<span class="card__rank">2</span>
+<span class="card__body">
+<span class="card__title">Lemon lentils with herbs</span>
+<span class="card__ings">brown lentils, lemon, parsley, cumin</span>
+<span class="card__meta"><span><span class="card__fig">35 min</span><span class="card__unit">Cook</span></span><span><span class="card__fig">380 kcal</span><span class="card__unit">Per serving</span></span><span><span class="card__fig">61</span><span class="card__unit">Saves</span></span></span>
+</span>
+</a>
+</li>
+<li>
+<a class="card" href="/recipes/garlic-oil-pasta">
+<span class="card__rank">3</span>
+<span class="card__body">
+<span class="card__title">Garlic oil pasta with kale</span>
+<span class="card__ings">spaghetti, garlic, kale, chilli flakes</span>
+<span class="card__meta"><span><span class="card__fig">20 min</span><span class="card__unit">Cook</span></span><span><span class="card__fig">520 kcal</span><span class="card__unit">Per serving</span></span><span><span class="card__fig">44</span><span class="card__unit">Saves</span></span></span>
+</span>
+</a>
+</li>
+<li>
+<a class="card" href="/recipes/roast-squash-chickpeas">
+<span class="card__rank">4</span>
+<span class="card__body">
+<span class="card__title">Roast squash and chickpeas</span>
+<span class="card__ings">butternut squash, chickpeas, cumin, yoghurt</span>
+<span class="card__meta"><span><span class="card__fig">40 min</span><span class="card__unit">Cook</span></span><span><span class="card__fig">445 kcal</span><span class="card__unit">Per serving</span></span><span><span class="card__fig">29</span><span class="card__unit">Saves</span></span></span>
+</span>
+</a>
+</li>
+<li>
+<a class="card" href="/recipes/braised-leeks">
+<span class="card__rank">5</span>
+<span class="card__body">
+<span class="card__title">Braised leeks on toast</span>
+<span class="card__ings">leeks, sourdough, butter, thyme</span>
+<span class="card__meta"><span><span class="card__fig">30 min</span><span class="card__unit">Cook</span></span><span><span class="card__fig">390 kcal</span><span class="card__unit">Per serving</span></span><span><span class="card__fig">18</span><span class="card__unit">Saves</span></span></span>
+</span>
+</a>
+</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="credits-heading" class="packs" id="credits">
+<div class="wrap packs__inner">
+<div class="packs__head">
+<h2 id="credits-heading">Credits</h2>
+<p>One-time purchase. No subscription.</p>
+</div>
+<ol class="packs__grid">
+<li class="pack pack--starter">
+<span aria-hidden="true" class="rail"><i style="--f:0.29"></i></span>
+<div class="pack__top"><span class="pack__flag">Starter pack, once only</span></div>
+<p class="pack__price">NZ$4</p>
+<p class="pack__credits">10 Credits</p>
+<p class="pack__rate">NZ$0.40 per Credit</p>
+<a class="pack__buy" href="/pantry">Buy Starter pack</a>
+</li>
+<li class="pack">
+<span aria-hidden="true" class="rail"><i style="--f:0.41"></i></span>
+<div class="pack__top"></div>
+<p class="pack__price">NZ$8</p>
+<p class="pack__credits">20 Credits</p>
+<p class="pack__rate">NZ$0.40 per Credit</p>
+<a class="pack__buy" href="/pantry">Buy 20 Credits</a>
+</li>
+<li class="pack">
+<span aria-hidden="true" class="rail"><i style="--f:0.65"></i></span>
+<div class="pack__top"></div>
+<p class="pack__price">NZ$16</p>
+<p class="pack__credits">50 Credits</p>
+<p class="pack__rate">NZ$0.32 per Credit</p>
+<a class="pack__buy" href="/pantry">Buy 50 Credits</a>
+</li>
+<li class="pack pack--best">
+<span aria-hidden="true" class="rail"><i style="--f:1"></i></span>
+<div class="pack__top"><span class="pack__flag">Best rate</span></div>
+<p class="pack__price">NZ$32</p>
+<p class="pack__credits">120 Credits</p>
+<p class="pack__rate">NZ$0.27 per Credit</p>
+<a class="pack__buy" href="/pantry">Buy 120 Credits</a>
+</li>
+</ol>
+<p class="packs__fine">1 Credit pays for 1 Generate. Prices in NZD.</p>
+</div>
+</section>
+<section aria-labelledby="tokens-heading" class="tokens">
+<div class="wrap tokens__inner">
+<div class="tokens__head">
+<h2 id="tokens-heading">Tokens</h2>
+<p>oklch, one value per scheme</p>
+</div>
+<ol class="swatches">
+<li class="swatch">
+<div class="swatch__chip chip--orange"></div>
+<div class="swatch__body">
+<p class="swatch__name">blaze orange</p>
+<p class="swatch__val">#fb6107</p>
+<p class="swatch__val">oklch(0.684 0.204 42.1)</p>
+<p class="swatch__role">credit mark, paid</p>
+</div>
+</li>
+<li class="swatch">
+<div class="swatch__chip chip--glow"></div>
+<div class="swatch__body">
+<p class="swatch__name">golden glow</p>
+<p class="swatch__val">#f3de2c</p>
+<p class="swatch__val">oklch(0.891 0.177 102)</p>
+<p class="swatch__role">accent</p>
+</div>
+</li>
+<li class="swatch">
+<div class="swatch__chip chip--lime"></div>
+<div class="swatch__body">
+<p class="swatch__name">lime moss</p>
+<p class="swatch__val">#7cb518</p>
+<p class="swatch__val">oklch(0.707 0.181 129.2)</p>
+<p class="swatch__role">gift mark, vegetarian tag</p>
+</div>
+</li>
+<li class="swatch">
+<div class="swatch__chip chip--forest"></div>
+<div class="swatch__body">
+<p class="swatch__name">forest moss</p>
+<p class="swatch__val">#5c8001</p>
+<p class="swatch__val">oklch(0.552 0.142 126.8)</p>
+<p class="swatch__role">primary, ring</p>
+</div>
+</li>
+<li class="swatch">
+<div class="swatch__chip chip--sunflower"></div>
+<div class="swatch__body">
+<p class="swatch__name">sunflower gold</p>
+<p class="swatch__val">#fbb02d</p>
+<p class="swatch__val">oklch(0.809 0.159 75.4)</p>
+<p class="swatch__role">swap highlight</p>
+</div>
+</li>
+</ol>
+<div class="tokens__sub">
+<h3>Semantic tokens</h3>
+<p>Light left, dark right</p>
+</div>
+<ol class="semantics">
+<li class="sem">
+<div class="sem__pair"><span style="background: oklch(0.972 0.016 112)"></span><span style="background: oklch(0.185 0.014 128)"></span></div>
+<span class="sem__name">background</span>
+</li>
+<li class="sem">
+<div class="sem__pair"><span style="background: oklch(0.992 0.008 112)"></span><span style="background: oklch(0.235 0.016 128)"></span></div>
+<span class="sem__name">card</span>
+</li>
+<li class="sem">
+<div class="sem__pair"><span style="background: oklch(0.552 0.142 126.8)"></span><span style="background: oklch(0.735 0.165 128)"></span></div>
+<span class="sem__name">primary</span>
+</li>
+<li class="sem">
+<div class="sem__pair"><span style="background: oklch(0.760 0.155 78)"></span><span style="background: oklch(0.840 0.140 78)"></span></div>
+<span class="sem__name">accent</span>
+</li>
+<li class="sem">
+<div class="sem__pair"><span style="background: oklch(0.935 0.022 110)"></span><span style="background: oklch(0.272 0.016 127)"></span></div>
+<span class="sem__name">muted</span>
+</li>
+<li class="sem">
+<div class="sem__pair"><span style="background: oklch(0.885 0.026 112)"></span><span style="background: oklch(0.330 0.018 127)"></span></div>
+<span class="sem__name">border</span>
+</li>
+</ol>
+<div class="tokens__sub" style="margin-top: var(--space-8)">
+<h3>Usage chart</h3>
+<p>gift and credit marks</p>
+</div>
+<ul class="legend">
+<li><span class="sw sw--gift"></span>Gift</li>
+<li><span class="sw sw--credit"></span>Credit</li>
+<li><span class="sw sw--prev"></span>Previous</li>
+</ul>
+<ul class="lanes" style="--max:10">
+<li class="lane">
+<span class="lane__head"><span class="lane__date">7–13 Oct</span><span class="lane__nodash">—</span></span>
+<span class="lane__tag lane__tag--now">Now</span>
+<span class="bar bar--now" style="--g:2;--t:8"></span>
+<span class="lane__tag lane__tag--prev">Prev</span>
+<span class="bar bar--prev bar--absent" style="--pg:0;--pt:0"></span>
+<span class="v v--free v--now-free">2</span>
+<span class="v v--paid v--now-paid">6</span>
+<span class="v v--prev v--prev-free">–</span>
+<span class="v v--prev v--prev-paid">–</span>
+<span class="k k--free">free</span><span class="k k--paid">paid</span>
+<span class="h h--blank"></span><span class="h h--now">Now</span><span class="h h--prev">Prev</span>
+</li>
+<li class="lane">
+<span class="lane__head"><span class="lane__date">14–20 Oct</span></span>
+<span class="lane__tag lane__tag--now">Now</span>
+<span class="bar bar--now" style="--g:1;--t:9"></span>
+<span class="lane__tag lane__tag--prev">Prev</span>
+<span class="bar bar--prev" style="--pg:2;--pt:8"></span>
+<span class="v v--free v--now-free">1</span>
+<span class="v v--paid v--now-paid">8</span>
+<span class="v v--prev v--prev-free">2</span>
+<span class="v v--prev v--prev-paid">6</span>
+<span class="k k--free">free</span><span class="k k--paid">paid</span>
+<span class="h h--blank"></span><span class="h h--now">Now</span><span class="h h--prev">Prev</span>
+</li>
+<li class="lane">
+<span class="lane__head"><span class="lane__date">21–27 Oct</span></span>
+<span class="lane__tag lane__tag--now">Now</span>
+<span class="bar bar--now" style="--g:2;--t:7"></span>
+<span class="lane__tag lane__tag--prev">Prev</span>
+<span class="bar bar--prev" style="--pg:2;--pt:9"></span>
+<span class="v v--free v--now-free">2</span>
+<span class="v v--paid v--now-paid">5</span>
+<span class="v v--prev v--prev-free">2</span>
+<span class="v v--prev v--prev-paid">7</span>
+<span class="k k--free">free</span><span class="k k--paid">paid</span>
+<span class="h h--blank"></span><span class="h h--now">Now</span><span class="h h--prev">Prev</span>
+</li>
+<li class="lane">
+<span class="lane__head"><span class="lane__date">28 Oct–3 Nov</span></span>
+<span class="lane__tag lane__tag--now">Now</span>
+<span class="bar bar--now" style="--g:1;--t:9"></span>
+<span class="lane__tag lane__tag--prev">Prev</span>
+<span class="bar bar--prev" style="--pg:2;--pt:7"></span>
+<span class="v v--free v--now-free">1</span>
+<span class="v v--paid v--now-paid">8</span>
+<span class="v v--prev v--prev-free">2</span>
+<span class="v v--prev v--prev-paid">5</span>
+<span class="k k--free">free</span><span class="k k--paid">paid</span>
+<span class="h h--blank"></span><span class="h h--now">Now</span><span class="h h--prev">Prev</span>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+<div class="wrap">
+<div class="footer__grid">
+<div>
+<p class="footer__brand">Chef Llama</p>
+<p class="footer__note">Recipes are generated by a small model. Check ingredients and allergens yourself.</p>
+<nav aria-label="Legal" class="footer__links">
+<a href="/terms">Terms</a>
+<a href="/privacy">Privacy</a>
+</nav>
+</div>
+<fieldset class="scheme">
+<legend>Appearance</legend>
+<div class="switch">
+<label class="opt"><input checked="" id="scheme-system" name="scheme" type="radio" value="system"/><span>System</span></label>
+<label class="opt"><input id="scheme-light" name="scheme" type="radio" value="light"/><span>Light</span></label>
+<label class="opt"><input id="scheme-dark" name="scheme" type="radio" value="dark"/><span>Dark</span></label>
+</div>
+</fieldset>
+</div>
+</div>
+</footer>
+</body>
+</html>

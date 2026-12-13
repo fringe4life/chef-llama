@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en-NZ"><head>
+<meta charset="utf-8">
+<meta name="kombai-design-canvas" content="true">
+<style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body><div id="root"><style>
+:root{
+  color-scheme: light dark;
+  --background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+  --foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+  --card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+  --secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+  --muted: light-dark(oklch(0.926 0.045 90), oklch(0.265 0.024 72));
+  --muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+  --primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+  --primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+  --primary-text: light-dark(oklch(0.470 0.120 68), oklch(0.870 0.140 84));
+  --accent: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+  --accent-text: color-mix(in oklab, var(--accent) 60%, var(--foreground));
+  --popover: var(--card);
+  --border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+  --input: light-dark(oklch(0.865 0.034 82), oklch(0.350 0.024 72));
+  --ring: light-dark(oklch(0.500 0.110 65), oklch(0.845 0.160 84));
+  --destructive: light-dark(oklch(0.450 0.165 20), oklch(0.640 0.155 20));
+
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", "DejaVu Sans", source-sans-pro, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  --leading-solid: 1;
+  --leading-tight: 1.2;
+  --leading-ui: 1.45;
+  --leading-body: 1.55;
+  --tracking-tight: -0.01em;
+  --tracking-display: -0.02em;
+  --tracking-caps: 0.14em;
+
+  --spacing: 0.25rem;
+  --font-base: 1rem;
+  --text-2xs: calc(var(--font-base) * 0.625);
+  --text-xs: calc(var(--font-base) * 0.75);
+  --text-sm: calc(var(--font-base) * 0.875);
+  --text-base: calc(var(--font-base) * 1);
+  --text-lg: calc(var(--font-base) * 1.125);
+  --text-xl: calc(var(--font-base) * 1.5);
+  --space-1: calc(var(--spacing) * 1);
+  --space-2: calc(var(--spacing) * 2);
+  --space-3: calc(var(--spacing) * 3);
+  --space-4: calc(var(--spacing) * 4);
+  --space-5: calc(var(--spacing) * 5);
+  --space-6: calc(var(--spacing) * 6);
+  --space-7: calc(var(--spacing) * 7);
+  --space-8: calc(var(--spacing) * 8);
+  --space-9: calc(var(--spacing) * 9);
+  --space-10: calc(var(--spacing) * 10);
+  --space-12: calc(var(--spacing) * 12);
+  --space-14: calc(var(--spacing) * 14);
+  --space-16: calc(var(--spacing) * 16);
+  --page-measure: 72rem;
+  --space-page: var(--space-5);
+
+  --food: color-mix(in oklab, var(--primary) 68%, var(--foreground));
+  --leaf: var(--accent-text);
+  --steam: color-mix(in oklab, var(--foreground) 52%, var(--background));
+}
+@media (width >= 48rem){ :root{ --space-page: var(--space-8); } }
+
+*{ box-sizing: border-box; }
+body{
+  margin: 0;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,p,ol,ul,dl,dd,fieldset,legend,figure{ margin: 0; }
+ul,ol{ padding: 0; list-style: none; }
+fieldset{ border: 0; padding: 0; }
+button{ font: inherit; color: inherit; }
+a{ color: inherit; }
+:is(a,button,input,label):focus-visible{ outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+.sr-only{ position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.label{
+  font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui);
+  letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground);
+}
+.frame{
+  box-sizing: border-box; inline-size: 100%;
+  max-inline-size: calc(var(--page-measure) + var(--space-page) * 2);
+  margin-inline: auto; padding-inline: var(--space-page);
+}
+
+/* ── the board: three screens, one per route ───────────────────────────── */
+.board{ display: grid; gap: var(--space-10); padding: var(--space-10) var(--space-8) var(--space-16); }
+@media (width >= 64rem){ .board{ padding: var(--space-12) var(--space-10) var(--space-16); } }
+.flow{ display: grid; gap: var(--space-2); }
+.screen{
+  display: grid; overflow: hidden; background: var(--background);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg);
+  container-type: inline-size;
+}
+
+/* ── app chrome ────────────────────────────────────────────────────────── */
+.bar{ border-block-end: var(--border-width-thin) solid var(--border); }
+.bar .frame{ display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); block-size: 60px; }
+.lockup{ display: flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+.mk{ display: block; flex: none; }
+.mk-crown{ fill: var(--accent); }
+.mk-band{ fill: color-mix(in oklab, var(--accent) 76%, var(--foreground)); }
+.mk-head{ fill: var(--primary); }
+.mk-eye{ fill: var(--primary-foreground); }
+.wordmark{ font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; line-height: var(--leading-solid); letter-spacing: var(--tracking-tight); }
+.nav{ display: none; align-items: center; gap: var(--space-6); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+@media (width >= 48rem){ .nav{ display: flex; } }
+
+.steps{ border-block-end: var(--border-width-thin) solid var(--border); background: color-mix(in oklab, var(--primary) 9%, var(--background)); }
+.steps .frame{ display: flex; align-items: stretch; gap: var(--space-6); }
+.step{ display: flex; align-items: center; gap: var(--space-2); block-size: 48px; padding-block-start: 2px; font-size: var(--text-sm); color: var(--muted-foreground); text-decoration: none; border-block-end: var(--border-width-medium) solid transparent; }
+.step__n{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-2xs); }
+.step[aria-current="step"]{ color: var(--foreground); font-weight: 700; border-block-end-color: var(--primary); }
+.step--done{ color: var(--foreground); }
+.step--done .step__n{ color: var(--accent-text); }
+
+/* ── page ──────────────────────────────────────────────────────────────── */
+.page{ display: grid; gap: var(--space-6); padding-block: var(--space-8) var(--space-8); }
+.page__head{ display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+h1{ font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
+.count{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--muted-foreground); }
+.panel{ display: grid; gap: var(--space-5); padding: var(--space-5); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg); background: var(--card); }
+.field__head{ display: grid; gap: 2px; }
+.field__label{ font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-tight); }
+.field__hint{ font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--muted-foreground); }
+
+/* ── devices: the cook-order ledger, then the tile board ───────────────── */
+.ledger{ display: grid; gap: 0; border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); background: var(--background); }
+.slot{ display: grid; grid-template-columns: 20px 24px minmax(0,1fr) 32px; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-3); border-block-end: var(--border-width-thin) solid var(--border); }
+.slot:last-child{ border-block-end: 0; }
+.slot__n{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--muted-foreground); }
+.slot__name{ font-size: var(--text-sm); }
+.slot__x{ display: grid; place-items: center; inline-size: 24px; block-size: 24px; margin-inline-start: auto; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); cursor: pointer; }
+.slot__x:hover{ color: var(--foreground); background: var(--muted); }
+
+.rail{ display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: var(--space-2); counter-reset: rank; }
+.in{ position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.in:checked{ counter-increment: rank; }
+.tile{
+  position: relative; display: grid; justify-items: center; align-content: start; gap: var(--space-1);
+  min-block-size: 104px; padding: var(--space-3) var(--space-2);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-sm);
+  background: var(--background); color: var(--foreground); cursor: pointer;
+  transition: background-color 140ms linear, border-color 140ms linear, transform 110ms cubic-bezier(0.23,1,0.32,1);
+}
+.tile__name{ font-size: var(--text-2xs); line-height: var(--leading-tight); text-align: center; }
+.tile:hover{ background: var(--secondary); border-color: color-mix(in oklab, var(--border) 48%, var(--foreground)); }
+.in:focus-visible + .tile{ outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+.tile:active{ transform: translateY(1px); background: var(--muted); }
+.in:checked + .tile{
+  background: var(--primary); border-color: var(--primary); color: var(--primary-foreground);
+  --food: color-mix(in oklab, var(--background) 84%, var(--primary));
+  --leaf: var(--accent);
+  --steam: color-mix(in oklab, var(--primary-foreground) 76%, var(--primary));
+}
+.in:checked + .tile::after{
+  content: counter(rank); position: absolute; inset-block-start: var(--space-1); inset-inline-end: var(--space-1);
+  inline-size: 19px; block-size: 19px; border-radius: 50%;
+  background: var(--foreground); color: var(--background);
+  display: grid; place-items: center; font-family: var(--font-mono); font-size: var(--text-2xs); line-height: 1;
+}
+/* at the limit, the rest go cold rather than dim */
+.rail:has(.in:checked ~ .in:checked ~ .in:checked) .in:not(:checked) + .tile{
+  border-style: dashed;
+  color: color-mix(in oklab, var(--muted-foreground) 62%, var(--background));
+  --food: transparent; --leaf: transparent; --steam: transparent;
+}
+
+/* ── the eight glyphs: three stacked layers so the part moves alone ────── */
+.defs{ position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+.ic{ position: relative; display: block; --sw: 1.4; --sw-s: 1.15; }
+.lay{ position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
+.ic48{ inline-size: 48px; block-size: 48px; }
+.ic20{ inline-size: 20px; block-size: 20px; --sw: 2.1; --sw-s: 1.8; }
+.ic16{ inline-size: 16px; block-size: 16px; --sw: 2.55; --sw-s: 2.2; }
+.ic16 .tend{ display: none; }
+.oh{ inline-size: 24px; block-size: 24px; --sw: 1.9; --sw-s: 1.6; }
+.part{ transform-origin: var(--org, 50% 50%); transition: transform 300ms cubic-bezier(0.23,1,0.32,1); }
+.tend{ opacity: 0.3; transform: translateY(7%); transition: opacity 180ms linear; }
+.m-fry{ --mv-h: translateY(-9%) rotate(-7deg); --mv-on: translateY(-4%) rotate(-3deg); }
+.m-sauce{ --mv-h: translateY(-13%) rotate(-8deg); --mv-on: translateY(-21%) rotate(-13deg); --org: 50% 40%; }
+.m-oven{ --mv-h: translateY(7%) scaleY(0.9); --mv-on: translateY(11%) scaleY(0.83); --org: 50% 100%; }
+.m-air{ --mv-h: translateX(14%); --mv-on: translateX(22%); }
+.m-slow{ --mv-h: translateY(-8%) rotate(-4deg); --mv-on: translateY(-13%) rotate(-7deg); --org: 50% 40%; }
+.m-press{ --mv-h: rotate(-11deg); --mv-on: rotate(10deg); --org: 50% 80%; }
+.m-grill{ --mv-h: scaleY(1.28); --mv-on: scaleY(1.45); --org: 50% 100%; }
+.m-nocook{ --mv-h: translateY(-11%) rotate(6deg); --mv-on: translateY(-6%) rotate(3deg); --org: 50% 70%; }
+.tile:hover .part, .in:focus-visible + .tile .part{ transform: var(--mv-h); }
+.in:checked + .tile .part{ transform: var(--mv-on); }
+.tile:active .part{ transform: none; }
+.tile:hover .tend, .in:focus-visible + .tile .tend, .in:checked + .tile .tend{ opacity: 1; animation: tend 2.2s ease-in-out infinite alternate; }
+.tile.m-press:hover .part, .in:focus-visible + .tile.m-press .part{ animation: rock 1.7s ease-in-out infinite; }
+.tile.m-grill:hover .part{ animation: flick 1.1s ease-in-out infinite alternate; }
+.in:checked + .tile.m-press .tend{ animation: jet 1.4s ease-in-out infinite alternate; }
+@keyframes tend{ from{ transform: translateY(8%) scaleY(0.94); opacity: 0.72; } to{ transform: translateY(-7%) scaleY(1.06); opacity: 1; } }
+@keyframes rock{ 0%{ transform: rotate(-11deg); } 50%{ transform: rotate(9deg); } 100%{ transform: rotate(-11deg); } }
+@keyframes flick{ from{ transform: scaleY(1.2); } to{ transform: scaleY(1.34); } }
+@keyframes jet{ from{ transform: scaleX(0.45); opacity: 0.4; } to{ transform: scaleX(1.15); opacity: 1; } }
+
+/* ── actions ───────────────────────────────────────────────────────────── */
+.actions{ display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+.actions--split{ justify-content: space-between; }
+.btn{
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  min-block-size: 44px; padding: 0 var(--space-5); border-radius: var(--radius-md);
+  border: var(--border-width-thin) solid var(--border); background: var(--card);
+  font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-tight); cursor: pointer;
+  transition: background-color 120ms linear, transform 120ms cubic-bezier(0.23,1,0.32,1);
+}
+.btn:hover{ background: var(--muted); }
+.btn:active{ transform: translateY(1px); }
+.btn--primary{ border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.btn--primary:hover{ background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); }
+.btn--quiet{ border-color: transparent; background: transparent; color: var(--muted-foreground); font-weight: 400; }
+.btn--quiet:hover{ background: var(--muted); color: var(--foreground); }
+.x{ display: block; flex: none; }
+
+/* ── Diet form ─────────────────────────────────────────────────────────── */
+.diet{ display: grid; gap: var(--space-6); }
+@container (inline-size >= 760px){ .diet{ grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--space-8); } }
+.diet__col{ display: grid; gap: var(--space-4); align-content: start; }
+.diet__col--right{ padding-block-start: var(--space-1); }
+@container (inline-size >= 760px){ .diet__col--right{ padding-inline-start: var(--space-6); border-inline-start: var(--border-width-thin) solid var(--border); } }
+.f{ display: grid; gap: var(--space-2); }
+.f__label{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.input{
+  inline-size: 100%; min-block-size: 44px; padding: 0 var(--space-3);
+  border: var(--border-width-thin) solid var(--input); border-radius: var(--radius-md);
+  background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: var(--text-sm);
+}
+.flag{ display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.flag input{ inline-size: 16px; block-size: 16px; margin: 0; accent-color: var(--primary-text); }
+.row{ display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); }
+.row__k{ font-size: var(--text-sm); }
+.row__k span{ color: var(--muted-foreground); }
+.stepper{ display: flex; align-items: center; gap: 0; border: var(--border-width-thin) solid var(--input); border-radius: var(--radius-md); background: var(--background); overflow: hidden; }
+.stepper button{ inline-size: 36px; block-size: 40px; border: 0; background: transparent; color: var(--foreground); cursor: pointer; font-size: var(--text-base); }
+.stepper button:hover{ background: var(--muted); }
+.stepper output{ min-inline-size: 40px; text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-sm); }
+.narrow{ inline-size: 112px; }
+.rule{ display: flex; align-items: baseline; gap: var(--space-2); padding-block-start: var(--space-4); border-block-start: var(--border-width-thin) solid var(--border); font-size: var(--text-xs); color: var(--muted-foreground); }
+.rule b{ font-weight: 700; color: var(--foreground); }
+.chipset{ display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* ── the chip: preparation is carried by a mark, gold for cooked ───────── */
+.chip{
+  display: inline-flex; align-items: center; gap: var(--space-2);
+  min-block-size: 40px; padding: 0 var(--space-2) 0 var(--space-3);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-sm);
+  background: var(--card); font-size: var(--text-sm); line-height: var(--leading-solid); white-space: nowrap;
+  --food: transparent; --leaf: var(--accent-text); --steam: transparent;
+}
+.chip--cooked{
+  background: color-mix(in oklab, var(--primary) 17%, var(--card));
+  border-color: color-mix(in oklab, var(--primary) 46%, var(--border));
+  --food: var(--primary-text); --steam: color-mix(in oklab, var(--foreground) 40%, var(--background));
+}
+.chip--out{ border-style: dashed; border-color: color-mix(in oklab, var(--destructive) 55%, var(--border)); color: var(--muted-foreground); }
+.chip__name{ text-decoration: none; }
+.chip--out .chip__name{ text-decoration: line-through; text-decoration-thickness: 1px; }
+.chip__state{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.chip--cooked .chip__state{ color: color-mix(in oklab, var(--primary-text) 85%, var(--foreground)); }
+.chip__x{ display: grid; place-items: center; inline-size: 24px; block-size: 24px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); cursor: pointer; }
+.chip__x:hover{ background: color-mix(in oklab, var(--foreground) 8%, transparent); color: var(--foreground); }
+.chip--ghost{ border-style: dashed; background: transparent; }
+.chip--ghost .chip__name{ color: var(--muted-foreground); }
+
+/* ── the composer: one line in, the parse shown before commit ──────────── */
+.composer{ display: grid; gap: var(--space-3); }
+.composer__row{ display: flex; gap: var(--space-2); }
+.composer__row .input{ flex: 1; }
+.read{ display: flex; align-items: center; gap: var(--space-3); min-block-size: 32px; padding-inline-start: var(--space-1); }
+.read .chip{ min-block-size: 32px; }
+.read__label{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.bench{ display: grid; gap: var(--space-3); align-content: start; min-block-size: 176px; padding: var(--space-4); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md); background: var(--background); }
+.bench__row{ display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.wrapchip{ position: relative; display: inline-flex; }
+
+/* ── the chip popover: the correction, stated as a consequence ─────────── */
+.pop{
+  position: absolute; z-index: 4; inset-block-start: calc(100% + var(--space-2)); inset-inline-start: 0;
+  inline-size: 296px; display: grid; gap: var(--space-3); padding: var(--space-3);
+  border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-md);
+  background: var(--popover);
+  box-shadow: 0 20px 40px -28px color-mix(in oklab, var(--foreground) 70%, transparent);
+}
+.pop__name{ font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-tight); }
+.prep{ display: grid; gap: var(--space-1); }
+.prep__opt{ display: grid; grid-template-columns: 16px minmax(0,1fr); column-gap: var(--space-3); row-gap: 1px; align-items: start; padding: var(--space-2); border: var(--border-width-thin) solid transparent; border-radius: var(--radius-sm); cursor: pointer; }
+.prep__opt:hover{ background: var(--muted); }
+.prep__opt input{ grid-row: span 2; inline-size: 16px; block-size: 16px; margin: 2px 0 0; accent-color: var(--primary-text); }
+.prep__k{ font-size: var(--text-sm); }
+.prep__n{ font-size: var(--text-xs); line-height: var(--leading-ui); color: var(--muted-foreground); }
+.prep__opt.is-on{ background: color-mix(in oklab, var(--primary) 12%, var(--popover)); border-color: color-mix(in oklab, var(--primary) 42%, var(--border)); }
+.pop__foot{ display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding-block-start: var(--space-3); border-block-start: var(--border-width-thin) solid var(--border); }
+.pop__link{ padding: 0; border: 0; background: transparent; font-size: var(--text-xs); color: var(--muted-foreground); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.pop__link--danger{ color: var(--destructive); }
+
+/* ── the states legend ─────────────────────────────────────────────────── */
+.legend{ display: grid; gap: var(--space-4); padding: var(--space-6) var(--space-8) 0; border-block-start: var(--border-width-thin) solid var(--border); }
+.legend__row{ display: flex; flex-wrap: wrap; gap: var(--space-8); }
+.legend figure{ display: grid; gap: var(--space-2); justify-items: start; }
+.legend figcaption{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+</style>
+
+<svg aria-hidden="true" class="defs" focusable="false"><defs>
+<symbol id="b-fry" viewBox="0 0 24 24">
+  <path d="M3.2 10.1c0 3.3 3 5.2 6.7 5.2s6.7-1.9 6.7-5.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+  <rect fill="currentColor" height="1.9" rx="0.95" transform="rotate(-8 16.7 9.95)" width="6.8" x="15.9" y="9"></rect>
+</symbol>
+<symbol id="p-fry" viewBox="0 0 24 24">
+  <path d="M6.3 10.4c1.7-0.9 9.1-0.9 11.3 0.3-0.7 1-3 1.7-5.7 1.7s-5-0.8-5.6-2z" fill="var(--food)"></path>
+  <path d="M8.9 8.5l2.8-0.8 0.5 1.3-2.8 0.8z" fill="var(--leaf)"></path>
+</symbol>
+<symbol id="s-fry" viewBox="0 0 24 24">
+  <g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+    <path d="M7.1 6.7c1.2 1-0.6 1.8 0 2.9"></path><path d="M10.3 5.4c1.2 1-0.6 1.8 0 2.9"></path>
+  </g>
+</symbol>
+<symbol id="b-sauce" viewBox="0 0 24 24">
+  <path d="M7 9.6h10v6.5a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+  <path d="M6.2 9.6h11.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <rect fill="currentColor" height="1.7" rx="0.85" width="2.4" x="4.6" y="12"></rect>
+  <rect fill="currentColor" height="1.7" rx="0.85" width="2.4" x="17" y="12"></rect>
+  <rect fill="var(--food)" height="1.2" rx="0.6" width="6.8" x="8.6" y="10.3"></rect>
+</symbol>
+<symbol id="p-sauce" viewBox="0 0 24 24">
+  <path d="M7 9.3a5 1.9 0 0 1 10 0" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+  <path d="M11 5.5h2a1 1 0 0 1 0 2h-2a1 1 0 0 1 0-2z" fill="currentColor"></path>
+</symbol>
+<symbol id="s-sauce" viewBox="0 0 24 24">
+  <g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+    <path d="M9.6 2.6c1.2 1-0.6 1.8 0 2.7"></path><path d="M13 2.2c1.2 1-0.6 1.8 0 2.7"></path>
+  </g>
+</symbol>
+<symbol id="b-oven" viewBox="0 0 24 24">
+  <rect fill="none" height="16.8" rx="1.9" stroke="currentColor" stroke-width="var(--sw)" width="16" x="4" y="3.6"></rect>
+  <path d="M4 8.2h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <circle cx="7.4" cy="5.9" fill="currentColor" r="1"></circle><circle cx="10.7" cy="5.9" fill="currentColor" r="1"></circle>
+  <rect fill="var(--food)" height="1.4" rx="0.7" width="7.8" x="8.1" y="14.4"></rect>
+</symbol>
+<symbol id="p-oven" viewBox="0 0 24 24">
+  <rect fill="none" height="7.4" rx="1" stroke="currentColor" stroke-width="var(--sw)" width="10.6" x="6.7" y="10.6"></rect>
+  <rect fill="currentColor" height="1.5" rx="0.75" width="10.2" x="6.9" y="9.4"></rect>
+</symbol>
+<symbol id="s-oven" viewBox="0 0 24 24">
+  <g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+    <path d="M9.4 7.2c1 1-0.5 1.6 0 2.4"></path><path d="M13.6 6.8c1 1-0.5 1.6 0 2.4"></path>
+  </g>
+</symbol>
+<symbol id="b-air" viewBox="0 0 24 24">
+  <rect fill="none" height="17.4" rx="4" stroke="currentColor" stroke-width="var(--sw)" width="13.8" x="5.1" y="3.3"></rect>
+  <path d="M9.6 6.5h4.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <path d="M10.6 8.4h2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <rect fill="var(--food)" height="1.4" rx="0.7" width="8.2" x="7.9" y="10"></rect>
+</symbol>
+<symbol id="p-air" viewBox="0 0 24 24">
+  <path d="M5.1 13.2h13.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <rect fill="currentColor" height="1.7" rx="0.85" width="5.2" x="9.4" y="14.5"></rect>
+</symbol>
+<symbol id="b-slow" viewBox="0 0 24 24">
+  <path d="M4.2 9.7h15.6v5.1a2.6 2.6 0 0 1-2.6 2.6H6.8a2.6 2.6 0 0 1-2.6-2.6z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+  <rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="2" y="11.4"></rect>
+  <rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="19.6" y="11.4"></rect>
+  <rect fill="var(--food)" height="1.2" rx="0.6" width="10.8" x="6.6" y="11.5"></rect>
+  <rect fill="currentColor" height="1.3" rx="0.65" width="7.2" x="8.4" y="18.6"></rect>
+</symbol>
+<symbol id="p-slow" viewBox="0 0 24 24">
+  <ellipse cx="12" cy="9.4" fill="none" rx="7.8" ry="1.9" stroke="currentColor" stroke-width="var(--sw)"></ellipse>
+  <path d="M11 6.4h2a1.1 1.1 0 0 1 0 2.2h-2a1.1 1.1 0 0 1 0-2.2z" fill="currentColor"></path>
+</symbol>
+<symbol id="s-slow" viewBox="0 0 24 24">
+  <g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+    <path d="M8.2 2.8c1.2 1-0.6 1.8 0 2.7"></path><path d="M15.6 2.4c1.2 1-0.6 1.8 0 2.7"></path>
+  </g>
+</symbol>
+<symbol id="b-press" viewBox="0 0 24 24">
+  <path d="M5 9.9h14v5.3a2.5 2.5 0 0 1-2.5 2.5h-9A2.5 2.5 0 0 1 5 15.2z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+  <path d="M4.2 9.9h15.6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <rect fill="currentColor" height="1.9" rx="0.6" width="2.4" x="4.8" y="9"></rect>
+  <rect fill="currentColor" height="1.9" rx="0.6" width="2.4" x="16.8" y="9"></rect>
+  <rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="2.6" y="11.9"></rect>
+  <rect fill="currentColor" height="1.8" rx="0.9" width="2.4" x="19" y="11.9"></rect>
+  <rect fill="var(--food)" height="1.2" rx="0.6" width="10" x="7" y="10.7"></rect>
+</symbol>
+<symbol id="p-press" viewBox="0 0 24 24">
+  <rect fill="currentColor" height="2.8" rx="0.5" width="1.8" x="11.1" y="6.4"></rect>
+  <circle cx="12" cy="5.4" fill="currentColor" r="1.8"></circle>
+</symbol>
+<symbol id="s-press" viewBox="0 0 24 24">
+  <g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+    <path d="M9.2 3.8h-1.9"></path><path d="M14.8 3.8h1.9"></path>
+  </g>
+</symbol>
+<symbol id="b-grill" viewBox="0 0 24 24">
+  <path d="M4.4 10.2h15.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <path d="M4.4 12.7h15.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <path d="M4.4 15.2h15.2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <path d="M8 9.2v6.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+  <path d="M16 9.2v6.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+</symbol>
+<symbol id="p-grill" viewBox="0 0 24 24">
+  <path d="M4.6 21.6v-1.4l1.9-1.5 1.9 1.5 1.9-1.5 1.9 1.5 1.9-1.5 1.9 1.5 1.9-1.5 1.9 1.5v1.4z" fill="var(--food)"></path>
+</symbol>
+<symbol id="s-grill" viewBox="0 0 24 24">
+  <g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="var(--sw-s)">
+    <path d="M9.4 7.6c1.1 1-0.5 1.6 0 2.4"></path><path d="M14.2 7.2c1.1 1-0.5 1.6 0 2.4"></path>
+  </g>
+</symbol>
+<symbol id="b-nocook" viewBox="0 0 24 24">
+  <path d="M3.4 11.5h17.2c0 4.7-3.8 7.7-8.6 7.7s-8.6-3-8.6-7.7z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="var(--sw)"></path>
+  <path d="M9.3 19.6h5.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="var(--sw)"></path>
+</symbol>
+<symbol id="p-nocook" viewBox="0 0 24 24">
+  <path d="M11.4 3.2c3.1 0.5 4.6 2.5 4.1 5.1-3 0.8-5.2-0.7-5.7-2.8-0.2-0.9 0.5-1.7 1.6-2.3z" fill="var(--leaf)"></path>
+  <path d="M9.1 6.7c1.9 0.6 2.7 2 2.2 3.7-1.9 0.2-3.2-0.7-3.4-2.1-0.1-0.7 0.4-1.3 1.2-1.6z" fill="var(--leaf)"></path>
+</symbol>
+<symbol id="m-cooked" viewBox="0 0 24 24">
+  <path d="M5.4 12.9c2-1 10.2-1 12.6 0.32-0.8 1.15-3.4 1.95-6.4 1.95s-5.6-0.85-6.2-2.27z" fill="var(--food)"></path>
+  <g fill="none" stroke="var(--steam)" stroke-linecap="round" stroke-width="2.4">
+    <path d="M9.1 8.1c1.2 1.15-0.6 2.05 0 3"></path><path d="M13.9 7.7c1.2 1.15-0.6 2.05 0 3"></path>
+  </g>
+</symbol>
+<symbol id="m-raw" viewBox="0 0 24 24">
+  <g transform="translate(0 4.4)">
+    <path d="M11.6 3.1c3.2 0.55 4.75 2.6 4.25 5.3-3.1 0.85-5.4-0.7-5.9-2.9-0.2-0.95 0.5-1.8 1.65-2.4z" fill="var(--leaf)"></path>
+    <path d="M9.2 6.7c1.95 0.6 2.8 2.05 2.25 3.8-1.95 0.25-3.3-0.7-3.5-2.15-0.1-0.7 0.4-1.35 1.25-1.65z" fill="var(--leaf)"></path>
+  </g>
+</symbol>
+<symbol id="x" viewBox="0 0 16 16">
+  <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+</symbol>
+</defs></svg>
+
+<div class="board">
+
+  <!-- ── step 1 ───────────────────────────────────────────────────────── -->
+  <section class="flow">
+    <p class="label">Step 1 — Devices</p>
+    <div class="screen">
+      <header class="bar"><div class="frame">
+        <a class="lockup" href="/" aria-label="Chef Llama">
+          <svg aria-hidden="true" class="mk" width="28" height="28" viewBox="0 0 32 32">
+            <g><rect class="mk-band" x="9.6" y="9.4" width="12.8" height="8.8" rx="1.8"></rect>
+            <ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g>
+            <circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+            <g><rect class="mk-eye" x="11.35" y="18.35" width="2.9" height="7.5" rx="1.35"></rect>
+            <rect class="mk-eye" x="17.75" y="18.35" width="2.9" height="7.5" rx="1.35"></rect></g>
+          </svg>
+          <span class="wordmark">Chef Llama</span>
+        </a>
+        <nav class="nav" aria-label="Site"><span>Pantry</span><span>Saved</span><span>Account</span></nav>
+      </div></header>
+
+      <nav class="steps" aria-label="Setup">
+        <div class="frame">
+          <a class="step" href="#" aria-current="step"><span class="step__n">1</span>Devices</a>
+          <a class="step" href="#"><span class="step__n">2</span>Diet</a>
+          <a class="step" href="#"><span class="step__n">3</span>First pantry</a>
+        </div>
+      </nav>
+
+      <main class="frame page">
+        <div class="page__head">
+          <h1>Devices</h1>
+          <p class="count">3 of 3</p>
+        </div>
+
+        <fieldset class="panel">
+          <legend class="sr-only">Devices</legend>
+          <div class="field__head">
+            <span class="field__label">Cook order</span>
+            <span class="field__hint">The first is the one you cook in. Up to three.</span>
+          </div>
+
+          <ol class="ledger">
+            <li class="slot">
+              <span class="slot__n">1</span>
+              <span class="ic ic20 m-sauce"><svg class="lay body"><use href="#b-sauce"></use></svg><svg class="lay part"><use href="#p-sauce"></use></svg><svg class="lay tend"><use href="#s-sauce"></use></svg></span>
+              <span class="slot__name">Saucepan</span>
+              <button class="slot__x" type="button" aria-label="Remove Saucepan"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+            </li>
+            <li class="slot">
+              <span class="slot__n">2</span>
+              <span class="ic ic20 m-oven"><svg class="lay body"><use href="#b-oven"></use></svg><svg class="lay part"><use href="#p-oven"></use></svg><svg class="lay tend"><use href="#s-oven"></use></svg></span>
+              <span class="slot__name">Oven</span>
+              <button class="slot__x" type="button" aria-label="Remove Oven"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+            </li>
+            <li class="slot">
+              <span class="slot__n">3</span>
+              <span class="ic ic20 m-grill"><svg class="lay body"><use href="#b-grill"></use></svg><svg class="lay part"><use href="#p-grill"></use></svg><svg class="lay tend"><use href="#s-grill"></use></svg></span>
+              <span class="slot__name">Grill</span>
+              <button class="slot__x" type="button" aria-label="Remove Grill"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+            </li>
+          </ol>
+
+          <div class="rail">
+            <input class="in" type="checkbox" id="a-fry" name="devices" value="fry-pan">
+            <label class="tile m-fry" for="a-fry">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-fry"></use></svg><svg class="lay part"><use href="#p-fry"></use></svg><svg class="lay tend"><use href="#s-fry"></use></svg></span>
+              <span class="tile__name">Fry pan</span>
+            </label>
+
+            <input class="in" type="checkbox" id="a-sauce" name="devices" value="saucepan" checked>
+            <label class="tile m-sauce" for="a-sauce">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-sauce"></use></svg><svg class="lay part"><use href="#p-sauce"></use></svg><svg class="lay tend"><use href="#s-sauce"></use></svg></span>
+              <span class="tile__name">Saucepan</span>
+            </label>
+
+            <input class="in" type="checkbox" id="a-oven" name="devices" value="oven" checked>
+            <label class="tile m-oven" for="a-oven">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-oven"></use></svg><svg class="lay part"><use href="#p-oven"></use></svg><svg class="lay tend"><use href="#s-oven"></use></svg></span>
+              <span class="tile__name">Oven</span>
+            </label>
+
+            <input class="in" type="checkbox" id="a-air" name="devices" value="air-fryer">
+            <label class="tile m-air" for="a-air">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-air"></use></svg><svg class="lay part"><use href="#p-air"></use></svg></span>
+              <span class="tile__name">Air fryer</span>
+            </label>
+
+            <input class="in" type="checkbox" id="a-slow" name="devices" value="slow-cooker">
+            <label class="tile m-slow" for="a-slow">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-slow"></use></svg><svg class="lay part"><use href="#p-slow"></use></svg><svg class="lay tend"><use href="#s-slow"></use></svg></span>
+              <span class="tile__name">Slow cooker</span>
+            </label>
+
+            <input class="in" type="checkbox" id="a-press" name="devices" value="pressure-cooker">
+            <label class="tile m-press" for="a-press">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-press"></use></svg><svg class="lay part"><use href="#p-press"></use></svg><svg class="lay tend"><use href="#s-press"></use></svg></span>
+              <span class="tile__name">Pressure cooker</span>
+            </label>
+
+            <input class="in" type="checkbox" id="a-grill" name="devices" value="grill" checked>
+            <label class="tile m-grill" for="a-grill">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-grill"></use></svg><svg class="lay part"><use href="#p-grill"></use></svg><svg class="lay tend"><use href="#s-grill"></use></svg></span>
+              <span class="tile__name">Grill</span>
+            </label>
+
+            <input class="in" type="checkbox" id="a-nocook" name="devices" value="no-cook">
+            <label class="tile m-nocook" for="a-nocook">
+              <span class="ic ic48"><svg class="lay body"><use href="#b-nocook"></use></svg><svg class="lay part"><use href="#p-nocook"></use></svg></span>
+              <span class="tile__name">No cook</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button class="btn btn--primary" type="button">Continue</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ── step 2 ───────────────────────────────────────────────────────── -->
+  <section class="flow">
+    <p class="label">Step 2 — Diet</p>
+    <div class="screen">
+      <header class="bar"><div class="frame">
+        <a class="lockup" href="/" aria-label="Chef Llama">
+          <svg aria-hidden="true" class="mk" width="28" height="28" viewBox="0 0 32 32">
+            <g><rect class="mk-band" x="9.6" y="9.4" width="12.8" height="8.8" rx="1.8"></rect>
+            <ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g>
+            <circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+            <g><rect class="mk-eye" x="11.35" y="18.35" width="2.9" height="7.5" rx="1.35"></rect>
+            <rect class="mk-eye" x="17.75" y="18.35" width="2.9" height="7.5" rx="1.35"></rect></g>
+          </svg>
+          <span class="wordmark">Chef Llama</span>
+        </a>
+        <nav class="nav" aria-label="Site"><span>Pantry</span><span>Saved</span><span>Account</span></nav>
+      </div></header>
+
+      <nav class="steps" aria-label="Setup">
+        <div class="frame">
+          <a class="step step--done" href="#"><span class="step__n">1</span>Devices</a>
+          <a class="step" href="#" aria-current="step"><span class="step__n">2</span>Diet</a>
+          <a class="step" href="#"><span class="step__n">3</span>First pantry</a>
+        </div>
+      </nav>
+
+      <main class="frame page">
+        <div class="page__head">
+          <h1>Diet</h1>
+          <p class="count">Required before the first cook</p>
+        </div>
+
+        <form class="panel">
+          <div class="diet">
+            <div class="diet__col">
+              <div class="f">
+                <label class="f__label" for="diet-name">Diet name</label>
+                <input class="input" id="diet-name" type="text" value="Home">
+              </div>
+
+              <fieldset class="f">
+                <legend class="f__label">Flags</legend>
+                <label class="flag"><input type="checkbox">vegan</label>
+                <label class="flag"><input type="checkbox" checked>vegetarian</label>
+                <label class="flag"><input type="checkbox">gluten free</label>
+              </fieldset>
+
+              <div class="f">
+                <p class="f__label">Allergies <span class="count">2 / 16</span></p>
+                <div class="chipset">
+                  <span class="chip"><span class="chip__name">sesame</span><button class="chip__x" type="button" aria-label="Remove sesame"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button></span>
+                  <span class="chip"><span class="chip__name">peanut</span><button class="chip__x" type="button" aria-label="Remove peanut"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button></span>
+                </div>
+                <input class="input" type="text" placeholder="Add an allergy" aria-label="Add an allergy">
+              </div>
+            </div>
+
+            <div class="diet__col diet__col--right">
+              <div class="row">
+                <p class="row__k">Servings</p>
+                <div class="stepper">
+                  <button type="button" aria-label="One fewer serving">−</button>
+                  <output>2</output>
+                  <button type="button" aria-label="One more serving">+</button>
+                </div>
+              </div>
+              <div class="row">
+                <p class="row__k">kcal per serving <span>optional</span></p>
+                <input class="input narrow" type="text" value="600" aria-label="kcal per serving">
+              </div>
+              <div class="row">
+                <p class="row__k">Max minutes <span>optional</span></p>
+                <input class="input narrow" type="text" value="30" aria-label="Max minutes">
+              </div>
+            </div>
+          </div>
+
+          <p class="rule"><b>Diet and allergies are hard limits.</b> kcal and minutes are targets.</p>
+        </form>
+
+        <div class="actions actions--split">
+          <button class="btn btn--quiet" type="button">Back</button>
+          <button class="btn btn--primary" type="button">Save Diet</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ── step 3 ───────────────────────────────────────────────────────── -->
+  <section class="flow">
+    <p class="label">Step 3 — First pantry</p>
+    <div class="screen">
+      <header class="bar"><div class="frame">
+        <a class="lockup" href="/" aria-label="Chef Llama">
+          <svg aria-hidden="true" class="mk" width="28" height="28" viewBox="0 0 32 32">
+            <g><rect class="mk-band" x="9.6" y="9.4" width="12.8" height="8.8" rx="1.8"></rect>
+            <ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g>
+            <circle class="mk-head" cx="16" cy="22" r="8.8"></circle>
+            <g><rect class="mk-eye" x="11.35" y="18.35" width="2.9" height="7.5" rx="1.35"></rect>
+            <rect class="mk-eye" x="17.75" y="18.35" width="2.9" height="7.5" rx="1.35"></rect></g>
+          </svg>
+          <span class="wordmark">Chef Llama</span>
+        </a>
+        <nav class="nav" aria-label="Site"><span>Pantry</span><span>Saved</span><span>Account</span></nav>
+      </div></header>
+
+      <nav class="steps" aria-label="Setup">
+        <div class="frame">
+          <a class="step step--done" href="#"><span class="step__n">1</span>Devices</a>
+          <a class="step step--done" href="#"><span class="step__n">2</span>Diet</a>
+          <a class="step" href="#" aria-current="step"><span class="step__n">3</span>First pantry</a>
+        </div>
+      </nav>
+
+      <main class="frame page">
+        <div class="page__head">
+          <h1>First pantry</h1>
+          <p class="count">6 / 16</p>
+        </div>
+
+        <div class="panel">
+          <div class="composer">
+            <div class="f">
+              <label class="f__label" for="ing">Add ingredient</label>
+              <div class="composer__row">
+                <input class="input" id="ing" type="text" value="leftover roast potatoes">
+                <button class="btn" type="button">Add</button>
+              </div>
+              <p class="field__hint">One per entry. Paste a list to add several.</p>
+            </div>
+
+            <div class="read">
+              <span class="read__label">Reads as</span>
+              <span class="chip chip--cooked chip--ghost">
+                <span class="ic ic16"><svg class="lay body"><use href="#m-cooked"></use></svg></span>
+                <span class="chip__name">roast potatoes</span>
+                <span class="chip__state">Already cooked</span>
+              </span>
+              <button class="pop__link" type="button">Change</button>
+            </div>
+          </div>
+
+          <div class="bench">
+            <div class="bench__row">
+              <span class="chip chip--cooked">
+                <span class="ic ic16"><svg class="lay body"><use href="#m-cooked"></use></svg></span>
+                <span class="chip__name">rice</span>
+                <button class="chip__x" type="button" aria-label="Remove rice"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+              </span>
+
+              <span class="wrapchip">
+                <span class="chip chip--cooked">
+                  <span class="ic ic16"><svg class="lay body"><use href="#m-cooked"></use></svg></span>
+                  <span class="chip__name">roast chicken</span>
+                  <button class="chip__x" type="button" aria-label="Edit roast chicken"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+                </span>
+
+                <div class="pop" role="dialog" aria-label="roast chicken">
+                  <p class="pop__name">roast chicken</p>
+                  <fieldset class="prep">
+                    <legend class="sr-only">Preparation</legend>
+                    <label class="prep__opt">
+                      <input type="radio" name="prep-chicken">
+                      <span class="prep__k">Uncooked</span>
+                      <span class="prep__n">Cooked from scratch</span>
+                    </label>
+                    <label class="prep__opt is-on">
+                      <input type="radio" name="prep-chicken" checked>
+                      <span class="prep__k">Already cooked</span>
+                      <span class="prep__n">Reheated, or added at the end</span>
+                    </label>
+                  </fieldset>
+                  <div class="pop__foot">
+                    <button class="pop__link" type="button">Rename</button>
+                    <button class="pop__link pop__link--danger" type="button">Remove</button>
+                  </div>
+                </div>
+              </span>
+
+              <span class="chip">
+                <span class="ic ic16"><svg class="lay body"><use href="#m-raw"></use></svg></span>
+                <span class="chip__name">firm tofu</span>
+                <button class="chip__x" type="button" aria-label="Remove firm tofu"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+              </span>
+              <span class="chip">
+                <span class="ic ic16"><svg class="lay body"><use href="#m-raw"></use></svg></span>
+                <span class="chip__name">soy sauce</span>
+                <button class="chip__x" type="button" aria-label="Remove soy sauce"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+              </span>
+              <span class="chip">
+                <span class="ic ic16"><svg class="lay body"><use href="#m-raw"></use></svg></span>
+                <span class="chip__name">cavolo nero</span>
+                <button class="chip__x" type="button" aria-label="Remove cavolo nero"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+              </span>
+              <span class="chip">
+                <span class="ic ic16"><svg class="lay body"><use href="#m-raw"></use></svg></span>
+                <span class="chip__name">spring onion</span>
+                <button class="chip__x" type="button" aria-label="Remove spring onion"><svg class="x" width="12" height="12"><use href="#x"></use></svg></button>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions actions--split">
+          <button class="btn btn--quiet" type="button">Back</button>
+          <button class="btn btn--primary" type="button">Open pantry</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- ── what a chip can say ─────────────────────────────────────────── -->
+  <section class="legend">
+    <p class="label">Ingredient states</p>
+    <div class="legend__row">
+      <figure>
+        <span class="chip">
+          <span class="ic ic16"><svg class="lay body"><use href="#m-raw"></use></svg></span>
+          <span class="chip__name">firm tofu</span>
+        </span>
+        <figcaption>Uncooked</figcaption>
+      </figure>
+      <figure>
+        <span class="chip chip--cooked">
+          <span class="ic ic16"><svg class="lay body"><use href="#m-cooked"></use></svg></span>
+          <span class="chip__name">rice</span>
+          <span class="chip__state">Already cooked</span>
+        </span>
+        <figcaption>Already cooked</figcaption>
+      </figure>
+      <figure>
+        <span class="chip chip--out">
+          <span class="chip__name">sesame oil</span>
+          <span class="chip__state">Left out</span>
+        </span>
+        <figcaption>Conflicts with an allergy</figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+</div></body></html>
