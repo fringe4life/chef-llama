@@ -88,6 +88,7 @@
 
 ### Valibot, Drizzle, Svelte extras
 - `eslint-plugin-valibot` **recommended** at `error`.
+- `chef/no-brand-cast` (`error`, **restricted**, landing with the app scaffold): flags `x as T` and `<T>x` asserting `RecipeId`, `UserId`, `DietId`, or `RecipeSlug`, including `as unknown as`, unions, arrays, and `.svelte` `<script lang="ts">`. RuleTester cases per [tests.md](./tests.md#lint-tests). Brands enter only through a schema; see [data.md](./data.md#brands-enter-by-a-guard).
 - `eslint-plugin-drizzle` `enforce-delete-with-where` + `enforce-update-with-where` at `error` with `drizzleObjectName`.
 - Svelte extras:
   - `svelte/block-lang` (`script: ['ts']`)
@@ -135,7 +136,7 @@ Agents use these three names. Each tier's **rule list will grow over time** (the
 
 Starting lists (will grow):
 - **discouraged:** `chef/prefer-named-grid-areas` (and its numeric-line belt), `chef/no-adhoc-dividers` (the four [theme.md § Dividers](./theme.md#dividers) variants and their three inks, from `divider.manifest.json`), `no-lookahead-selectors`.
-- **restricted:** starts empty.
+- **restricted:** `chef/no-brand-cast`.
 - **hazardous:** `chef/no-effect-rune`, `no-console` and the related `no-restricted-properties` / Effect `Console` bans.
 
 Disable format for tiers that allow it: `eslint-disable-next-line <plugin>/<rule> -- <one-line reason>`. No file-level `eslint-disable` for `chef/*` (`no-restricted-disable` / disable-enable-pair). Do not invent `*.discouraged.*` or `*.restricted.*` suffixes.
@@ -174,7 +175,7 @@ Disable format for tiers that allow it: `eslint-disable-next-line <plugin>/<rule
 **What slop adds that ours don't:**
 1. `no-em-dash`: a classic AI-text tell, and the only slop rule that also runs on non-JS files (Svelte markup text, Markdown if a Markdown language plugin is configured).
 2. `no-trivial-functions`: pointless private wrappers.
-3. `no-trivial-type-aliases`: `type Id = string`-style aliases. Note that our ID brands (`RecipeSlug`, `Ulid`) are Valibot brands, not bare primitives. Check they don't trip it.
+3. `no-trivial-type-aliases`: `type Id = string`-style aliases. Note that our ID brands (`RecipeId`, `UserId`, `DietId`, `RecipeSlug`) are Valibot brands, not bare primitives. Check they don't trip it.
 4. `no-chained-type-assertions`: `x as unknown as T`.
 5. `no-static-only-class`: largely covered by typescript-eslint's `no-extraneous-class` if we enable it (it's in `strict`, which we don't use wholesale).
 
