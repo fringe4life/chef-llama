@@ -185,6 +185,7 @@ Topic files under `docs/` are the source of truth; issue/PR comments are context
 - `2026-11-16` — `color-mix()` — [docs/theme.md#color-mix](./theme.md#color-mix)
 - `2026-11-16` — z-index — [docs/theme.md#z-index](./theme.md#z-index)
 - `2026-11-16` — Motion — [docs/theme.md#motion](./theme.md#motion)
+- `2026-12-13` — Reduced motion snaps opacity — [docs/theme.md#motion](./theme.md#motion)
 - `2026-11-16` — Browser floor — [docs/theme.md#browser-floor](./theme.md#browser-floor)
 - `2026-11-16` — Native overlays — [docs/theme.md#native-overlays](./theme.md#native-overlays)
 - `2026-11-17` — StyleX dev runtime — [docs/theme.md#stylex-dev-runtime](./theme.md#stylex-dev-runtime)
