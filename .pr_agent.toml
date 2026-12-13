@@ -1,0 +1,10 @@
+# Qodo / PR-Agent: repo config (applied after this file is on the default branch).
+[github_app]
+handle_push_trigger = true
+push_commands = ["/agentic_review"]
+
+[review_agent]
+enable_review_md = true
+
+[config]
+ignore_glob = [".kombai/canvas/archive/**"]

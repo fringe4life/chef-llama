@@ -189,7 +189,7 @@ Its diff-only default also suits agent PRs (noise only on new code).
 
 ### Pre-commit: husky + lint-staged
 - **husky** (v9) installs the Git hook; **lint-staged** is an exact-pinned dev dependency (keep it in `package.json` / `bun.lock`). `package.json` has `"prepare": "husky"`, so `bun install` sets the hook up locally.
-- **AGENTS.md index guard:** `bun scripts/check-agents-md.mjs` (also `bun run check:agents`). No deps. Fails when root `AGENTS.md` exceeds 30 physical lines, any nested `AGENTS.md` exceeds 40, any line exceeds 120 chars, a listed `docs/*.md` path is missing or not a regular file, a `docs/**/*.md` with a real (not fenced) `## Decided` heading is not listed, or a `docs/DECISIONS.md` markdown link target is missing (file or `#` heading). `--staged` reads AGENTS.md and docs from the Git index (not the working tree), so a broken working tree cannot fail a commit whose staged state is good. Non-flag argv (filenames lint-staged appends) are ignored.
+- **AGENTS.md index guard:** `bun scripts/check-agents-md.mjs` (also `bun run check:agents`). No deps. Fails when root `AGENTS.md` exceeds **60** physical lines, any nested `AGENTS.md` exceeds 40, any line exceeds 120 chars, a listed `docs/*.md` path is missing or not a regular file, a `docs/**/*.md` with a real (not fenced) `## Decided` heading is not listed, a `docs/DECISIONS.md` markdown link target is missing (file or `#` heading), or a local markdown link in `AGENTS.md` or `CONTRIBUTING.md` is missing (file or `#` heading). `--staged` reads AGENTS.md, CONTRIBUTING.md and docs from the Git index (not the working tree), so a broken working tree cannot fail a commit whose staged state is good. Non-flag argv (filenames lint-staged appends) are ignored.
 - While the codebase is small, pre-commit also runs whole-project unit tests and `svelte-check --tsgo`, and `bun dedupe --check`, so failures are caught before GitHub Actions (the free allowance is 3,000 minutes/month once the repo is private; hooks can be skipped, so CI is still the gate and still runs everything). Until the full ESLint stack lands, the minimal hook runs lint-staged, an unconditional staged agents check, then `bun run test`.
 - **`package.json` scripts and lint-staged:**
   ```json
@@ -203,6 +203,7 @@ Its diff-only default also suits agent PRs (noise only on new code).
     },
     "lint-staged": {
       "AGENTS.md": "bun scripts/check-agents-md.mjs --staged",
+      "CONTRIBUTING.md": "bun scripts/check-agents-md.mjs --staged",
       "docs/**/*.md": "bun scripts/check-agents-md.mjs --staged",
       "*.{js,mjs,cjs,ts,mts,svelte}": "eslint --fix --cache --cache-location node_modules/.cache/eslint/ --max-warnings=0",
       "*.{md,json,css}": "eslint --fix --cache --cache-location node_modules/.cache/eslint/ --max-warnings=0 --no-warn-ignored"

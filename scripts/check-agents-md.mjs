@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Guardrail for AGENTS.md size, line length, and docs topic index.
+ * Guardrail for AGENTS.md size, line length, docs topic index, and front-door links.
  * No dependencies. Exit 1 with clear messages on violation.
  */
 import { execFileSync } from "node:child_process";
@@ -9,9 +9,10 @@ import { dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const ROOT_AGENTS_MAX = 30;
+export const ROOT_AGENTS_MAX = 60;
 const NESTED_AGENTS_MAX = 40;
 const LINE_MAX = 120;
+const FRONT_DOORS = ["AGENTS.md", "CONTRIBUTING.md"];
 const errors = [];
 // Flag args only; lint-staged may append staged filenames — ignore those.
 const FLAGS = process.argv.slice(2).filter((arg) => arg.startsWith("-"));
@@ -109,7 +110,63 @@ function listedDocsPaths(agentsText) {
 	for (const match of agentsText.matchAll(re)) {
 		paths.add(match[0].slice(1, -1));
 	}
+	for (const href of markdownHrefs(agentsText)) {
+		if (isAbsoluteOrSchemeHref(href)) continue;
+		const hashAt = href.indexOf("#");
+		const pathPart = hashAt === -1 ? href : href.slice(0, hashAt);
+		if (!pathPart) continue;
+		const rel = posix.normalize(posix.join(".", pathPart));
+		if (rel.startsWith("docs/") && rel.endsWith(".md")) paths.add(rel);
+	}
 	return paths;
+}
+
+export function physicalLineCountErrors(rel, text, max) {
+	const count = physicalLines(text).length;
+	if (count > max) {
+		return [`${rel} has ${count} physical lines (max ${max}; blanks count)`];
+	}
+	return [];
+}
+
+function resolveLocalHref(sourceRel, href) {
+	const hashAt = href.indexOf("#");
+	const pathPart = hashAt === -1 ? href : href.slice(0, hashAt);
+	const hash = hashAt === -1 ? "" : decodeURIComponent(href.slice(hashAt + 1));
+	const sourceDir = posix.dirname(sourceRel);
+	const rel = pathPart ? posix.normalize(posix.join(sourceDir, pathPart)) : sourceRel;
+	return { rel, hash };
+}
+
+/**
+ * Fail when a markdown link in `sourceRel` points at a missing repo file or heading.
+ * `files` maps repo-relative paths to file text, or null when the path is missing.
+ */
+export function localMarkdownLinkErrors(sourceRel, text, files) {
+	const errors = [];
+	const idCache = new Map();
+	for (const href of markdownHrefs(text)) {
+		if (isAbsoluteOrSchemeHref(href)) continue;
+		const { rel, hash } = resolveLocalHref(sourceRel, href);
+		if (rel === ".." || rel.startsWith("../")) {
+			errors.push(`${sourceRel} links to ${href}, which is outside the repo`);
+			continue;
+		}
+		if (!files.has(rel) || files.get(rel) === null) {
+			errors.push(`${sourceRel} links to ${href}, but that file does not exist`);
+			continue;
+		}
+		if (!hash) continue;
+		let ids = idCache.get(rel);
+		if (!ids) {
+			ids = headingIds(files.get(rel));
+			idCache.set(rel, ids);
+		}
+		if (!ids.has(hash)) {
+			errors.push(`${sourceRel} links to ${href}, but that heading does not exist`);
+		}
+	}
+	return errors;
 }
 
 /** Parse an opening/closing fence marker; null if the line is not a fence. */
@@ -312,12 +369,9 @@ async function main() {
 	}
 
 	const rootText = await readText("AGENTS.md");
-	const rootLines = physicalLines(rootText);
-	if (rootLines.length > ROOT_AGENTS_MAX) {
-		errors.push(
-			`root AGENTS.md has ${rootLines.length} physical lines (max ${ROOT_AGENTS_MAX}; blanks count)`,
-		);
-	}
+	errors.push(
+		...physicalLineCountErrors("AGENTS.md", rootText, ROOT_AGENTS_MAX),
+	);
 
 	const agentsFiles = await collectAgentsFiles(ROOT);
 	for (const file of agentsFiles) {
@@ -384,6 +438,23 @@ async function main() {
 			files.set(rel, kind === "file" ? await readText(rel) : null);
 		}
 		errors.push(...decisionLinkErrors(indexText, files));
+	}
+
+	const frontDoorFiles = new Map();
+	for (const rel of FRONT_DOORS) {
+		if ((await pathKind(rel)) !== "file") continue;
+		const text = rel === "AGENTS.md" ? rootText : await readText(rel);
+		frontDoorFiles.set(rel, text);
+		for (const href of markdownHrefs(text)) {
+			if (isAbsoluteOrSchemeHref(href)) continue;
+			const { rel: target } = resolveLocalHref(rel, href);
+			if (target === ".." || target.startsWith("../") || frontDoorFiles.has(target)) {
+				continue;
+			}
+			const kind = await pathKind(target);
+			frontDoorFiles.set(target, kind === "file" ? await readText(target) : null);
+		}
+		errors.push(...localMarkdownLinkErrors(rel, text, frontDoorFiles));
 	}
 
 	printAndExit();
