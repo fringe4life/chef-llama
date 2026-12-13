@@ -14,7 +14,17 @@
 - `UNIQUE(slug)` and `UNIQUE(slug_suffix)`. On conflict, retry the suffix only, never the ULID. Minted at creation and immutable in v1.
 - Lookup by `slug_suffix`. A non-canonical param (bare suffix, wrong or missing title) → `redirect(301, '/recipes/' + slug)` in SvelteKit, not Cloudflare Redirect Rules. Unknown → 404, deleted → 410. All `no-store` (see [caching.md](./caching.md#headers-by-route)).
 - Cache tags use the ULID: `recipe-{ulid}`. Saved DO lists hold ULIDs. `save_ledger(recipe_id, saver_hash)` with `saver_hash = HMAC(secret, userId)` (Save still uses the ledger; v1 public list is **Recent**, brochure pantry seeds are **Try me** — see [product.md](./product.md#recent)).
-- Matchers: a single `src/params.ts` with `defineParams` and the Valibot brands `RecipeSlug` / `Ulid` (see [caching.md](./caching.md#kit-32-param-matchers)). Mirrors dollar-holler `src/params.ts` + `#lib/schemas/cursor-id.ts`.
+- Matchers: a single `src/params.ts` with `defineParams` and the Valibot brands `RecipeSlug` / `RecipeId` / `UserId` / `DietId` (see [caching.md](./caching.md#kit-32-param-matchers)). Mirrors dollar-holler `src/params.ts` + `#lib/schemas/cursor-id.ts`.
+
+### Brands enter by a guard
+- Four Valibot brands are named: **`RecipeId`**, **`UserId`**, **`DietId`** (each validating lowercase Crockford ULID `[0-9a-hjkmnp-tv-z]{26}` with distinct Valibot brand tags so entity IDs cannot be swapped) and **`RecipeSlug`**. Their schemas live in `#lib/schemas/*`, and `src/params.ts` uses them through `defineParams` (see [caching.md](./caching.md#kit-32-param-matchers)). There is no single `Ulid` brand.
+- **A brand enters a value only through its schema.** A guard is the schema run with a matcher, `parse`, `safeParse`, or `is`. **No cast to a brand exists anywhere**: `value as RecipeId`, `as unknown as UserId`, and `<DietId>value` are erased at runtime, so they assert a check nobody ran, and the value then crosses every other module branded on the strength of it. A `toRecipeId` that returns its argument is a comment wearing a type.
+- A schema that carries a brand must be able to fail. A brand after a bare `string()` checks nothing.
+- **Mints check their own output.** `newId()` / per-entity ID mints and the recipe slug builder produce branded values by passing their output through the same schema, never by casting it. The ULID regex is lowercase-only because `newId()` lowercases.
+- Guard failures land in the decided lanes: matcher miss → 404 before load; non-canonical slug → 301; unknown → 404; deleted → 410; remote-function args → validation error. Never a 500.
+- Serialization erases a brand. A remote-function arg, `form()` field, Queue message, DO RPC argument, or JSON body is parsed again where it is received.
+- A validator may run in the browser; `src/params.ts` and client files still never import `#lib/server/*`.
+- Enforcement: the local ESLint rule `chef/no-brand-cast` (see [lint.md](./lint.md)), landing with the app scaffold.
 
 ### Query layer and validation
 - **Drizzle** on D1 (`Drizzle.D1`) and on SQLite DOs (`Drizzle.DurableObject`), copying dollar-holler's Worker stub pattern. **Valibot** (Standard Schema) for remote-function args, Recipe JSON, Diet fields and `drizzle-orm/valibot`.
@@ -93,3 +103,6 @@
 - **Ingredients D1 load:** exact Drizzle column names / migration; when to mint ULIDs; how avoid-list + parent links are stored on the Diet DO.
 - **Manual review** of `data/ingredients/MANUAL_REVIEW.md` (identity / alias rows) before treating the seed as production-canonical.
 - Chip canonicalizer: replace the tiny hard-coded synonym map with the seed’s `slug` + `aliases` (and whether unmatched free text stays “held for review” only).
+- **Brand file layout:** whether `RecipeId` / `UserId` / `DietId` / `RecipeSlug` types sit beside their schemas in `#lib/schemas/*` or in a type-only module, and where the recipe slug builder lives.
+- **Branded columns:** whether Drizzle columns (`RECIPES_DB`, `AUTH_DB`, DO SQLite) carry `.$type<RecipeId>()` / `.$type<UserId>()` / `.$type<DietId>()`, and how the Better Auth CLI-generated `AUTH_DB` schema keeps `.$type<UserId>()` across regeneration.
+- **Other brands:** whether `slug_suffix` or Diet `method` earns a brand. Default: no.
