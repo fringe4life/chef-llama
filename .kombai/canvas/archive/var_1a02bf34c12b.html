@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+  @import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/vollkorn@latest/index.css");
+  @import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/archivo@latest/index.css");
+  @import url("https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@latest/index.css");
+
+  :root {
+    color-scheme: light dark;
+    --background: light-dark(oklch(0.966 0.006 95), oklch(0.185 0.008 60));
+    --foreground: light-dark(oklch(0.255 0.022 45), oklch(0.928 0.010 85));
+    --card: light-dark(oklch(0.990 0.003 95), oklch(0.228 0.010 60));
+    --card-foreground: light-dark(oklch(0.255 0.022 45), oklch(0.928 0.010 85));
+    --popover: light-dark(oklch(0.990 0.003 95), oklch(0.228 0.010 60));
+    --popover-foreground: light-dark(oklch(0.255 0.022 45), oklch(0.928 0.010 85));
+    --primary: light-dark(oklch(0.475 0.142 22), oklch(0.700 0.140 22));
+    --primary-foreground: light-dark(oklch(0.978 0.006 90), oklch(0.190 0.022 20));
+    --secondary: light-dark(oklch(0.938 0.010 92), oklch(0.258 0.012 60));
+    --secondary-foreground: light-dark(oklch(0.255 0.022 45), oklch(0.928 0.010 85));
+    --muted: light-dark(oklch(0.940 0.008 94), oklch(0.258 0.010 60));
+    --muted-foreground: light-dark(oklch(0.500 0.014 50), oklch(0.712 0.014 70));
+    --accent: light-dark(oklch(0.932 0.012 30), oklch(0.298 0.022 25));
+    --accent-foreground: light-dark(oklch(0.300 0.030 25), oklch(0.880 0.025 30));
+    --destructive: light-dark(oklch(0.570 0.205 18), oklch(0.665 0.190 18));
+    --destructive-foreground: light-dark(oklch(0.978 0.006 90), oklch(0.190 0.022 20));
+    --border: light-dark(oklch(0.885 0.008 95), oklch(0.315 0.010 60));
+    --input: light-dark(oklch(0.865 0.010 95), oklch(0.335 0.012 60));
+    --ring: light-dark(oklch(0.475 0.142 22), oklch(0.700 0.140 22));
+    --veg: light-dark(oklch(0.615 0.105 148), oklch(0.810 0.092 148));
+    --veg-ink: light-dark(oklch(0.445 0.085 148), oklch(0.740 0.088 148));
+    --veg-past: light-dark(oklch(0.872 0.028 148), oklch(0.330 0.030 148));
+    --meat: light-dark(oklch(0.435 0.135 22), oklch(0.540 0.125 22));
+    --meat-ink: light-dark(oklch(0.445 0.140 24), oklch(0.700 0.135 22));
+    --meat-past: light-dark(oklch(0.872 0.040 22), oklch(0.340 0.046 22));
+    --fruit: light-dark(oklch(0.660 0.155 48), oklch(0.815 0.105 50));
+    --fruit-ink: light-dark(oklch(0.530 0.140 42), oklch(0.825 0.095 50));
+    --fruit-past: light-dark(oklch(0.890 0.042 48), oklch(0.370 0.044 48));
+    --cocoa: light-dark(oklch(0.385 0.042 50), oklch(0.545 0.045 50));
+    --cocoa-ink: light-dark(oklch(0.320 0.035 50), oklch(0.640 0.045 50));
+    --cocoa-past: light-dark(oklch(0.848 0.014 50), oklch(0.318 0.016 50));
+    --chart-1: var(--veg);
+    --chart-2: var(--meat);
+    --chart-1-past: var(--veg-past);
+    --chart-2-past: var(--meat-past);
+    --chart-1-ink: var(--veg-ink);
+    --chart-2-ink: var(--meat-ink);
+    --chart-past-rim: light-dark(oklch(0.600 0.014 60), oklch(0.520 0.014 60));
+
+    --radius: 0.5rem;
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: var(--radius);
+    --radius-lg: calc(var(--radius) + 4px);
+
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+    --leading-tight: 1.2;
+    --leading-body: 1.55;
+    --tracking-display: -0.02em;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  html:has(#scheme-light:checked) { color-scheme: light; }
+  html:has(#scheme-dark:checked) { color-scheme: dark; }
+
+  body {
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: var(--leading-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, p, dl, dd, dt, ol, ul, fieldset, legend { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  .wrap { width: 100%; max-width: 1152px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+  @media (min-width: 768px) { .wrap { padding: 0 32px; } }
+
+  .label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    line-height: 1.4;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+
+  /* header */
+  .site-header { border-bottom: 1px solid var(--border); }
+  .site-header .wrap { display: flex; align-items: center; gap: 32px; height: 80px; }
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    color: var(--foreground);
+    text-decoration: none;
+  }
+  .site-nav { display: none; align-items: center; gap: 24px; }
+  @media (min-width: 768px) { .site-nav { display: flex; } }
+  .site-nav a { font-size: 14px; color: var(--muted-foreground); text-decoration: none; }
+  .site-nav a:hover { color: var(--foreground); }
+  .btn {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border: 1px solid var(--primary);
+    border-radius: var(--radius-md);
+    background: var(--primary);
+    color: var(--primary-foreground);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 120ms var(--ease-out), transform 120ms var(--ease-out);
+  }
+  .btn:hover { background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); }
+  .btn:active { transform: scale(0.97); }
+
+  /* hero */
+  .hero { border-bottom: 1px solid var(--border); }
+  .hero__inner { padding: 40px 0; }
+  @media (min-width: 768px) { .hero__inner { padding: 48px 0; } }
+  .hero__grid { display: grid; gap: 24px; }
+  @media (min-width: 768px) {
+    .hero__grid { grid-template-columns: minmax(0, 1fr) 336px; gap: 64px; align-items: end; }
+  }
+  .hero__title { max-width: 700px; font-size: 30px; font-weight: 600; line-height: 1.08; letter-spacing: -0.025em; }
+  .hero__title .ln { display: inline; }
+  @media (min-width: 768px) { .hero__title { font-size: 42px; } .hero__title .ln { display: block; } }
+  .hero__note {
+    max-width: 340px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 15px;
+    color: var(--muted-foreground);
+  }
+  @media (min-width: 768px) { .hero__note { padding-top: 0; border-top: 0; } }
+
+  /* recipe specimen */
+  .specimen {
+    margin-top: 32px;
+    display: grid;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--card);
+  }
+  @media (min-width: 768px) { .specimen { margin-top: 40px; } }
+  @media (min-width: 1024px) { .specimen { grid-template-columns: 300px minmax(0, 1fr); } }
+  .specimen__pantry {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    background: var(--secondary);
+  }
+  @media (min-width: 1024px) {
+    .specimen__pantry { border-bottom: 0; border-right: 1px solid var(--border); }
+  }
+  .pantry__list { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tape {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px dashed color-mix(in oklab, var(--border) 55%, var(--foreground));
+    border-radius: var(--radius-sm);
+    background: var(--muted);
+    color: var(--foreground);
+    font-size: 14px;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    white-space: nowrap;
+  }
+  .pantry__attrs { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .attr { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .attr dt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .attr dd { font-size: 13px; }
+
+  .specimen__body { padding: 20px; }
+  @media (min-width: 768px) { .specimen__body { padding: 24px; } }
+  .specimen__meta { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; color: var(--veg-ink); }
+  .tag__dot { width: 5px; height: 5px; border-radius: 50%; background: var(--veg); }
+  .specimen__title {
+    margin-top: 8px;
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+  @media (min-width: 768px) { .specimen__title { font-size: 30px; } }
+
+  .stats {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat dd {
+    margin-top: 4px;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .pairs { margin-top: 16px; display: grid; gap: 12px; }
+  @media (min-width: 640px) { .pairs { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+  .pairs p { margin-top: 4px; font-size: 14px; }
+  .swap__from { color: var(--muted-foreground); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .swap__arrow { padding: 0 4px; color: var(--muted-foreground); }
+  .swap__to { font-weight: 500; color: var(--fruit-ink); }
+
+  .steps {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .step { display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; }
+  .step__n {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--muted-foreground);
+  }
+
+  /* process band */
+  .process { border-bottom: 1px solid var(--border); background: var(--secondary); }
+  .process__inner { padding: 40px 0; }
+  .process__grid { display: grid; gap: 0; }
+  @media (min-width: 768px) { .process__grid { grid-template-columns: 0.8fr 1.35fr 1fr; } }
+  .process__step { padding-top: 32px; border-top: 1px solid var(--border); }
+  .process__step:first-child { padding-top: 0; border-top: 0; }
+  @media (min-width: 768px) {
+    .process__step { padding: 0 0 0 20px; border-top: 0; border-left: 1px solid var(--border); }
+    .process__step:first-child { padding: 0 20px 0 0; border-left: 0; }
+  }
+  .process__step h3 {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--secondary-foreground);
+  }
+  .process__step h3 span {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted-foreground);
+  }
+  .process__chips { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .process__note { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); }
+  .constraints { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px 24px; }
+  .constraint { display: flex; align-items: baseline; gap: 8px; }
+  .constraint dt {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .constraint dd { font-size: 13px; }
+  .copylist { margin-top: 16px; display: grid; gap: 8px; font-size: 13px; }
+  .copylist li {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .copylist li:last-child { padding-bottom: 0; border-bottom: 0; }
+  .copylist li span:last-child { color: var(--muted-foreground); }
+
+  /* popular */
+  .popular { border-bottom: 1px solid var(--border); }
+  .popular__inner { padding: 48px 0; }
+  @media (min-width: 768px) { .popular__inner { padding: 56px 0; } }
+  .sectionhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .sectionhead h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .sectionhead p { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
+
+  .table { margin-top: 24px; border-top: 1px solid var(--border); }
+  .thead { display: none; }
+  @media (min-width: 768px) {
+    .thead {
+      display: grid;
+      grid-template-columns: 48px minmax(0, 1fr) 96px 136px 112px;
+      gap: 16px;
+      align-items: baseline;
+      padding: 8px 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .thead span {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted-foreground);
+    }
+    .thead .th--num { text-align: right; }
+  }
+  .row { border-bottom: 1px solid var(--border); }
+  .row a {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 4px 16px;
+    padding: 14px 6px;
+    color: var(--foreground);
+    text-decoration: none;
+    transition: background-color 140ms var(--ease-out);
+  }
+  .row a:hover { background: var(--accent); }
+  @media (min-width: 768px) {
+    .row a {
+      grid-template-columns: 48px minmax(0, 1fr) 96px 136px 112px;
+      gap: 16px;
+      padding: 16px 6px;
+    }
+    .row a:hover .title { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+  }
+  .rank { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 13px; color: var(--muted-foreground); }
+  .title { font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
+  .figure {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 13px;
+    letter-spacing: -0.02em;
+  }
+  .unit { margin-left: 4px; font-size: 13px; color: var(--muted-foreground); }
+  @media (max-width: 767.98px) { .figure { grid-column: 2; } }
+  @media (min-width: 768px) {
+    .row .figure { text-align: right; }
+    .unit { display: none; }
+  }
+
+  /* footer */
+  .site-footer { background: var(--secondary); }
+  .site-footer .wrap { padding-top: 32px; padding-bottom: 32px; }
+  .footer__grid { display: grid; gap: 32px; }
+  @media (min-width: 768px) {
+    .footer__grid { grid-template-columns: minmax(0, 1fr) auto; gap: 64px; align-items: end; }
+  }
+  .footer__brand {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: var(--tracking-display);
+    color: var(--card-foreground);
+  }
+  .footer__note { margin-top: 12px; max-width: 46ch; font-size: 13px; color: var(--muted-foreground); }
+  .footer__links { margin-top: 16px; display: flex; gap: 24px; }
+  .footer__links a { font-size: 13px; color: var(--card-foreground); text-decoration: none; }
+  .footer__links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  .scheme { min-width: 0; padding: 0; border: 0; }
+  .scheme legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--card);
+  }
+  .opt {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: calc(var(--radius-md) - 2px);
+    font-size: 12px;
+    color: var(--muted-foreground);
+    cursor: pointer;
+  }
+  .opt input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .opt span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0 8px;
+    border-radius: calc(var(--radius-md) - 3px);
+  }
+  .opt input:checked + span { background: var(--primary); color: var(--primary-foreground); }
+  .opt input:focus-visible + span { outline: 2px solid var(--ring); outline-offset: 2px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn { transition: none; }
+    .btn:active { transform: none; }
+    .row a { transition: opacity 120ms linear; }
+  }
+</style>
+<div data-kid="1">
+<header class="site-header" data-kid="1-1">
+<div class="wrap" data-kid="1-1-1">
+<a class="wordmark" data-kid="1-1-1-1" href="/">Chef Llama</a>
+<nav aria-label="Site" class="site-nav" data-kid="1-1-1-2">
+<a data-kid="1-1-1-2-1" href="#popular">Popular</a>
+</nav>
+<a class="btn" data-kid="1-1-1-3" href="/pantry">Start cooking</a>
+</div>
+</header>
+<section aria-labelledby="site-hero" class="hero" data-kid="1-2">
+<div class="wrap hero__inner" data-kid="1-2-1">
+<div class="hero__grid" data-kid="1-2-1-1">
+<h1 class="hero__title" data-kid="1-2-1-1-1" id="site-hero"><span class="ln">You’ve got the Pantry.</span> <span class="ln">Chef Llama’s got the Recipe.</span></h1>
+<p class="hero__note" data-kid="1-2-1-1-2">Your Diet and allergies are hard limits. You cook it, save it, and find similar dishes from the same Pantry.</p>
+</div>
+<article aria-labelledby="specimen-title" class="specimen" data-kid="1-2-1-2">
+<div class="specimen__pantry" data-kid="1-2-1-2-1">
+<div data-kid="1-2-1-2-1-1">
+<h2 class="label" data-kid="1-2-1-2-1-1-1" style="font-size:11px; letter-spacing:0.16em">Pantry</h2>
+<ul class="pantry__list" data-kid="1-2-1-2-1-1-2">
+<li class="tape" data-kid="1-2-1-2-1-1-2-1">firm tofu</li>
+<li class="tape" data-kid="1-2-1-2-1-1-2-2">day-old rice</li>
+<li class="tape" data-kid="1-2-1-2-1-1-2-3">soy sauce</li>
+</ul>
+</div>
+<dl class="pantry__attrs" data-kid="1-2-1-2-1-2">
+<div class="attr" data-kid="1-2-1-2-1-2-1"><dt data-kid="1-2-1-2-1-2-1-1">Diet</dt><dd data-kid="1-2-1-2-1-2-1-2">vegan</dd></div>
+<div class="attr" data-kid="1-2-1-2-1-2-2"><dt data-kid="1-2-1-2-1-2-2-1">Allergy</dt><dd data-kid="1-2-1-2-1-2-2-2">sesame</dd></div>
+<div class="attr" data-kid="1-2-1-2-1-2-3"><dt data-kid="1-2-1-2-1-2-3-1">Servings</dt><dd data-kid="1-2-1-2-1-2-3-2">2</dd></div>
+</dl>
+</div>
+<div class="specimen__body" data-kid="1-2-1-2-2">
+<div class="specimen__meta" data-kid="1-2-1-2-2-1">
+<p class="label" data-kid="1-2-1-2-2-1-1" style="font-size:10px; letter-spacing:0.16em">Example Recipe</p>
+<p class="tag" data-kid="1-2-1-2-2-1-2"><span aria-hidden="true" class="tag__dot" data-kid="1-2-1-2-2-1-2-1"></span>vegan</p>
+</div>
+<h2 class="specimen__title" data-kid="1-2-1-2-2-2" id="specimen-title">Tofu fried rice</h2>
+<dl class="stats" data-kid="1-2-1-2-2-3">
+<div class="stat" data-kid="1-2-1-2-2-3-1"><dt class="label" data-kid="1-2-1-2-2-3-1-1">Minutes</dt><dd data-kid="1-2-1-2-2-3-1-2">25</dd></div>
+<div class="stat" data-kid="1-2-1-2-2-3-2"><dt class="label" data-kid="1-2-1-2-2-3-2-1">Servings</dt><dd data-kid="1-2-1-2-2-3-2-2">2</dd></div>
+<div class="stat" data-kid="1-2-1-2-2-3-3"><dt class="label" data-kid="1-2-1-2-2-3-3-1">kcal per serving</dt><dd data-kid="1-2-1-2-2-3-3-2">480</dd></div>
+</dl>
+<div class="pairs" data-kid="1-2-1-2-2-4">
+<div data-kid="1-2-1-2-2-4-1">
+<p class="label" data-kid="1-2-1-2-2-4-1-1">Staples</p>
+<p data-kid="1-2-1-2-2-4-1-2">neutral oil, salt</p>
+</div>
+<div data-kid="1-2-1-2-2-4-2">
+<p class="label" data-kid="1-2-1-2-2-4-2-1">Swap</p>
+<p data-kid="1-2-1-2-2-4-2-2"><span class="swap__from" data-kid="1-2-1-2-2-4-2-2-1">chicken</span><span aria-hidden="true" class="swap__arrow" data-kid="1-2-1-2-2-4-2-2-2">→</span><span class="swap__to" data-kid="1-2-1-2-2-4-2-2-3">firm tofu</span></p>
+</div>
+</div>
+<ol class="steps" data-kid="1-2-1-2-2-5">
+<li class="step" data-kid="1-2-1-2-2-5-1"><span aria-hidden="true" class="step__n" data-kid="1-2-1-2-2-5-1-1">1</span><span data-kid="1-2-1-2-2-5-1-2">Heat the oil in a wide pan until it shimmers.</span></li>
+<li class="step" data-kid="1-2-1-2-2-5-2"><span aria-hidden="true" class="step__n" data-kid="1-2-1-2-2-5-2-1">2</span><span data-kid="1-2-1-2-2-5-2-2">Fry the tofu in a single layer until the edges crisp, then push it to one side.</span></li>
+<li class="step" data-kid="1-2-1-2-2-5-3"><span aria-hidden="true" class="step__n" data-kid="1-2-1-2-2-5-3-1">3</span><span data-kid="1-2-1-2-2-5-3-2">Add the rice, break it up, and press it flat for a minute.</span></li>
+<li class="step" data-kid="1-2-1-2-2-5-4"><span aria-hidden="true" class="step__n" data-kid="1-2-1-2-2-5-4-1">4</span><span data-kid="1-2-1-2-2-5-4-2">Splash in the soy sauce, toss hard, and serve from the pan.</span></li>
+</ol>
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="process-heading" class="process" data-kid="1-3">
+<div class="wrap process__inner" data-kid="1-3-1">
+<h2 class="sr-only" data-kid="1-3-1-1" id="process-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">How a cook runs</h2>
+<ol class="process__grid" data-kid="1-3-1-2">
+<li class="process__step" data-kid="1-3-1-2-1">
+<h3 data-kid="1-3-1-2-1-1"><span aria-hidden="true" data-kid="1-3-1-2-1-1-1">1</span>Add Pantry ingredients</h3>
+<ul class="process__chips" data-kid="1-3-1-2-1-2">
+<li class="tape" data-kid="1-3-1-2-1-2-1">firm tofu</li>
+<li class="tape" data-kid="1-3-1-2-1-2-2">day-old rice</li>
+<li class="tape" data-kid="1-3-1-2-1-2-3">soy sauce</li>
+</ul>
+<p class="process__note" data-kid="1-3-1-2-1-3">3 or more ingredients.</p>
+</li>
+<li class="process__step" data-kid="1-3-1-2-2">
+<h3 data-kid="1-3-1-2-2-1"><span aria-hidden="true" data-kid="1-3-1-2-2-1-1">2</span>Chef Llama writes one Recipe</h3>
+<dl class="constraints" data-kid="1-3-1-2-2-2">
+<div class="constraint" data-kid="1-3-1-2-2-2-1"><dt data-kid="1-3-1-2-2-2-1-1">Diet</dt><dd data-kid="1-3-1-2-2-2-1-2">vegan</dd></div>
+<div class="constraint" data-kid="1-3-1-2-2-2-2"><dt data-kid="1-3-1-2-2-2-2-1">Allergy</dt><dd data-kid="1-3-1-2-2-2-2-2">sesame</dd></div>
+<div class="constraint" data-kid="1-3-1-2-2-2-3"><dt data-kid="1-3-1-2-2-2-3-1">Servings</dt><dd data-kid="1-3-1-2-2-2-3-2">2</dd></div>
+</dl>
+<p class="process__note" data-kid="1-3-1-2-2-3" style="max-width:44ch">Diet and allergies are hard limits. kcal and cook time are targets. A chip that breaks the Diet comes back as a Swap.</p>
+</li>
+<li class="process__step" data-kid="1-3-1-2-3">
+<h3 data-kid="1-3-1-2-3-1"><span aria-hidden="true" data-kid="1-3-1-2-3-1-1">3</span>Cook the Recipe</h3>
+<ul class="copylist" data-kid="1-3-1-2-3-2">
+<li data-kid="1-3-1-2-3-2-1"><span data-kid="1-3-1-2-3-2-1-1">Method</span><span data-kid="1-3-1-2-3-2-1-2">every step, numbered</span></li>
+<li data-kid="1-3-1-2-3-2-2"><span data-kid="1-3-1-2-3-2-2-1">Save</span><span data-kid="1-3-1-2-3-2-2-2">one tap to Saved</span></li>
+<li data-kid="1-3-1-2-3-2-3"><span data-kid="1-3-1-2-3-2-3-1">Similar</span><span data-kid="1-3-1-2-3-2-3-2">dishes near this one</span></li>
+</ul>
+</li>
+</ol>
+</div>
+</section>
+<section aria-labelledby="popular-heading" class="popular" data-kid="1-4" id="popular">
+<div class="wrap popular__inner" data-kid="1-4-1">
+<div class="sectionhead" data-kid="1-4-1-1">
+<h2 data-kid="1-4-1-1-1" id="popular-heading">Popular</h2>
+<p data-kid="1-4-1-1-2">Ranked by saves in the last 7 days</p>
+</div>
+<div class="table" data-kid="1-4-1-2">
+<div aria-hidden="true" class="thead" data-kid="1-4-1-2-1">
+<span data-kid="1-4-1-2-1-1">Rank</span>
+<span data-kid="1-4-1-2-1-2">Recipe</span>
+<span class="th--num" data-kid="1-4-1-2-1-3">Minutes</span>
+<span class="th--num" data-kid="1-4-1-2-1-4">kcal per serving</span>
+<span class="th--num" data-kid="1-4-1-2-1-5">7-day saves</span>
+</div>
+<ol data-kid="1-4-1-2-2">
+<li class="row" data-kid="1-4-1-2-2-1">
+<a data-kid="1-4-1-2-2-1-1" href="/recipes/skillet-beans">
+<span class="rank" data-kid="1-4-1-2-2-1-1-1">1</span>
+<span class="title" data-kid="1-4-1-2-2-1-1-2">Skillet beans and greens</span>
+<span class="figure" data-kid="1-4-1-2-2-1-1-3"><span class="num" data-kid="1-4-1-2-2-1-1-3-1">25</span><span class="unit" data-kid="1-4-1-2-2-1-1-3-2">min</span></span>
+<span class="figure" data-kid="1-4-1-2-2-1-1-4"><span class="num" data-kid="1-4-1-2-2-1-1-4-1">410</span><span class="unit" data-kid="1-4-1-2-2-1-1-4-2">kcal</span></span>
+<span class="figure" data-kid="1-4-1-2-2-1-1-5"><span class="num" data-kid="1-4-1-2-2-1-1-5-1">86</span><span class="unit" data-kid="1-4-1-2-2-1-1-5-2">saves</span></span>
+</a>
+</li>
+<li class="row" data-kid="1-4-1-2-2-2">
+<a data-kid="1-4-1-2-2-2-1" href="/recipes/lemon-lentils">
+<span class="rank" data-kid="1-4-1-2-2-2-1-1">2</span>
+<span class="title" data-kid="1-4-1-2-2-2-1-2">Lemon lentils with herbs</span>
+<span class="figure" data-kid="1-4-1-2-2-2-1-3"><span class="num" data-kid="1-4-1-2-2-2-1-3-1">35</span><span class="unit" data-kid="1-4-1-2-2-2-1-3-2">min</span></span>
+<span class="figure" data-kid="1-4-1-2-2-2-1-4"><span class="num" data-kid="1-4-1-2-2-2-1-4-1">380</span><span class="unit" data-kid="1-4-1-2-2-2-1-4-2">kcal</span></span>
+<span class="figure" data-kid="1-4-1-2-2-2-1-5"><span class="num" data-kid="1-4-1-2-2-2-1-5-1">61</span><span class="unit" data-kid="1-4-1-2-2-2-1-5-2">saves</span></span>
+</a>
+</li>
+<li class="row" data-kid="1-4-1-2-2-3">
+<a data-kid="1-4-1-2-2-3-1" href="/recipes/garlic-oil-pasta">
+<span class="rank" data-kid="1-4-1-2-2-3-1-1">3</span>
+<span class="title" data-kid="1-4-1-2-2-3-1-2">Garlic oil pasta with kale</span>
+<span class="figure" data-kid="1-4-1-2-2-3-1-3"><span class="num" data-kid="1-4-1-2-2-3-1-3-1">20</span><span class="unit" data-kid="1-4-1-2-2-3-1-3-2">min</span></span>
+<span class="figure" data-kid="1-4-1-2-2-3-1-4"><span class="num" data-kid="1-4-1-2-2-3-1-4-1">520</span><span class="unit" data-kid="1-4-1-2-2-3-1-4-2">kcal</span></span>
+<span class="figure" data-kid="1-4-1-2-2-3-1-5"><span class="num" data-kid="1-4-1-2-2-3-1-5-1">44</span><span class="unit" data-kid="1-4-1-2-2-3-1-5-2">saves</span></span>
+</a>
+</li>
+<li class="row" data-kid="1-4-1-2-2-4">
+<a data-kid="1-4-1-2-2-4-1" href="/recipes/roast-squash-chickpeas">
+<span class="rank" data-kid="1-4-1-2-2-4-1-1">4</span>
+<span class="title" data-kid="1-4-1-2-2-4-1-2">Roast squash and chickpeas</span>
+<span class="figure" data-kid="1-4-1-2-2-4-1-3"><span class="num" data-kid="1-4-1-2-2-4-1-3-1">40</span><span class="unit" data-kid="1-4-1-2-2-4-1-3-2">min</span></span>
+<span class="figure" data-kid="1-4-1-2-2-4-1-4"><span class="num" data-kid="1-4-1-2-2-4-1-4-1">445</span><span class="unit" data-kid="1-4-1-2-2-4-1-4-2">kcal</span></span>
+<span class="figure" data-kid="1-4-1-2-2-4-1-5"><span class="num" data-kid="1-4-1-2-2-4-1-5-1">29</span><span class="unit" data-kid="1-4-1-2-2-4-1-5-2">saves</span></span>
+</a>
+</li>
+<li class="row" data-kid="1-4-1-2-2-5">
+<a data-kid="1-4-1-2-2-5-1" href="/recipes/braised-leeks">
+<span class="rank" data-kid="1-4-1-2-2-5-1-1">5</span>
+<span class="title" data-kid="1-4-1-2-2-5-1-2">Braised leeks on toast</span>
+<span class="figure" data-kid="1-4-1-2-2-5-1-3"><span class="num" data-kid="1-4-1-2-2-5-1-3-1">30</span><span class="unit" data-kid="1-4-1-2-2-5-1-3-2">min</span></span>
+<span class="figure" data-kid="1-4-1-2-2-5-1-4"><span class="num" data-kid="1-4-1-2-2-5-1-4-1">390</span><span class="unit" data-kid="1-4-1-2-2-5-1-4-2">kcal</span></span>
+<span class="figure" data-kid="1-4-1-2-2-5-1-5"><span class="num" data-kid="1-4-1-2-2-5-1-5-1">18</span><span class="unit" data-kid="1-4-1-2-2-5-1-5-2">saves</span></span>
+</a>
+</li>
+</ol>
+</div>
+</div>
+</section>
+<footer class="site-footer" data-kid="1-5">
+<div class="wrap" data-kid="1-5-1">
+<div class="footer__grid" data-kid="1-5-1-1">
+<div data-kid="1-5-1-1-1">
+<p class="footer__brand" data-kid="1-5-1-1-1-1">Chef Llama</p>
+<p class="footer__note" data-kid="1-5-1-1-1-2">Recipes are generated by a small model. Check ingredients and allergens yourself.</p>
+<nav aria-label="Legal" class="footer__links" data-kid="1-5-1-1-1-3">
+<a data-kid="1-5-1-1-1-3-1" href="/terms">Terms</a>
+<a data-kid="1-5-1-1-1-3-2" href="/privacy">Privacy</a>
+</nav>
+</div>
+<fieldset class="scheme" data-kid="1-5-1-1-2">
+<legend data-kid="1-5-1-1-2-1">Appearance</legend>
+<div class="switch" data-kid="1-5-1-1-2-2">
+<label class="opt" data-kid="1-5-1-1-2-2-1">
+<input checked="" data-kid="1-5-1-1-2-2-1-1" id="scheme-system" name="scheme" type="radio" value="system"/>
+<span data-kid="1-5-1-1-2-2-1-2">System</span>
+</label>
+<label class="opt" data-kid="1-5-1-1-2-2-2">
+<input data-kid="1-5-1-1-2-2-2-1" id="scheme-light" name="scheme" type="radio" value="light"/>
+<span data-kid="1-5-1-1-2-2-2-2">Light</span>
+</label>
+<label class="opt" data-kid="1-5-1-1-2-2-3">
+<input data-kid="1-5-1-1-2-2-3-1" id="scheme-dark" name="scheme" type="radio" value="dark"/>
+<span data-kid="1-5-1-1-2-2-3-2">Dark</span>
+</label>
+</div>
+</fieldset>
+</div>
+</div>
+</footer>
+</div>
+</div>
+</body></html>

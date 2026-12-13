@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+:root{
+  color-scheme: light dark;
+  --background: light-dark(hsl(38 42% 96%), hsl(30 12% 8%));
+  --surface-2: light-dark(hsl(36 34% 93%), hsl(30 9% 15%));
+  --ink: light-dark(hsl(28 24% 15%), hsl(36 28% 93%));
+  --ink-muted: light-dark(hsl(30 9% 38%), hsl(30 8% 66%));
+  --ink-faint: light-dark(hsl(30 7% 50%), hsl(30 7% 54%));
+  --rule: light-dark(hsl(34 24% 85%), hsl(30 8% 21%));
+  --rule-hair: light-dark(hsl(34 22% 90%), hsl(30 8% 16%));
+  --rule-strong: light-dark(hsl(32 18% 70%), hsl(30 8% 30%));
+  --grid: light-dark(hsl(34 20% 91%), hsl(30 8% 17%));
+  --accent: light-dark(hsl(30 74% 37%), hsl(34 82% 60%));
+  --accent-ink: light-dark(hsl(40 60% 98%), hsl(30 45% 9%));
+  --gift: light-dark(hsl(168 18% 43%), hsl(168 24% 54%));
+  --focus: light-dark(hsl(214 80% 42%), hsl(210 90% 64%));
+  --sans: ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --serif: ui-serif, Georgia, "Times New Roman", serif;
+}
+body{
+  margin:0;
+  background:var(--background);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:14px;
+  line-height:1.45;
+  -webkit-font-smoothing:antialiased;
+}
+p,ul{margin:0}
+ul{padding:0;list-style:none}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+.page{max-width:980px;margin:0 auto;padding:40px 24px 56px;box-sizing:border-box}
+.head{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.head h1{margin:0;font-size:22px;font-weight:600;letter-spacing:-.015em}
+.periods{font-family:var(--serif);font-size:13px;color:var(--ink-faint);margin-top:4px}
+.stats{display:flex;align-items:baseline;gap:22px;margin-top:14px;flex-wrap:wrap}
+.stats li{display:flex;align-items:baseline;gap:6px}
+.stats b{font-size:17px;font-weight:500}
+.stats span{font-size:12.5px;color:var(--ink-muted)}
+.stats em{font-style:normal;font-size:12.5px;color:var(--ink-muted);font-family:var(--mono)}
+
+.segmented{display:inline-flex;border:1px solid var(--rule);border-radius:6px;overflow:hidden;margin-left:auto}
+.segmented button{height:32px;padding:0 12px;border:0;background:transparent;color:var(--ink-muted);font-family:inherit;font-size:12.5px;cursor:pointer}
+.segmented button + button{border-left:1px solid var(--rule)}
+.segmented button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink);font-weight:600}
+.segmented button:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+
+.legend{display:flex;align-items:center;gap:16px;font-size:12.5px;color:var(--ink-muted);flex-wrap:wrap}
+.legend li{display:inline-flex;align-items:center;gap:7px}
+.sw{width:10px;height:10px;border-radius:1px;display:inline-block}
+.sw--gift{background:var(--gift)}
+.sw--credit{background:var(--accent)}
+.sw--prev{
+  background:linear-gradient(to top,
+    color-mix(in oklab,var(--gift) 30%,var(--background)) 0 calc(50% - 1px),
+    var(--background) calc(50% - 1px) calc(50% + 1px),
+    color-mix(in oklab,var(--accent) 26%,var(--background)) calc(50% + 1px) 100%);
+  box-shadow:inset 0 0 0 1px var(--rule-strong);
+}
+
+.alt{margin-top:34px;padding-top:20px;border-top:1px solid var(--rule)}
+.alt__head{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.alt h2{margin:0;font-size:13.5px;font-weight:600;letter-spacing:-.005em}
+
+/* ---- A: paired columns ---- */
+.plotA{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:10px;margin-top:18px;padding-bottom:26px}
+.axisA{position:relative;height:180px}
+.axisA span{position:absolute;right:0;bottom:calc(var(--t) / 10 * 100%);transform:translateY(50%);font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.barsA{position:relative;height:180px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);border-bottom:1px solid var(--rule-strong)}
+.bA{position:relative;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0;border:0;background:none;font-family:inherit;cursor:default}
+.bA:focus-visible{outline:2px solid var(--focus);outline-offset:-1px}
+.pair{display:flex;align-items:flex-end;justify-content:center;gap:10px;height:100%;width:100%}
+.stk{height:100%;width:clamp(18px,22%,44px);display:flex;flex-direction:column-reverse;gap:2px}
+.stk--now{width:clamp(24px,32%,64px);position:relative}
+.stk--now::after{
+  content:attr(data-t);position:absolute;left:50%;transform:translateX(-50%);
+  bottom:calc(var(--tot) / var(--max) * 100% + 6px);
+  font-family:var(--mono);font-size:12px;font-weight:500;color:var(--ink);
+}
+.sg{height:calc(var(--v) / var(--max) * 100%);background:var(--gift)}
+.sc{height:calc(var(--v) / var(--max) * 100%);background:var(--accent)}
+.stk--prev .sg{background:color-mix(in oklab,var(--gift) 24%,var(--background));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--gift) 85%,var(--background))}
+.stk--prev .sc{background:color-mix(in oklab,var(--accent) 20%,var(--background));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 82%,var(--background))}
+.lbl{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:8px;font-family:var(--serif);font-size:12px;color:var(--ink-faint);white-space:nowrap}
+
+/* ---- B: period lanes ---- */
+.lanes{margin-top:16px;--max:10}
+.scale{display:grid;grid-template-columns:50px minmax(0,1fr) 38px;column-gap:12px;align-items:end;padding-bottom:6px;border-bottom:1px solid var(--rule)}
+.scale__ticks{grid-column:2;display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--ink-faint)}
+.lane{
+  display:grid;grid-template-columns:50px minmax(0,1fr) 38px;column-gap:12px;row-gap:6px;
+  width:100%;padding:13px 0;border:0;border-bottom:1px solid var(--rule-hair);
+  background:none;text-align:left;font-family:inherit;cursor:default;
+}
+.lane:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
+.lane__date{grid-column:1 / 3;font-family:var(--serif);font-size:13px;color:var(--ink)}
+.lane__diff{grid-column:3;display:flex;justify-content:flex-end;align-items:center;font-family:var(--mono);font-size:12.5px;color:var(--ink-muted)}
+.delta{display:inline-flex;align-items:center;gap:4px}
+.delta svg{
+  width:12px;height:12px;flex:none;
+  --rise-shallow:60deg;--rise-steep:32deg;--fall-shallow:122deg;--fall-steep:150deg;
+  --t:calc(var(--mag,1) / var(--mag-max,3));
+  transform:rotate(clamp(var(--rise-steep),calc(var(--rise-shallow) - var(--t) * (var(--rise-shallow) - var(--rise-steep))),var(--rise-shallow)));
+}
+.delta--down svg{
+  transform:rotate(clamp(var(--fall-shallow),calc(var(--fall-shallow) + var(--t) * (var(--fall-steep) - var(--fall-shallow))),var(--fall-steep)));
+}
+.delta--down{color:var(--ink-faint)}
+.lane__row{display:contents}
+.lane__tag{grid-column:1;align-self:center;font-size:11.5px;color:var(--ink-faint)}
+.strip{grid-column:2;display:flex;gap:2px;align-self:center}
+.strip--now{height:18px}
+.strip--prev{height:14px}
+
+@property --v{syntax:'<number>';inherits:false;initial-value:0}
+.sg,.sc{transition:--v .5s cubic-bezier(.2,.7,.2,1)}
+@starting-style{.sg,.sc{--v:0}}
+@media (pointer:coarse){
+  .lane{padding:16px 0}
+  .strip--now{height:24px}
+  .strip--prev{height:18px}
+}
+.strip .sg,.strip .sc{height:100%;display:block;width:calc(var(--v) / var(--max) * 100%)}
+.strip--prev .sg{background:color-mix(in oklab,var(--gift) 24%,var(--background));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--gift) 85%,var(--background))}
+.strip--prev .sc{background:color-mix(in oklab,var(--accent) 20%,var(--background));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--accent) 82%,var(--background))}
+.lane__tot{grid-column:3;text-align:right;align-self:center;font-family:var(--mono);font-size:12.5px;color:var(--ink)}
+
+/* ---- C: narrow strips ---- */
+.phone{
+  width:390px;max-width:100%;margin-top:18px;padding:16px;box-sizing:border-box;
+  background:var(--background);border:1px solid var(--rule-strong);border-radius:10px;
+}
+.phone__head{display:flex;align-items:center;gap:10px}
+.phone__head h3{margin:0;font-size:15px;font-weight:600}
+.phone .segmented{margin-left:auto;border-radius:5px}
+.phone .segmented button{height:28px;padding:0 8px;font-size:11.5px}
+.phone .stats{gap:14px;margin-top:10px}
+.phone .stats b{font-size:15px}
+.phone .legend{gap:12px;margin-top:10px;font-size:11.5px}
+.phone .lanes{margin-top:12px}
+.phone .lane{grid-template-columns:44px minmax(0,1fr) 34px;column-gap:9px;padding:11px 0}
+.phone .strip--now{height:12px}
+.phone .strip--prev{height:9px}
+.phone .lane__date{font-size:12.5px}
+.phone .lane__tot,.phone .lane__diff{font-size:12px}
+.phone__foot{margin-top:12px}
+.textlink{font-size:12.5px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-strong);padding-bottom:1px}
+.textlink:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+</style>
+<div class="page" data-kid="1" data-name="page layout container">
+<div class="head" data-kid="1-1" data-name="dashboard header bar">
+<h1 data-kid="1-1-1" data-name="dashboard title heading">Cooks</h1>
+<div aria-label="Range" class="segmented" data-kid="1-1-2" data-name="period range segmented control" role="group">
+<button aria-pressed="false" data-kid="1-1-2-1" data-name="1 week range toggle button" type="button">1 week</button>
+<button aria-pressed="true" data-kid="1-1-2-2" data-name="1 month range toggle button" type="button">1 month</button>
+<button aria-pressed="false" data-kid="1-1-2-3" data-name="1 year range toggle button" type="button">1 year</button>
+</div>
+</div>
+<p class="periods" data-kid="1-2" data-name="period range comparison text">7 October – 3 November 2026, against 7 September – 6 October 2026</p>
+<ul class="stats" data-kid="1-3" data-name="key stats indicator row">
+<li data-kid="1-3-1" data-name="cooks stat item"><b class="num" data-kid="1-3-1-1" data-name="cooks stat value">33</b><span data-kid="1-3-1-2" data-name="cooks stat label">cooks</span></li>
+<li data-kid="1-3-2" data-name="previous cooks stat item"><b class="num" data-kid="1-3-2-1" data-name="previous cooks stat value">26</b><span data-kid="1-3-2-2" data-name="previous cooks stat label">previous</span></li>
+<li data-kid="1-3-3" data-name="cooks change stat item"><b class="num" data-kid="1-3-3-1" data-name="cooks increase value">+7</b><em data-kid="1-3-3-2" data-name="cooks change percentage">+27%</em></li>
+</ul>
+<section class="alt" data-kid="1-4" data-name="paired columns chart section">
+<div class="alt__head" data-kid="1-4-1" data-name="chart section header row">
+<h2 data-kid="1-4-1-1" data-name="paired columns chart heading">Paired columns</h2>
+<ul class="legend" data-kid="1-4-1-2" data-name="chart funding legend">
+<li data-kid="1-4-1-2-1" data-name="gift-funded legend item"><span aria-hidden="true" class="sw sw--gift" data-kid="1-4-1-2-1-1" data-name="gift-funded color swatch"></span>Gift-funded</li>
+<li data-kid="1-4-1-2-2" data-name="credit-funded legend item"><span aria-hidden="true" class="sw sw--credit" data-kid="1-4-1-2-2-1" data-name="credit-funded color swatch"></span>Credit-funded</li>
+<li data-kid="1-4-1-2-3" data-name="previous period legend item"><span aria-hidden="true" class="sw sw--prev" data-kid="1-4-1-2-3-1" data-name="previous period color swatch"></span>Previous period</li>
+</ul>
+</div>
+<div class="plotA" data-kid="1-4-2" data-name="paired columns plot area">
+<div aria-hidden="true" class="axisA" data-kid="1-4-2-1" data-name="vertical value axis labels">
+<span data-kid="1-4-2-1-1" data-name="axis top value label" style="--t:10">10</span><span data-kid="1-4-2-1-2" data-name="axis mid value label" style="--t:5">5</span><span data-kid="1-4-2-1-3" data-name="axis zero value label" style="--t:0">0</span>
+</div>
+<div class="barsA" data-kid="1-4-2-2" data-name="paired column bars row" style="--max:10">
+<button aria-label="7 to 13 October 2026: 8 cooks, 2 gift-funded, 6 Credit-funded. Previous period 9 cooks, 2 gift-funded and 7 Credit-funded." class="bA" data-kid="1-4-2-2-1" data-name="week 1 paired column bar" type="button">
+<span class="pair" data-kid="1-4-2-2-1-1" data-name="paired column bar pair group">
+<span class="stk stk--prev" data-kid="1-4-2-2-1-1-1" data-name="previous period stacked bar"><span class="sg" data-kid="1-4-2-2-1-1-1-1" data-name="previous gift-funded bar segment" style="--v:2"></span><span class="sc" data-kid="1-4-2-2-1-1-1-2" data-name="previous credit-funded bar segment" style="--v:7"></span></span>
+<span class="stk stk--now" data-kid="1-4-2-2-1-1-2" data-name="current period stacked bar with total" data-t="8" style="--tot:8"><span class="sg" data-kid="1-4-2-2-1-1-2-1" data-name="current gift-funded bar segment" style="--v:2"></span><span class="sc" data-kid="1-4-2-2-1-1-2-2" data-name="current credit-funded bar segment" style="--v:6"></span></span>
+</span>
+<span class="lbl" data-kid="1-4-2-2-1-2" data-name="week 1 x-axis date label">7–13 Oct</span>
+</button>
+<button aria-label="14 to 20 October 2026: 9 cooks, 1 gift-funded, 8 Credit-funded. Previous period 6 cooks, 2 gift-funded and 4 Credit-funded." class="bA" data-kid="1-4-2-2-2" data-name="week 2 paired column bar" type="button">
+<span class="pair" data-kid="1-4-2-2-2-1" data-name="paired column bar pair group">
+<span class="stk stk--prev" data-kid="1-4-2-2-2-1-1" data-name="previous period stacked bar"><span class="sg" data-kid="1-4-2-2-2-1-1-1" data-name="previous gift-funded bar segment" style="--v:2"></span><span class="sc" data-kid="1-4-2-2-2-1-1-2" data-name="previous credit-funded bar segment" style="--v:4"></span></span>
+<span class="stk stk--now" data-kid="1-4-2-2-2-1-2" data-name="current period stacked bar with total" data-t="9" style="--tot:9"><span class="sg" data-kid="1-4-2-2-2-1-2-1" data-name="current gift-funded bar segment" style="--v:1"></span><span class="sc" data-kid="1-4-2-2-2-1-2-2" data-name="current credit-funded bar segment" style="--v:8"></span></span>
+</span>
+<span class="lbl" data-kid="1-4-2-2-2-2" data-name="week 2 x-axis date label">14–20 Oct</span>
+</button>
+<button aria-label="21 to 27 October 2026: 7 cooks, 2 gift-funded, 5 Credit-funded. Previous period 4 cooks, 1 gift-funded and 3 Credit-funded." class="bA" data-kid="1-4-2-2-3" data-name="week 3 paired column bar" type="button">
+<span class="pair" data-kid="1-4-2-2-3-1" data-name="paired column bar pair group">
+<span class="stk stk--prev" data-kid="1-4-2-2-3-1-1" data-name="previous period stacked bar"><span class="sg" data-kid="1-4-2-2-3-1-1-1" data-name="previous gift-funded bar segment" style="--v:1"></span><span class="sc" data-kid="1-4-2-2-3-1-1-2" data-name="previous credit-funded bar segment" style="--v:3"></span></span>
+<span class="stk stk--now" data-kid="1-4-2-2-3-1-2" data-name="current period stacked bar with total" data-t="7" style="--tot:7"><span class="sg" data-kid="1-4-2-2-3-1-2-1" data-name="current gift-funded bar segment" style="--v:2"></span><span class="sc" data-kid="1-4-2-2-3-1-2-2" data-name="current credit-funded bar segment" style="--v:5"></span></span>
+</span>
+<span class="lbl" data-kid="1-4-2-2-3-2" data-name="week 3 x-axis date label">21–27 Oct</span>
+</button>
+<button aria-label="28 October to 3 November 2026: 9 cooks, 1 gift-funded, 8 Credit-funded. Previous period 7 cooks, 2 gift-funded and 5 Credit-funded." class="bA" data-kid="1-4-2-2-4" data-name="week 4 paired column bar" type="button">
+<span class="pair" data-kid="1-4-2-2-4-1" data-name="paired column bar pair group">
+<span class="stk stk--prev" data-kid="1-4-2-2-4-1-1" data-name="previous period stacked bar"><span class="sg" data-kid="1-4-2-2-4-1-1-1" data-name="previous gift-funded bar segment" style="--v:2"></span><span class="sc" data-kid="1-4-2-2-4-1-1-2" data-name="previous credit-funded bar segment" style="--v:5"></span></span>
+<span class="stk stk--now" data-kid="1-4-2-2-4-1-2" data-name="current period stacked bar with total" data-t="9" style="--tot:9"><span class="sg" data-kid="1-4-2-2-4-1-2-1" data-name="current gift-funded bar segment" style="--v:1"></span><span class="sc" data-kid="1-4-2-2-4-1-2-2" data-name="current credit-funded bar segment" style="--v:8"></span></span>
+</span>
+<span class="lbl" data-kid="1-4-2-2-4-2" data-name="week 4 x-axis date label">28 Oct–3 Nov</span>
+</button>
+</div>
+</div>
+</section>
+<section class="alt" data-kid="1-5" data-name="period lanes chart section">
+<div class="alt__head" data-kid="1-5-1" data-name="lanes section header row">
+<h2 data-kid="1-5-1-1" data-name="period lanes chart heading">Period lanes</h2>
+<ul class="legend" data-kid="1-5-1-2" data-name="lanes funding legend">
+<li data-kid="1-5-1-2-1" data-name="gift-funded legend item"><span aria-hidden="true" class="sw sw--gift" data-kid="1-5-1-2-1-1" data-name="gift-funded color swatch"></span>Gift-funded</li>
+<li data-kid="1-5-1-2-2" data-name="credit-funded legend item"><span aria-hidden="true" class="sw sw--credit" data-kid="1-5-1-2-2-1" data-name="credit-funded color swatch"></span>Credit-funded</li>
+<li data-kid="1-5-1-2-3" data-name="previous period legend item"><span aria-hidden="true" class="sw sw--prev" data-kid="1-5-1-2-3-1" data-name="previous period color swatch"></span>Previous period</li>
+</ul>
+</div>
+<div class="lanes" data-kid="1-5-2" data-name="period lanes list container">
+<div aria-hidden="true" class="scale" data-kid="1-5-2-1" data-name="horizontal scale axis row"><span class="scale__ticks" data-kid="1-5-2-1-1" data-name="scale tick labels"><span data-kid="1-5-2-1-1-1" data-name="scale tick zero value">0</span><span data-kid="1-5-2-1-1-2" data-name="scale tick five value">5</span><span data-kid="1-5-2-1-1-3" data-name="scale tick ten value">10</span></span></div>
+<button aria-label="7 to 13 October 2026: 8 cooks, 2 gift-funded, 6 Credit-funded. Previous period 9 cooks, 2 gift-funded and 7 Credit-funded. Down 1." class="lane" data-kid="1-5-2-2" data-name="week 1 period lane" type="button">
+<span class="lane__date" data-kid="1-5-2-2-1" data-name="week 1 lane date label">7–13 October 2026</span>
+<span class="lane__diff" data-kid="1-5-2-2-2" data-name="week 1 lane difference value"><span class="delta delta--down" data-kid="1-5-2-2-2-1" data-name="week 1 down delta indicator" style="--mag:1"><svg aria-hidden="true" data-kid="1-5-2-2-2-1-1" data-name="downward trend arrow icon" viewbox="0 0 12 12"><path d="M6 10.6V2.4M2.6 5.8 6 2.4l3.4 3.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>1</span></span>
+<span class="lane__row" data-kid="1-5-2-2-3" data-name="week 1 current strip row">
+<span class="lane__tag" data-kid="1-5-2-2-3-1" data-name="current period tag">Current</span>
+<span class="strip strip--now" data-kid="1-5-2-2-3-2" data-name="current period horizontal strip"><i class="sg" data-kid="1-5-2-2-3-2-1" data-name="current gift-funded strip segment" style="--v:2"></i><i class="sc" data-kid="1-5-2-2-3-2-2" data-name="current credit-funded strip segment" style="--v:6"></i></span>
+<span class="lane__tot" data-kid="1-5-2-2-3-3" data-name="current period total value">8</span>
+</span>
+<span class="lane__row" data-kid="1-5-2-2-4" data-name="week 1 previous strip row">
+<span class="lane__tag" data-kid="1-5-2-2-4-1" data-name="previous period tag">Previous</span>
+<span class="strip strip--prev" data-kid="1-5-2-2-4-2" data-name="previous period horizontal strip"><span class="sg" data-kid="1-5-2-2-4-2-1" data-name="previous gift-funded strip segment" style="--v:2"></span><span class="sc" data-kid="1-5-2-2-4-2-2" data-name="previous credit-funded strip segment" style="--v:7"></span></span>
+<span class="lane__tot" data-kid="1-5-2-2-4-3" data-name="previous period total value">9</span>
+</span>
+</button>
+<button aria-label="14 to 20 October 2026: 9 cooks, 1 gift-funded, 8 Credit-funded. Previous period 6 cooks, 2 gift-funded and 4 Credit-funded. Up 3." class="lane" data-kid="1-5-2-3" data-name="week 2 period lane" type="button">
+<span class="lane__date" data-kid="1-5-2-3-1" data-name="week 2 lane date label">14–20 October 2026</span>
+<span class="lane__diff" data-kid="1-5-2-3-2" data-name="week 2 lane difference value"><span class="delta" data-kid="1-5-2-3-2-1" data-name="week 2 up delta indicator" style="--mag:3"><svg aria-hidden="true" data-kid="1-5-2-3-2-1-1" data-name="upward trend arrow icon" viewbox="0 0 12 12"><path d="M6 10.6V2.4M2.6 5.8 6 2.4l3.4 3.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>3</span></span>
+<span class="lane__row" data-kid="1-5-2-3-3" data-name="week 2 current strip row">
+<span class="lane__tag" data-kid="1-5-2-3-3-1" data-name="current period tag">Current</span>
+<span class="strip strip--now" data-kid="1-5-2-3-3-2" data-name="current period horizontal strip"><span class="sg" data-kid="1-5-2-3-3-2-1" data-name="current gift-funded strip segment" style="--v:1"></span><span class="sc" data-kid="1-5-2-3-3-2-2" data-name="current credit-funded strip segment" style="--v:8"></span></span>
+<span class="lane__tot" data-kid="1-5-2-3-3-3" data-name="current period total value">9</span>
+</span>
+<span class="lane__row" data-kid="1-5-2-3-4" data-name="week 2 previous strip row">
+<span class="lane__tag" data-kid="1-5-2-3-4-1" data-name="previous period tag">Previous</span>
+<span class="strip strip--prev" data-kid="1-5-2-3-4-2" data-name="previous period horizontal strip"><span class="sg" data-kid="1-5-2-3-4-2-1" data-name="previous gift-funded strip segment" style="--v:2"></span><span class="sc" data-kid="1-5-2-3-4-2-2" data-name="previous credit-funded strip segment" style="--v:4"></span></span>
+<span class="lane__tot" data-kid="1-5-2-3-4-3" data-name="previous period total value">6</span>
+</span>
+</button>
+<button aria-label="21 to 27 October 2026: 7 cooks, 2 gift-funded, 5 Credit-funded. Previous period 4 cooks, 1 gift-funded and 3 Credit-funded. Up 3." class="lane" data-kid="1-5-2-4" data-name="week 3 period lane" type="button">
+<span class="lane__date" data-kid="1-5-2-4-1" data-name="week 3 lane date label">21–27 October 2026</span>
+<span class="lane__diff" data-kid="1-5-2-4-2" data-name="week 3 lane difference value"><span class="delta" data-kid="1-5-2-4-2-1" data-name="week 3 up delta indicator" style="--mag:3"><svg aria-hidden="true" data-kid="1-5-2-4-2-1-1" data-name="upward trend arrow icon" viewbox="0 0 12 12"><path d="M6 10.6V2.4M2.6 5.8 6 2.4l3.4 3.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>3</span></span>
+<span class="lane__row" data-kid="1-5-2-4-3" data-name="week 3 current strip row">
+<span class="lane__tag" data-kid="1-5-2-4-3-1" data-name="current period tag">Current</span>
+<span class="strip strip--now" data-kid="1-5-2-4-3-2" data-name="current period horizontal strip"><span class="sg" data-kid="1-5-2-4-3-2-1" data-name="current gift-funded strip segment" style="--v:2"></span><span class="sc" data-kid="1-5-2-4-3-2-2" data-name="current credit-funded strip segment" style="--v:5"></span></span>
+<span class="lane__tot" data-kid="1-5-2-4-3-3" data-name="current period total value">7</span>
+</span>
+<span class="lane__row" data-kid="1-5-2-4-4" data-name="week 3 previous strip row">
+<span class="lane__tag" data-kid="1-5-2-4-4-1" data-name="previous period tag">Previous</span>
+<span class="strip strip--prev" data-kid="1-5-2-4-4-2" data-name="previous period horizontal strip"><span class="sg" data-kid="1-5-2-4-4-2-1" data-name="previous gift-funded strip segment" style="--v:1"></span><span class="sc" data-kid="1-5-2-4-4-2-2" data-name="previous credit-funded strip segment" style="--v:3"></span></span>
+<span class="lane__tot" data-kid="1-5-2-4-4-3" data-name="previous period total value">4</span>
+</span>
+</button>
+<button aria-label="28 October to 3 November 2026: 9 cooks, 1 gift-funded, 8 Credit-funded. Previous period 7 cooks, 2 gift-funded and 5 Credit-funded. Up 2." class="lane" data-kid="1-5-2-5" data-name="week 4 period lane" type="button">
+<span class="lane__date" data-kid="1-5-2-5-1" data-name="week 4 lane date label">28 October – 3 November 2026</span>
+<span class="lane__diff" data-kid="1-5-2-5-2" data-name="week 4 lane difference value"><span class="delta" data-kid="1-5-2-5-2-1" data-name="week 4 up delta indicator" style="--mag:2"><svg aria-hidden="true" data-kid="1-5-2-5-2-1-1" data-name="upward trend arrow icon" viewbox="0 0 12 12"><path d="M6 10.6V2.4M2.6 5.8 6 2.4l3.4 3.4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg>2</span></span>
+<span class="lane__row" data-kid="1-5-2-5-3" data-name="week 4 current strip row">
+<span class="lane__tag" data-kid="1-5-2-5-3-1" data-name="current period tag">Current</span>
+<span class="strip strip--now" data-kid="1-5-2-5-3-2" data-name="current period horizontal strip"><span class="sg" data-kid="1-5-2-5-3-2-1" data-name="current gift-funded strip segment" style="--v:1"></span><span class="sc" data-kid="1-5-2-5-3-2-2" data-name="current credit-funded strip segment" style="--v:8"></span></span>
+<span class="lane__tot" data-kid="1-5-2-5-3-3" data-name="current period total value">9</span>
+</span>
+<span class="lane__row" data-kid="1-5-2-5-4" data-name="week 4 previous strip row">
+<span class="lane__tag" data-kid="1-5-2-5-4-1" data-name="previous period tag">Previous</span>
+<span class="strip strip--prev" data-kid="1-5-2-5-4-2" data-name="previous period horizontal strip"><span class="sg" data-kid="1-5-2-5-4-2-1" data-name="previous gift-funded strip segment" style="--v:2"></span><span class="sc" data-kid="1-5-2-5-4-2-2" data-name="previous credit-funded strip segment" style="--v:5"></span></span>
+<span class="lane__tot" data-kid="1-5-2-5-4-3" data-name="previous period total value">7</span>
+</span>
+</button>
+</div>
+</section>
+<section class="alt" data-kid="1-6" data-name="narrow strips mobile demo section">
+<div class="alt__head" data-kid="1-6-1" data-name="strips section header row">
+<h2 data-kid="1-6-1-1" data-name="narrow strips section heading">Narrow strips</h2>
+</div>
+<div class="phone" data-kid="1-6-2" data-name="mobile phone-width demo container">
+<div class="phone__head" data-kid="1-6-2-1" data-name="mobile demo header bar">
+<h3 data-kid="1-6-2-1-1" data-name="mobile demo title heading">Cooks</h3>
+<div aria-label="Range" class="segmented" data-kid="1-6-2-1-2" data-name="compact period range segmented control" role="group">
+<button aria-pressed="false" data-kid="1-6-2-1-2-1" data-name="1 week compact toggle button" type="button">1w</button>
+<button aria-pressed="true" data-kid="1-6-2-1-2-2" data-name="1 month compact toggle button" type="button">1m</button>
+<button aria-pressed="false" data-kid="1-6-2-1-2-3" data-name="1 year compact toggle button" type="button">1y</button>
+</div>
+</div>
+<ul class="stats" data-kid="1-6-2-2" data-name="compact key stats row">
+<li data-kid="1-6-2-2-1" data-name="cooks stat item"><b class="num" data-kid="1-6-2-2-1-1" data-name="cooks stat value">33</b><span data-kid="1-6-2-2-1-2" data-name="cooks stat label">cooks</span></li>
+<li data-kid="1-6-2-2-2" data-name="previous cooks stat item"><b class="num" data-kid="1-6-2-2-2-1" data-name="previous cooks stat value">26</b><span data-kid="1-6-2-2-2-2" data-name="previous cooks stat label">previous</span></li>
+<li data-kid="1-6-2-2-3" data-name="cooks change stat item"><b class="num" data-kid="1-6-2-2-3-1" data-name="cooks increase value">+7</b><em data-kid="1-6-2-2-3-2" data-name="cooks change percentage">+27%</em></li>
+</ul>
+<ul class="legend" data-kid="1-6-2-3" data-name="compact funding legend">
+<li data-kid="1-6-2-3-1" data-name="gift legend item"><span aria-hidden="true" class="sw sw--gift" data-kid="1-6-2-3-1-1" data-name="gift color swatch"></span>Gift</li>
+<li data-kid="1-6-2-3-2" data-name="credit legend item"><span aria-hidden="true" class="sw sw--credit" data-kid="1-6-2-3-2-1" data-name="credit color swatch"></span>Credit</li>
+<li data-kid="1-6-2-3-3" data-name="previous legend item"><span aria-hidden="true" class="sw sw--prev" data-kid="1-6-2-3-3-1" data-name="previous color swatch"></span>Previous</li>
+</ul>
+<div class="lanes" data-kid="1-6-2-4" data-name="compact period lanes list">
+<button aria-label="7 to 13 October 2026: 8 cooks, 2 gift-funded, 6 Credit-funded. Previous period 9 cooks. Down 1." class="lane" data-kid="1-6-2-4-1" data-name="week 1 compact lane" type="button">
+<span class="lane__date" data-kid="1-6-2-4-1-1" data-name="week 1 compact date label">7–13 Oct</span>
+<span class="lane__diff" data-kid="1-6-2-4-1-2" data-name="week 1 compact difference value">−1</span>
+<span class="lane__row" data-kid="1-6-2-4-1-3" data-name="week 1 current compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-1-3-1" data-name="current compact tag">Now</span>
+<span class="strip strip--now" data-kid="1-6-2-4-1-3-2" data-name="current compact horizontal strip"><span class="sg" data-kid="1-6-2-4-1-3-2-1" data-name="current gift-funded compact segment" style="--v:2"></span><span class="sc" data-kid="1-6-2-4-1-3-2-2" data-name="current credit-funded compact segment" style="--v:6"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-1-3-3" data-name="current compact total value">8</span>
+</span>
+<span class="lane__row" data-kid="1-6-2-4-1-4" data-name="week 1 previous compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-1-4-1" data-name="previous compact tag">Prev</span>
+<span class="strip strip--prev" data-kid="1-6-2-4-1-4-2" data-name="previous compact horizontal strip"><span class="sg" data-kid="1-6-2-4-1-4-2-1" data-name="previous gift-funded compact segment" style="--v:2"></span><span class="sc" data-kid="1-6-2-4-1-4-2-2" data-name="previous credit-funded compact segment" style="--v:7"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-1-4-3" data-name="previous compact total value">9</span>
+</span>
+</button>
+<button aria-label="14 to 20 October 2026: 9 cooks, 1 gift-funded, 8 Credit-funded. Previous period 6 cooks. Up 3." class="lane" data-kid="1-6-2-4-2" data-name="week 2 compact lane" type="button">
+<span class="lane__date" data-kid="1-6-2-4-2-1" data-name="week 2 compact date label">14–20 Oct</span>
+<span class="lane__diff" data-kid="1-6-2-4-2-2" data-name="week 2 compact difference value">+3</span>
+<span class="lane__row" data-kid="1-6-2-4-2-3" data-name="week 2 current compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-2-3-1" data-name="current compact tag">Now</span>
+<span class="strip strip--now" data-kid="1-6-2-4-2-3-2" data-name="current compact horizontal strip"><span class="sg" data-kid="1-6-2-4-2-3-2-1" data-name="current gift-funded compact segment" style="--v:1"></span><span class="sc" data-kid="1-6-2-4-2-3-2-2" data-name="current credit-funded compact segment" style="--v:8"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-2-3-3" data-name="current compact total value">9</span>
+</span>
+<span class="lane__row" data-kid="1-6-2-4-2-4" data-name="week 2 previous compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-2-4-1" data-name="previous compact tag">Prev</span>
+<span class="strip strip--prev" data-kid="1-6-2-4-2-4-2" data-name="previous compact horizontal strip"><span class="sg" data-kid="1-6-2-4-2-4-2-1" data-name="previous gift-funded compact segment" style="--v:2"></span><span class="sc" data-kid="1-6-2-4-2-4-2-2" data-name="previous credit-funded compact segment" style="--v:4"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-2-4-3" data-name="previous compact total value">6</span>
+</span>
+</button>
+<button aria-label="21 to 27 October 2026: 7 cooks, 2 gift-funded, 5 Credit-funded. Previous period 4 cooks. Up 3." class="lane" data-kid="1-6-2-4-3" data-name="week 3 compact lane" type="button">
+<span class="lane__date" data-kid="1-6-2-4-3-1" data-name="week 3 compact date label">21–27 Oct</span>
+<span class="lane__diff" data-kid="1-6-2-4-3-2" data-name="week 3 compact difference value">+3</span>
+<span class="lane__row" data-kid="1-6-2-4-3-3" data-name="week 3 current compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-3-3-1" data-name="current compact tag">Now</span>
+<span class="strip strip--now" data-kid="1-6-2-4-3-3-2" data-name="current compact horizontal strip"><span class="sg" data-kid="1-6-2-4-3-3-2-1" data-name="current gift-funded compact segment" style="--v:2"></span><span class="sc" data-kid="1-6-2-4-3-3-2-2" data-name="current credit-funded compact segment" style="--v:5"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-3-3-3" data-name="current compact total value">7</span>
+</span>
+<span class="lane__row" data-kid="1-6-2-4-3-4" data-name="week 3 previous compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-3-4-1" data-name="previous compact tag">Prev</span>
+<span class="strip strip--prev" data-kid="1-6-2-4-3-4-2" data-name="previous compact horizontal strip"><span class="sg" data-kid="1-6-2-4-3-4-2-1" data-name="previous gift-funded compact segment" style="--v:1"></span><span class="sc" data-kid="1-6-2-4-3-4-2-2" data-name="previous credit-funded compact segment" style="--v:3"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-3-4-3" data-name="previous compact total value">4</span>
+</span>
+</button>
+<button aria-label="28 October to 3 November 2026: 9 cooks, 1 gift-funded, 8 Credit-funded. Previous period 7 cooks. Up 2." class="lane" data-kid="1-6-2-4-4" data-name="week 4 compact lane" type="button">
+<span class="lane__date" data-kid="1-6-2-4-4-1" data-name="week 4 compact date label">28 Oct–3 Nov</span>
+<span class="lane__diff" data-kid="1-6-2-4-4-2" data-name="week 4 compact difference value">+2</span>
+<span class="lane__row" data-kid="1-6-2-4-4-3" data-name="week 4 current compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-4-3-1" data-name="current compact tag">Now</span>
+<span class="strip strip--now" data-kid="1-6-2-4-4-3-2" data-name="current compact horizontal strip"><span class="sg" data-kid="1-6-2-4-4-3-2-1" data-name="current gift-funded compact segment" style="--v:1"></span><span class="sc" data-kid="1-6-2-4-4-3-2-2" data-name="current credit-funded compact segment" style="--v:8"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-4-3-3" data-name="current compact total value">9</span>
+</span>
+<span class="lane__row" data-kid="1-6-2-4-4-4" data-name="week 4 previous compact strip row">
+<span class="lane__tag" data-kid="1-6-2-4-4-4-1" data-name="previous compact tag">Prev</span>
+<span class="strip strip--prev" data-kid="1-6-2-4-4-4-2" data-name="previous compact horizontal strip"><span class="sg" data-kid="1-6-2-4-4-4-2-1" data-name="previous gift-funded compact segment" style="--v:2"></span><span class="sc" data-kid="1-6-2-4-4-4-2-2" data-name="previous credit-funded compact segment" style="--v:5"></span></span>
+<span class="lane__tot" data-kid="1-6-2-4-4-4-3" data-name="previous compact total value">7</span>
+</span>
+</button>
+</div>
+<p class="phone__foot" data-kid="1-6-2-5" data-name="mobile demo footer container"><a class="textlink" data-kid="1-6-2-5-1" data-name="view monthly data link" href="/dashboard">View monthly data</a></p>
+</div>
+</section>
+</div>
+</div>
+</body></html>

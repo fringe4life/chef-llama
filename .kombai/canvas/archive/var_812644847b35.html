@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+  :root {
+    color-scheme: light dark;
+    --background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+    --foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+    --card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+    --secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+    --muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+    --primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+    --primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+    --accent: light-dark(oklch(0.938 0.060 86), oklch(0.310 0.045 78));
+    --accent-foreground: light-dark(oklch(0.320 0.065 70), oklch(0.915 0.045 86));
+    --border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+    --veg-ink: light-dark(oklch(0.450 0.130 140), oklch(0.790 0.120 140));
+    --radius: 0.5rem;
+    --radius-md: var(--radius);
+    --radius-lg: calc(var(--radius) + 4px);
+    --font-display: Georgia, "Times New Roman", serif;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  h2, p, ol, li { margin: 0; }
+  ol { padding: 0; list-style: none; }
+  a { color: inherit; }
+  a:focus-visible, label:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+  .section { padding: 56px 0 64px; }
+  .wrap { max-width: 1152px; margin: 0 auto; padding: 0 32px; }
+  @media (max-width: 640px) { .wrap { padding: 0 20px; } }
+
+  .head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .head h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; }
+  .head p { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
+
+  .ledger { margin-top: 24px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--card); overflow: hidden; }
+  .cols, .row { display: grid; grid-template-columns: 176px minmax(0, 1fr) 104px 92px 150px; gap: 20px; align-items: center; padding: 0 20px; }
+  .cols { height: 34px; background: var(--secondary); border-bottom: 1px solid var(--border); }
+  .cols span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted-foreground); }
+  .cols span:nth-child(3), .cols span:nth-child(4) { text-align: right; }
+
+  .row { min-height: 84px; padding-top: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .row:last-child { border-bottom: 0; }
+  .row--best { background: color-mix(in oklab, var(--accent) 46%, var(--card)); }
+  .row--starter { border-top: 1px dashed color-mix(in oklab, var(--foreground) 32%, var(--border)); }
+
+  .row__credits { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+  .n { font-family: var(--font-display); font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .row__tag, .row__note {
+    display: inline-flex; align-items: center; min-height: 20px; padding: 0 6px; border-radius: 3px;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.09em; text-transform: uppercase; white-space: nowrap;
+  }
+  .row__tag { background: var(--accent); color: var(--accent-foreground); }
+  .row__note { color: var(--muted-foreground); padding: 0; background: none; }
+
+  .rail { position: relative; height: 18px; border-bottom: 1px solid var(--border); }
+  .rail i {
+    display: block; height: 12px; width: calc(var(--w) * 100%);
+    background-image: repeating-linear-gradient(90deg, color-mix(in oklab, var(--foreground) 60%, transparent) 0 1px, transparent 1px 5px);
+  }
+  .row--best .rail i { background-image: repeating-linear-gradient(90deg, var(--foreground) 0 1px, transparent 1px 5px); }
+
+  .row__rate { text-align: right; font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--muted-foreground); }
+  .row__price { text-align: right; font-family: var(--font-mono); font-size: 19px; font-variant-numeric: tabular-nums; letter-spacing: -0.015em; }
+
+  .buy {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 38px; padding: 0 12px;
+    border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--foreground);
+    font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .buy:hover { border-color: var(--foreground); }
+  .buy--primary { border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+  .buy--primary:hover { background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); border-color: transparent; }
+
+  .fine { margin-top: 16px; font-family: var(--font-mono); font-size: 11px; color: var(--muted-foreground); }
+
+  @media (max-width: 899px) {
+    .cols { display: none; }
+    .row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "credits price" "rail rail" "rate buy"; gap: 10px 12px; min-height: 0; padding: 16px; }
+    .row__credits { grid-area: credits; flex-wrap: wrap; }
+    .row__price { grid-area: price; font-size: 17px; }
+    .rail { grid-area: rail; margin: 2px 0 4px; }
+    .row__rate { grid-area: rate; text-align: left; align-self: center; }
+    .buy { grid-area: buy; }
+    .n { font-size: 26px; }
+  }
+</style>
+<section aria-labelledby="credits-heading" class="section" data-kid="1">
+<div class="wrap" data-kid="1-1">
+<div class="head" data-kid="1-1-1">
+<h2 data-kid="1-1-1-1" id="credits-heading">Credits</h2>
+<p data-kid="1-1-1-2">One-time purchase. No subscription.</p>
+</div>
+<div class="ledger" data-kid="1-1-2">
+<div aria-hidden="true" class="cols" data-kid="1-1-2-1">
+<span data-kid="1-1-2-1-1">Credits</span><span data-kid="1-1-2-1-2"></span><span data-kid="1-1-2-1-3">Per credit</span><span data-kid="1-1-2-1-4">Price</span><span data-kid="1-1-2-1-5"></span>
+</div>
+<ol data-kid="1-1-2-2">
+<li class="row row--best" data-kid="1-1-2-2-1">
+<div class="row__credits" data-kid="1-1-2-2-1-1"><span class="n" data-kid="1-1-2-2-1-1-1">120</span><span class="row__tag" data-kid="1-1-2-2-1-1-2">Best rate</span></div>
+<div aria-hidden="true" class="rail" data-kid="1-1-2-2-1-2"><i data-kid="1-1-2-2-1-2-1" style="--w:1"></i></div>
+<p class="row__rate" data-kid="1-1-2-2-1-3">NZ$0.27</p>
+<p class="row__price" data-kid="1-1-2-2-1-4">NZ$32</p>
+<a class="buy" data-kid="1-1-2-2-1-5" href="/pantry">Buy 120 Credits</a>
+</li>
+<li class="row" data-kid="1-1-2-2-2">
+<div class="row__credits" data-kid="1-1-2-2-2-1"><span class="n" data-kid="1-1-2-2-2-1-1">50</span></div>
+<div aria-hidden="true" class="rail" data-kid="1-1-2-2-2-2"><i data-kid="1-1-2-2-2-2-1" style="--w:0.417"></i></div>
+<p class="row__rate" data-kid="1-1-2-2-2-3">NZ$0.32</p>
+<p class="row__price" data-kid="1-1-2-2-2-4">NZ$16</p>
+<a class="buy" data-kid="1-1-2-2-2-5" href="/pantry">Buy 50 Credits</a>
+</li>
+<li class="row" data-kid="1-1-2-2-3">
+<div class="row__credits" data-kid="1-1-2-2-3-1"><span class="n" data-kid="1-1-2-2-3-1-1">20</span></div>
+<div aria-hidden="true" class="rail" data-kid="1-1-2-2-3-2"><i data-kid="1-1-2-2-3-2-1" style="--w:0.167"></i></div>
+<p class="row__rate" data-kid="1-1-2-2-3-3">NZ$0.40</p>
+<p class="row__price" data-kid="1-1-2-2-3-4">NZ$8</p>
+<a class="buy" data-kid="1-1-2-2-3-5" href="/pantry">Buy 20 Credits</a>
+</li>
+<li class="row row--starter" data-kid="1-1-2-2-4">
+<div class="row__credits" data-kid="1-1-2-2-4-1"><span class="n" data-kid="1-1-2-2-4-1-1">10</span><span class="row__note" data-kid="1-1-2-2-4-1-2">Starter pack, once only</span></div>
+<div aria-hidden="true" class="rail" data-kid="1-1-2-2-4-2"><i data-kid="1-1-2-2-4-2-1" style="--w:0.083"></i></div>
+<p class="row__rate" data-kid="1-1-2-2-4-3">NZ$0.40</p>
+<p class="row__price" data-kid="1-1-2-2-4-4">NZ$4</p>
+<a class="buy buy--primary" data-kid="1-1-2-2-4-5" href="/pantry">Buy Starter pack</a>
+</li>
+</ol>
+</div>
+<p class="fine" data-kid="1-1-3">1 Credit pays for 1 Generate. Prices in NZD.</p>
+</div>
+</section>
+</div>
+</body></html>

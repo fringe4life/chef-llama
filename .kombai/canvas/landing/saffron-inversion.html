@@ -220,8 +220,9 @@
   .specimen__body { padding: var(--space-5); }
   @media (width >= 768px) { .specimen__body { padding: var(--space-6); } }
   .specimen__meta { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); }
-  .tag { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: 400; color: var(--primary); }
-  .tag__dot { inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--primary); }
+  /* 12 px saffron does not hold on the card, so the tag takes the accent ink mix */
+  .tag { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: 400; color: color-mix(in oklab, var(--accent) 62%, var(--foreground)); }
+  .tag__dot { inline-size: 5px; block-size: 5px; border-radius: 50%; background: color-mix(in oklab, var(--accent) 62%, var(--foreground)); }
   .specimen__title { margin-top: var(--space-2); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
   @media (width >= 768px) { .specimen__title { font-size: var(--text-2xl); } }
 
@@ -544,6 +545,24 @@
    reload restores it before the radios exist. These two rules are that mirror. */
 html:has(> body[data-colorscheme="light"]) { color-scheme: light; }
 html:has(> body[data-colorscheme="dark"]) { color-scheme: dark; }
+
+  /* the hero launches a cook: a button under the note, and the card carries its own foot bar */
+  .hero__aside { display: grid; gap: var(--space-5); justify-items: end; }
+  .launch { display: grid; gap: var(--space-2); justify-items: end; }
+  .launch__btn { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 52px; padding-inline: var(--space-6); border: var(--border-width-thin) solid var(--primary); border-radius: var(--radius); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-base); font-weight: 700; line-height: var(--leading-tight); letter-spacing: 0.01em; text-decoration: none; white-space: nowrap; transition: background 150ms linear; }
+  .launch__btn:hover { background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); }
+  .launch__btn:active { transform: scale(0.98); }
+  .launch__quiet { font-size: var(--text-xs); color: var(--muted-foreground); }
+  @media (width < 768px) { .hero__aside, .launch { justify-items: start; } .launch__btn { min-block-size: 48px; } }
+
+  /* the card shows two of four steps and fades out; the foot bar starts the cook */
+  .steps-clip { margin-top: var(--space-4); max-block-size: 76px; overflow: hidden; mask-image: linear-gradient(to bottom, #000 56%, transparent 100%); }
+  .steps-clip .steps { margin-top: 0; }
+  .specimen__foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--space-5); border-block-start: var(--border-width-thin) solid var(--border); background: var(--card); }
+  .foot__cta { display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 40px; padding-inline: var(--space-4); border-radius: var(--radius-sm); background: var(--primary); color: var(--primary-foreground); font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-tight); text-decoration: none; white-space: nowrap; }
+  .foot__cta:hover { background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); }
+  .foot__link { color: var(--foreground); font-size: var(--text-sm); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .foot__link:hover { text-decoration-thickness: 2px; }
 </style>
 </head>
 <body>
@@ -624,7 +643,13 @@ html:has(> body[data-colorscheme="dark"]) { color-scheme: dark; }
 <div class="wrap hero__inner">
 <div class="hero__grid">
 <h1 class="hero__title" id="site-hero"><span class="ln">You’ve got the Pantry.</span> <span class="ln">Chef Llama’s got the Recipe.</span></h1>
+<div class="hero__aside">
 <p class="hero__note"><span class="ln">Your Diet and allergies are hard limits.</span> <span class="ln">You cook it, save it, and find similar dishes from the same Pantry.</span></p>
+<div class="launch">
+<a class="launch__btn" href="/pantry">Start cooking free<svg aria-hidden="true" height="14" viewBox="0 0 14 14" width="14"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"></path></svg></a>
+<p class="launch__quiet">No sign-up needed</p>
+</div>
+</div>
 </div>
 <article aria-labelledby="specimen-title" class="specimen">
 <div class="specimen__pantry">
@@ -663,12 +688,18 @@ html:has(> body[data-colorscheme="dark"]) { color-scheme: dark; }
 <p><span class="swap__from">chicken</span><span aria-hidden="true" class="swap__arrow">→</span><span class="swap__to">firm tofu</span></p>
 </div>
 </div>
+<div class="steps-clip">
 <ol class="steps">
 <li class="step"><span aria-hidden="true" class="step__n">1</span><span>Heat the oil in a wide pan until it shimmers.</span></li>
 <li class="step"><span aria-hidden="true" class="step__n">2</span><span>Fry the tofu in a single layer until the edges crisp, then push it to one side.</span></li>
 <li class="step"><span aria-hidden="true" class="step__n">3</span><span>Add the rice, break it up, and press it flat for a minute.</span></li>
 <li class="step"><span aria-hidden="true" class="step__n">4</span><span>Splash in the soy sauce, toss hard, and serve from the pan.</span></li>
 </ol>
+</div>
+</div>
+<div class="specimen__foot">
+<a class="foot__cta" href="/pantry">Cook with your pantry<svg aria-hidden="true" height="12" viewBox="0 0 12 12" width="12"><path d="M1 6h9M7 3l3 3-3 3" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></svg></a>
+<a class="foot__link" href="/pantry?i=firm+tofu,day-old+rice,soy+sauce">Try these 3</a>
 </div>
 </article>
 </div>

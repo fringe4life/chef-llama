@@ -110,6 +110,7 @@ Topic files under `docs/` are the source of truth; issue/PR comments are context
 - `2026-11-16` — Logging — [docs/ops.md#logging](./ops.md#logging)
 - `2026-11-16` — Agent skills — [docs/ops.md#agent-skills](./ops.md#agent-skills)
 - `2026-11-16` — Stripe — [docs/payments.md#stripe](./payments.md#stripe)
+- `2026-12-13` — Credit packs on the page: the gauge rail — [docs/payments.md#credit-packs-on-the-page](./payments.md#credit-packs-on-the-page)
 - `2026-11-16` — Credits and free cooks — [docs/payments.md#credits-and-free-cooks](./payments.md#credits-and-free-cooks)
 - `2026-11-16` — Topup — [docs/payments.md#topup](./payments.md#topup)
 - `2026-11-16` — Free-cook status — [docs/payments.md#free-cook-status](./payments.md#free-cook-status)
