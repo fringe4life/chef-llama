@@ -188,6 +188,7 @@ Topic files under `docs/` are the source of truth; issue/PR comments are context
 - `2026-12-13` — Reduced motion snaps opacity — [docs/theme.md#motion](./theme.md#motion)
 - `2026-11-16` — Browser floor — [docs/theme.md#browser-floor](./theme.md#browser-floor)
 - `2026-11-16` — Native overlays — [docs/theme.md#native-overlays](./theme.md#native-overlays)
+- `2026-12-13` — CSS cascade layers and unlayered reduced-motion reset — [docs/theme.md#reset-and-cascade-layers](./theme.md#reset-and-cascade-layers)
 - `2026-11-17` — StyleX dev runtime — [docs/theme.md#stylex-dev-runtime](./theme.md#stylex-dev-runtime)
 - `2026-11-17` — Named grid areas — [docs/theme.md#named-grid-areas](./theme.md#named-grid-areas)
 - `2026-11-17` — Icons — [docs/theme.md#icons](./theme.md#icons)
