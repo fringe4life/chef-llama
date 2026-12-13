@@ -88,7 +88,7 @@
 
 ### Valibot, Drizzle, Svelte extras
 - `eslint-plugin-valibot` **recommended** at `error`.
-- `chef/no-brand-cast` (`error`, **restricted**, landing with the app scaffold): flags `x as T` and `<T>x` asserting `RecipeId`, `UserId`, `DietId`, or `RecipeSlug`, including `as unknown as`, unions, arrays, and `.svelte` `<script lang="ts">`. RuleTester cases per [tests.md](./tests.md#lint-tests). Brands enter only through a schema; see [data.md](./data.md#brands-enter-by-a-guard).
+- `chef/no-brand-cast` (`error`, **restricted**, landing with the app scaffold): flags `x as T` and `<T>x` asserting `RecipeId`, `UserId`, `DietId`, or `RecipeSlug` (including aliases of those names), plus `as unknown as`, unions, arrays, and `.svelte` `<script lang="ts">`. RuleTester cases per [tests.md](./tests.md#lint-tests), including `type Id = RecipeId; x as Id`. Brands enter only through a schema; see [data.md](./data.md#brands-enter-by-a-guard).
 - `eslint-plugin-drizzle` `enforce-delete-with-where` + `enforce-update-with-where` at `error` with `drizzleObjectName`.
 - Svelte extras:
   - `svelte/block-lang` (`script: ['ts']`)

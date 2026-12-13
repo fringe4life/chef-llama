@@ -50,7 +50,8 @@ Kombai loads this file automatically as a Project Rule. Use these short summarie
   entity IDs cannot be swapped) and `RecipeSlug`. Schemas live in `#lib/schemas/*`.
 - A brand enters a value only through its schema (matcher, `parse`, `safeParse`, `is`). No cast
   to a brand. Mints parse their own output. Serialization erases a brand; parse again on receive.
-- Enforcement: `chef/no-brand-cast`. Decisions live in `docs/data.md` (Brands enter by a guard).
+- Planned enforcement: `chef/no-brand-cast` (lands with the app scaffold). Until then, treat
+  `as RecipeId` / `<UserId>` as a review miss. Decisions live in `docs/data.md`.
 
 ### design-briefs (summary)
 - When Coinnich asks to pull or work on design critiques or briefs, call Kody `execute`
