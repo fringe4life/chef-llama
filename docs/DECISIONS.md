@@ -52,6 +52,7 @@ Topic files under `docs/` are the source of truth; issue/PR comments are context
 - `2026-11-16` — Relation to the other layers — [docs/cursor-hooks.md#relation-to-the-other-layers](./cursor-hooks.md#relation-to-the-other-layers)
 - `2026-11-15` — IDs (accepted 15 Nov 2026) — [docs/data.md#ids-accepted-15-nov-2026](./data.md#ids-accepted-15-nov-2026)
 - `2026-11-16` — Recipe slugs — [docs/data.md#recipe-slugs](./data.md#recipe-slugs)
+- `2026-12-13` — Brands enter by a guard (entity IDs `RecipeId` / `UserId` / `DietId`, plus `RecipeSlug`) — [docs/data.md#brands-enter-by-a-guard](./data.md#brands-enter-by-a-guard)
 - `2026-11-16` — Query layer and validation — [docs/data.md#query-layer-and-validation](./data.md#query-layer-and-validation)
 - `2026-11-16` — Databases and region — [docs/data.md#databases-and-region](./data.md#databases-and-region)
 - `2026-11-16` — Durable Objects — [docs/data.md#durable-objects](./data.md#durable-objects)

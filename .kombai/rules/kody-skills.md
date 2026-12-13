@@ -2,7 +2,7 @@
 
 Some agent skills for this repo are stored in private Kody packages, not in this repo.
 All `@fringe4life` packages stay private. Never publish them to the Kody community.
-Repo-specific skills `feature` and `coordination` live in the private `@fringe4life/chef-llama` Kody package.
+Repo-specific skills `feature`, `coordination`, and `brands` live in the private `@fringe4life/chef-llama` Kody package.
 `design-briefs` uses the private general code package `@fringe4life/design-briefs` (repo-agnostic, scoped by `repo: "chef-llama"`).
 
 ## Cursor agents (Kody connector available)
@@ -13,6 +13,8 @@ Load a skill with the Kody `search` tool, passing the exact entity:
   `search({ entity: "package:@fringe4life/chef-llama#skills/feature/SKILL.md" })`
 - `coordination`: who does what, commit identity, PR flow, and decisions living in docs/.
   `search({ entity: "package:@fringe4life/chef-llama#skills/coordination/SKILL.md" })`
+- `brands`: Valibot brands (`RecipeId`, `UserId`, `DietId`, `RecipeSlug`) enter only through a schema; no casts. Planned `chef/no-brand-cast` lands with the scaffold.
+  `search({ entity: "package:@fringe4life/chef-llama#skills/brands/SKILL.md" })`
 - `design-briefs`: pull and update open Chef Llama design critiques from `@fringe4life/design-briefs`.
   `search({ entity: "package:@fringe4life/chef-llama#skills/design-briefs/SKILL.md" })`
 - `see-pr-through`: driving a PR through CI and reviews (never merges unless Coinnich asked).
@@ -42,6 +44,14 @@ Kombai loads this file automatically as a Project Rule. Use these short summarie
   or email without Coinnich's own-words yes. No force-push or rebase.
 - Decisions: they live in the `docs/` topic files and are indexed in `docs/DECISIONS.md`;
   comments are context only.
+
+### brands (summary)
+- Four Valibot brands: `RecipeId`, `UserId`, `DietId` (lowercase Crockford ULID, distinct tags so
+  entity IDs cannot be swapped) and `RecipeSlug`. Schemas live in `#lib/schemas/*`.
+- A brand enters a value only through its schema (matcher, `parse`, `safeParse`, `is`). No cast
+  to a brand. Mints parse their own output. Serialization erases a brand; parse again on receive.
+- Planned enforcement: `chef/no-brand-cast` (lands with the app scaffold). Until then, treat
+  `as RecipeId` / `<UserId>` as a review miss. Decisions live in `docs/data.md`.
 
 ### design-briefs (summary)
 - When Coinnich asks to pull or work on design critiques or briefs, call Kody `execute`
