@@ -13,7 +13,7 @@ Load a skill with the Kody `search` tool, passing the exact entity:
   `search({ entity: "package:@fringe4life/chef-llama#skills/feature/SKILL.md" })`
 - `coordination`: who does what, commit identity, PR flow, and decisions living in docs/.
   `search({ entity: "package:@fringe4life/chef-llama#skills/coordination/SKILL.md" })`
-- `brands`: Valibot brands (`RecipeId`, `UserId`, `DietId`, `RecipeSlug`) enter only through a schema; no casts.
+- `brands`: Valibot brands (`RecipeId`, `UserId`, `DietId`, `RecipeSlug`) enter only through a schema; no casts. Planned `chef/no-brand-cast` lands with the scaffold.
   `search({ entity: "package:@fringe4life/chef-llama#skills/brands/SKILL.md" })`
 - `design-briefs`: pull and update open Chef Llama design critiques from `@fringe4life/design-briefs`.
   `search({ entity: "package:@fringe4life/chef-llama#skills/design-briefs/SKILL.md" })`
