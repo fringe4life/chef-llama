@@ -3,6 +3,7 @@
 Some agent skills for this repo are stored in private Kody packages, not in this repo.
 All `@fringe4life` packages stay private. Never publish them to the Kody community.
 Repo-specific skills `feature` and `coordination` live in the private `@fringe4life/chef-llama` Kody package.
+`design-briefs` uses the private general code package `@fringe4life/design-briefs` (repo-agnostic, scoped by `repo: "chef-llama"`).
 
 ## Cursor agents (Kody connector available)
 
@@ -12,6 +13,8 @@ Load a skill with the Kody `search` tool, passing the exact entity:
   `search({ entity: "package:@fringe4life/chef-llama#skills/feature/SKILL.md" })`
 - `coordination`: who does what, commit identity, PR flow, and decisions living in docs/.
   `search({ entity: "package:@fringe4life/chef-llama#skills/coordination/SKILL.md" })`
+- `design-briefs`: pull and update open Chef Llama design critiques from `@fringe4life/design-briefs`.
+  `search({ entity: "package:@fringe4life/chef-llama#skills/design-briefs/SKILL.md" })`
 - `see-pr-through`: driving a PR through CI and reviews (never merges unless Coinnich asked).
   `search({ entity: "package:see-pr-through#skills/see-pr-through/SKILL.md" })`
 
@@ -39,6 +42,14 @@ Kombai loads this file automatically as a Project Rule. Use these short summarie
   or email without Coinnich's own-words yes. No force-push or rebase.
 - Decisions: they live in the `docs/` topic files and are indexed in `docs/DECISIONS.md`;
   comments are context only.
+
+### design-briefs (summary)
+- When Coinnich asks to pull or work on design critiques or briefs, call Kody `execute`
+  importing from `@fringe4life/design-briefs`. Scope every call with `repo: "chef-llama"`.
+- `list({ repo: "chef-llama", status: "open" })` shows queued critiques; `get({ id })`
+  returns full details (screens, ranked fixes, docRefs).
+- `updateStatus({ id, status: "in-progress" })` when starting a brief.
+  `updateStatus({ id, status: "done", canvasPath, note })` when finished, or `"dismissed"` if dropped.
 
 ### see-pr-through (summary)
 - Watches a PR through inbound GitHub webhooks. Never poll GitHub, never post PR comments.
