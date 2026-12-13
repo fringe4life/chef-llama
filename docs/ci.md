@@ -9,10 +9,15 @@
 Authoritative merge blockers on `main`. [`CONTRIBUTING.md`](../CONTRIBUTING.md)
 links here; do not list a different set there.
 
-- `chef-llama-checks/identity` — author, committer, and the one Co-authored-by trailer
-- `chef-llama-checks/docs` — the same rules as `bun run check:agents` on the PR revision
+- `checks/identity` — author, committer, and the one Co-authored-by trailer
+- `checks/docs` — 30/40/120 line caps, `docs/*.md` path existence, `## Decided` index
 - `SonarCloud Code Analysis`
 - `SonarCloud`
+
+Statuses come from `@fringe4life/chef-llama` (`./checks`; `./coordinator` wakes
+on them). `checks/docs` does not run the extra local `bun run check:agents`
+rules: markdown links/anchors in `AGENTS.md`, `CONTRIBUTING.md`, and
+`docs/DECISIONS.md`.
 
 Qodo is advisory ([`REVIEW.md`](../REVIEW.md)); it is not a required check.
 Planned Actions jobs below (ESLint, tests, deploy, …) are the intended CI gate

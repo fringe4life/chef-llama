@@ -4,7 +4,7 @@ Guidance for Qodo's review agents only. Coding agents read `AGENTS.md` and
 `CONTRIBUTING.md`.
 
 This repo is working toward a ~90% autonomous agent merge rate. Deterministic
-checks (`chef-llama-checks/identity`, `chef-llama-checks/docs`, SonarCloud) and
+checks (`checks/identity`, `checks/docs`, SonarCloud) and
 Kody-stored skills own identity, docs, and host-specific workflow. Qodo has no
 Kody MCP, so do not invent those instructions from this file.
 
@@ -20,7 +20,7 @@ Do not raise findings about:
 - documented `Open` WIP UX items in those topic files, unless the diff brings
   that same kind of new angle;
 - commit identity, author/committer, or Co-authored-by trailers —
-  `chef-llama-checks/identity` owns those checks.
+  `checks/identity` owns those checks.
 
 ## In scope
 

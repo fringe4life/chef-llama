@@ -8,3 +8,8 @@ enable_review_md = true
 
 [ignore]
 glob = [".kombai/canvas/archive/**"]
+
+# Title/label skip. Overriding ignore_pr_title replaces the default `^\[Auto\]`.
+[config]
+ignore_pr_title = ["^docs(\\(.*\\))?:", "^\\[Auto\\]"]
+ignore_pr_labels = ["docs-only", "skip-qodo"]

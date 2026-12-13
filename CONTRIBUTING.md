@@ -13,8 +13,9 @@ Use bun. Pin exact dependency versions in `package.json` (no `^`, `~`, or `*`).
 
 `bun install` runs `prepare` (`husky`). Scripts live in [`package.json`](./package.json):
 
-- `bun run check:agents` — `AGENTS.md` line cap, docs topic index, local markdown
-  links in `AGENTS.md` and this file (`scripts/check-agents-md.mjs`)
+- `bun run check:agents` — 30/40/120 line caps, `docs/*.md` paths, `## Decided`
+  index, plus local markdown links/anchors in `AGENTS.md`, this file, and
+  [`docs/DECISIONS.md`](./docs/DECISIONS.md) (`scripts/check-agents-md.mjs`)
 - `bun run test` — Vitest (`vitest run --exclude 'spikes/**'`). Never bare `bun test`.
 - `bun run ingredients:generate` / `bun run ingredients:validate` — NZ pantry seed
 
@@ -31,12 +32,15 @@ Do not skip Git hooks (`--no-verify`, `HUSKY=0`); fix the lint error.
 ### CI gates
 
 Required checks on a PR are listed in [docs/ci.md](./docs/ci.md#required-checks-today)
-(`@fringe4life/chef-llama-checks` and SonarCloud; do not edit the checks repo
-from this one):
+(`@fringe4life/chef-llama` `./checks` / `./coordinator`, plus SonarCloud; do not
+edit that Kody package from this repo):
 
-- `chef-llama-checks/identity` — author, committer, and the one Co-authored-by trailer
-- `chef-llama-checks/docs` — the same docs gate as `bun run check:agents`
+- `checks/identity` — author, committer, and the one Co-authored-by trailer
+- `checks/docs` — 30/40/120 line caps, `docs/*.md` path existence, `## Decided` index
 - `SonarCloud Code Analysis` and `SonarCloud`
+
+`checks/docs` is a subset of local `bun run check:agents`, which also checks
+markdown links/anchors in `AGENTS.md`, this file, and `docs/DECISIONS.md`.
 
 Qodo is advisory ([`REVIEW.md`](./REVIEW.md); optional [`.pr_agent.toml`](./.pr_agent.toml)).
 
