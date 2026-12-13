@@ -61,6 +61,7 @@ Topic files under `docs/` are the source of truth; issue/PR comments are context
 - `2026-11-16` — Write path (v1) — [docs/data.md#write-path-v1](./data.md#write-path-v1)
 - `2026-11-16` — KV, Queues, Vectorize — [docs/data.md#kv-queues-vectorize](./data.md#kv-queues-vectorize)
 - `2026-11-16` — Runtime and IaC — [docs/data.md#runtime-and-iac](./data.md#runtime-and-iac)
+- `2026-12-13` — Ownership is uncapped; a cook ranks three methods — [docs/design.md#selection-controls](./design.md#selection-controls)
 - `2026-11-16` — There is no GitHub Actions “architecture cron” on `main` today — [docs/factory.md#decided](./factory.md#decided)
 - `2026-11-16` — Three scheduled Automations — [docs/factory.md#decided](./factory.md#decided)
 - `2026-11-16` — No slop cron — [docs/factory.md#decided](./factory.md#decided)

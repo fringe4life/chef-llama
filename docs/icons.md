@@ -11,7 +11,7 @@
 - The drawing grammar is the one the Saffron boards already use (Saffron 2–5): an outlined vessel with solid dark handles, saffron for what is being cooked, green for raw garnish, and steam that starts when a surface is hovered or focused.
 
 ### The eight cooking methods
-- The `method` enum is `fry-pan`, `saucepan`, `oven`, `air-fryer`, `slow-cooker`, `pressure-cooker`, `grill`, `no-cook`. `devices` is an optional array of these with a maximum of three, in order.
+- The `method` enum is `fry-pan`, `saucepan`, `oven`, `air-fryer`, `slow-cooker`, `pressure-cooker`, `grill`, `no-cook`. Ownership is every method the Cook has, with no cap, recorded at onboarding. For a cook, `devices` is an optional array of three ranked choices from that set, in order — a separate list from ownership.
 - One glyph per method, and one only. Labels are **Fry pan** (not skillet — that is not the NZ word), **Saucepan**, **Oven**, **Air fryer**, **Slow cooker**, **Pressure cooker**, **Grill**, **No cook**.
 - The control shows them in enum order, which is also the physical order of a kitchen: hob (`fry-pan`, `saucepan`), oven, appliance (`air-fryer`, `slow-cooker`, `pressure-cooker`), fire (`grill`), none (`no-cook`). Fry pan and saucepan are adjacent at the head of the hob group so the pair is compared where it is most likely to be confused.
 - Every glyph is drawn on a 24-unit grid with a 1.9-unit outline at 24 px, and is built from the same five parts.
@@ -85,8 +85,8 @@
 - **The rank is array order.** 1 is the primary method, 2 and 3 are fallbacks; removing one closes the gap, so the numbers always run 1..n. The boards number the tiles from the checked inputs in DOM order, which is correct only while the array order equals it; the app renders the index of its own array, because a Cook may pick in any order.
 
 ### Where they are used
-- `/pantry`, the devices field: all eight, 40 px marks in 92 px tiles, states on. Selection is capped at three and the first is the primary method. The tile, its wash and its pocket are one control shared with the Diet requirements bank ([design.md § Selection controls](./design.md#selection-controls)).
-- Onboarding's Devices step, and any field that asks what the Cook has: the same eight tiles, but the pocket holds a **tick** and there is no cap. The numeral and the three-method cap belong to the field that picks a method, never to the one that records ownership. Board: `onboarding.canvas#var_devices`.
+- `/pantry`, the devices field for **this cook**: all eight, 40 px marks in 92 px tiles, states on. Selection is three ranked choices and the first is the primary method. The tile, its wash and its pocket are one control shared with the Diet requirements bank ([design.md § Selection controls](./design.md#selection-controls)).
+- Onboarding's Devices step, and any field that asks what the Cook has: the same eight tiles, but the pocket holds a **tick** and there is no cap. Owned devices are that uncapped list; the numeral and the three-method cap belong only to the field that ranks methods for a cook. Board: `onboarding.canvas#var_devices`.
 - Recipe page and recipe card: the single chosen method as an inline mark, 16 or 20 px, no states. See the Open item below for which size.
 
 ## Open
