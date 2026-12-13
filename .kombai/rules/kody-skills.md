@@ -2,15 +2,16 @@
 
 Some agent skills for this repo are stored in private Kody packages, not in this repo.
 All `@fringe4life` packages stay private. Never publish them to the Kody community.
+Repo-specific skills `feature` and `coordination` live in the private `@fringe4life/chef-llama` Kody package.
 
 ## Cursor agents (Kody connector available)
 
 Load a skill with the Kody `search` tool, passing the exact entity:
 
-- `chef-llama-feature`: any feature, or code under `src/features`.
-  `search({ entity: "package:chef-llama-feature#skills/chef-llama-feature/SKILL.md" })`
-- `chef-llama-coordination`: who does what, commit identity, PR flow, and decisions living in docs/.
-  `search({ entity: "package:chef-llama-coordination#skills/chef-llama-coordination/SKILL.md" })`
+- `feature`: any feature, or code under `src/features`.
+  `search({ entity: "package:@fringe4life/chef-llama#skills/feature/SKILL.md" })`
+- `coordination`: who does what, commit identity, PR flow, and decisions living in docs/.
+  `search({ entity: "package:@fringe4life/chef-llama#skills/coordination/SKILL.md" })`
 - `see-pr-through`: driving a PR through CI and reviews (never merges unless Coinnich asked).
   `search({ entity: "package:see-pr-through#skills/see-pr-through/SKILL.md" })`
 
@@ -18,7 +19,7 @@ Load a skill with the Kody `search` tool, passing the exact entity:
 
 Kombai loads this file automatically as a Project Rule. Use these short summaries instead.
 
-### chef-llama-feature (summary)
+### feature (summary)
 - Feature code lives in `src/features/<kebab-name>/`. Sibling features never import each other;
   shared code goes in `src/shared/` or `src/lib/`. No empty folders, no v2 placeholders.
 - Valibot schemas live in `src/lib/schemas/*` (`#lib/schemas/*`). `#lib/server/*` is server-only.
@@ -27,7 +28,7 @@ Kombai loads this file automatically as a Project Rule. Use these short summarie
 - Workers Cache is on; the default is `private, no-store`. Cache only through `publicCache(...)`.
 - Use bun and exact dependency versions. Decisions live in the `docs/` topic files, written inline.
 
-### chef-llama-coordination (summary)
+### coordination (summary)
 - Routing: UI goes to Critiquito, code to Engineering Lead, preview QA to QA Tester, and
   updates go through the Chef Llama Project Coordinator.
 - Identity: noreply author and committer, one Co-authored-by trailer, never a personal email.
