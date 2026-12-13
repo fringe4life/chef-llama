@@ -6,5 +6,5 @@ push_commands = ["/agentic_review"]
 [review_agent]
 enable_review_md = true
 
-[config]
-ignore_glob = [".kombai/canvas/archive/**"]
+[ignore]
+glob = [".kombai/canvas/archive/**"]

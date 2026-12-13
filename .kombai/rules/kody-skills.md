@@ -24,4 +24,5 @@ Setup, identity, and git/PR ops: [`CONTRIBUTING.md`](../../CONTRIBUTING.md).
 Use `@fringe4life/github` where it is available.
 
 **Pre-flight:** always branch fresh from `main`. Never `git merge main` into an
-already-merged branch.
+already-merged branch. Merge only a SHA that passed required checks; if HEAD
+moved, wait for a new green run.

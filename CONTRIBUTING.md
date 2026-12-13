@@ -4,7 +4,8 @@ Setup, commands and gates. The [README](./README.md) is the front door and
 [AGENTS.md](./AGENTS.md) routes every other topic; this file keeps only what a
 config or a `docs/` topic file does not already say.
 
-Nothing merges, is paid for, or is emailed without Coinnich's explicit yes.
+Paid-for and emailed work still need Coinnich's yes. Merge is gated auto-merge
+(see [PR workflow](#pr-workflow)).
 
 ## Setup and commands
 
@@ -24,17 +25,20 @@ Do not skip Git hooks (`--no-verify`, `HUSKY=0`); fix the lint error.
 [`.husky/pre-commit`](./.husky/pre-commit) runs `lint-staged`, then
 `bun scripts/check-agents-md.mjs --staged`, then `bun run test`.
 `lint-staged` also runs the staged agents check when `AGENTS.md`, this file, or
-`docs/**/*.md` is staged. Detail and the intended full hook set: [docs/lint.md](./docs/lint.md#pre-commit-husky-lint-staged).
+`docs/**/*.md` is staged. Detail and the intended full hook set:
+[docs/lint.md](./docs/lint.md#pre-commit-husky--lint-staged).
 
 ### CI gates
 
-Required checks on a PR (lives in `@fringe4life/chef-llama-checks`; do not edit
-that repo from this one):
+Required checks on a PR are listed in [docs/ci.md](./docs/ci.md#required-checks-today)
+(`@fringe4life/chef-llama-checks` and SonarCloud; do not edit the checks repo
+from this one):
 
 - `chef-llama-checks/identity` — author, committer, and the one Co-authored-by trailer
 - `chef-llama-checks/docs` — the same docs gate as `bun run check:agents`
-- SonarCloud Code Analysis and SonarCloud (GHAS)
-- Qodo review (`[REVIEW.md](./REVIEW.md)`; optional [`.pr_agent.toml`](./.pr_agent.toml))
+- `SonarCloud Code Analysis` and `SonarCloud`
+
+Qodo is advisory ([`REVIEW.md`](./REVIEW.md); optional [`.pr_agent.toml`](./.pr_agent.toml)).
 
 ## Commit identity and trailers
 
@@ -65,7 +69,12 @@ git config user.email "9681404+fringe4life@users.noreply.github.com"
   `@fringe4life/team-queue`.
 - **Kombai pre-flight:** never `git merge main` into an already-merged branch;
   always branch fresh from `main`.
-- Never merge without Coinnich's explicit yes.
+- Merge is gated auto-merge once required checks pass (see
+  [docs/ci.md](./docs/ci.md#required-checks-today)). Escalate with
+  `needs-ruling` or `needs-clarity` when a human call is needed (same triage
+  labels as 3dmodels). Paid-for and emailed work still need Coinnich's yes.
+- Merge only a SHA that has passing required checks. If HEAD moved after the
+  last green run, wait for a new one (GitHub auto-merge does this).
 
 Decisions live only in `docs/` topic files (Decided / Open), indexed in
 [`docs/DECISIONS.md`](./docs/DECISIONS.md). There are no ADRs. GitHub issues are

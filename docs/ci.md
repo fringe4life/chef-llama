@@ -4,6 +4,22 @@
 
 ## Decided
 
+### Required checks (today)
+
+Authoritative merge blockers on `main`. [`CONTRIBUTING.md`](../CONTRIBUTING.md)
+links here; do not list a different set there.
+
+- `chef-llama-checks/identity` — author, committer, and the one Co-authored-by trailer
+- `chef-llama-checks/docs` — the same rules as `bun run check:agents` on the PR revision
+- `SonarCloud Code Analysis`
+- `SonarCloud`
+
+Qodo is advisory ([`REVIEW.md`](../REVIEW.md)); it is not a required check.
+Planned Actions jobs below (ESLint, tests, deploy, …) are the intended CI gate
+once they exist; they are not merge blockers yet. PRs that pass the required
+checks can auto-merge. Escalate with `needs-ruling` or `needs-clarity` when a
+human call is needed.
+
 ### Jobs and secrets
 
 | Job | Secrets |
@@ -47,7 +63,7 @@
 ### Hooks
 - Git hooks: husky + lint-staged. While the codebase is small, `pre-commit` runs lint-staged `eslint --fix --cache` on staged files, then `bun dedupe --check`, `bun run test` (Vitest; never bare `bun test`) and `svelte-check --tsgo` (`svelte-check` stays on pre-commit). `pre-push` runs the **same** `bun audit --audit-level=high` as CI (full audit, no `--prod`; justification in [lint.md](./lint.md#pre-commit-husky--lint-staged)). Thresholds can move unit tests later, not `svelte-check`. Hooks can be skipped, so they do not replace the jobs above.
 - Cursor agent hooks (`.cursor/hooks.json`): [cursor-hooks.md](./cursor-hooks.md).
-- Neither replaces CI: the jobs above are the required checks. CI still runs full ESLint, Fallow, `svelte-check --tsgo`, unit tests, Playwright on the preview, `bun audit --audit-level=high`, and `bun dedupe --check`.
+- Neither replaces CI. Today's merge blockers are the [required checks](#required-checks-today); the jobs in this file are the planned Actions gate (full ESLint, Fallow, `svelte-check --tsgo`, unit tests, Playwright on the preview, `bun audit --audit-level=high`, and `bun dedupe --check`).
 
 ### Workflows beyond the gate
 - `flag-hazardous-files.yml`: labels PRs touching `*.hazardous.*` and writes a sticky comment (see [lint.md](./lint.md)).
@@ -61,6 +77,5 @@
 - GitHub is for tasks only: decisions live in these topic files, and a task links to the section it implements.
 
 ## Open
-- Branch protection and required checks.
 - Sengi timing: from the first PR, or from when the repo goes private (GitHub-hosted runners are free while it is public). When private, the included Actions minutes are US$12 (Free) / US$18 (Pro) per billing account, shared across all private repos.
 - A CI check that fails on any range specifier in `package.json` (a few lines in `scripts/`), so the exact-version rule cannot drift.

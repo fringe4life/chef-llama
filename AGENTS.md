@@ -1,7 +1,7 @@
 # Agent rules — Chef Llama
 
-Nothing merges, is paid for, or is emailed without Coinnich's explicit yes.
-Setup, identity and PR flow: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+Paid-for and emailed work need Coinnich's yes. Merge is gated auto-merge;
+escalate via `needs-ruling` / `needs-clarity`. Setup: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Docs map
 
@@ -11,7 +11,7 @@ Setup, identity and PR flow: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 | Settled-decision index | [`docs/DECISIONS.md`](./docs/DECISIONS.md) | looking up a locked choice |
 | Qodo review | [`REVIEW.md`](./REVIEW.md) | reviewing a PR as Qodo |
 
-Topic files (Decided / Open; no ADRs; issues are short tasks, not decisions):
+Topic files (Decided / Open; no ADRs — ADR skills write inline in Decided):
 `docs/ads.md` `docs/ai.md` `docs/auth.md` `docs/caching.md` `docs/chart.md`
 `docs/ci.md` `docs/cursor-hooks.md` `docs/data.md` `docs/factory.md`
 `docs/folder-organisation.md` `docs/GLOSSARY.md` `docs/icons.md` `docs/lint.md`
