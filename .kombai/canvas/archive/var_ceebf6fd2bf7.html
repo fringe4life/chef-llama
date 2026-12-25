@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html><head>
+  <meta charset="utf-8">
+  <meta name="kombai-design-canvas" content="true">
+  
+  
+  
+  
+  
+  
+  <style>html, body { margin: 0; padding: 0; } #root { display: contents; }</style>
+</head><body>
+  <div id="root"><style>
+:root{
+  color-scheme: light dark;
+  --background: light-dark(oklch(0.958 0.024 95), oklch(0.185 0.018 70));
+  --foreground: light-dark(oklch(0.255 0.055 62), oklch(0.945 0.022 92));
+  --card: light-dark(oklch(0.985 0.014 95), oklch(0.235 0.020 70));
+  --secondary: light-dark(oklch(0.930 0.055 88), oklch(0.270 0.026 72));
+  --muted: light-dark(oklch(0.926 0.045 90), oklch(0.265 0.024 72));
+  --muted-foreground: light-dark(oklch(0.465 0.045 64), oklch(0.745 0.028 88));
+  --primary: light-dark(oklch(0.812 0.160 82), oklch(0.845 0.160 84));
+  --primary-foreground: light-dark(oklch(0.235 0.048 70), oklch(0.210 0.045 70));
+  --primary-text: light-dark(oklch(0.470 0.120 68), oklch(0.870 0.140 84));
+  --accent: light-dark(oklch(0.545 0.150 140), oklch(0.800 0.125 140));
+  --accent-text: color-mix(in oklab, var(--accent) 60%, var(--foreground));
+  --border: light-dark(oklch(0.885 0.032 82), oklch(0.330 0.022 72));
+  --input: light-dark(oklch(0.865 0.034 82), oklch(0.350 0.024 72));
+  --ring: light-dark(oklch(0.500 0.110 65), oklch(0.845 0.160 84));
+
+  --radius: 0.5rem;
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --border-width-thin: 1px;
+  --border-width-medium: 2px;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-sans: Seravek, "Gill Sans Nova", Ubuntu, Calibri, "Noto Sans", "DejaVu Sans", source-sans-pro, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+
+  --leading-solid: 1;
+  --leading-tight: 1.2;
+  --leading-ui: 1.45;
+  --leading-body: 1.55;
+  --tracking-tight: -0.01em;
+  --tracking-display: -0.02em;
+  --tracking-caps: 0.14em;
+
+  --spacing: 0.25rem;
+  --font-base: 1rem;
+  --text-2xs: calc(var(--font-base) * 0.625);
+  --text-xs: calc(var(--font-base) * 0.75);
+  --text-sm: calc(var(--font-base) * 0.875);
+  --text-base: calc(var(--font-base) * 1);
+  --text-lg: calc(var(--font-base) * 1.125);
+  --text-xl: calc(var(--font-base) * 1.5);
+  --space-1: calc(var(--spacing) * 1);
+  --space-2: calc(var(--spacing) * 2);
+  --space-3: calc(var(--spacing) * 3);
+  --space-4: calc(var(--spacing) * 4);
+  --space-5: calc(var(--spacing) * 5);
+  --space-6: calc(var(--spacing) * 6);
+  --space-7: calc(var(--spacing) * 7);
+  --space-8: calc(var(--spacing) * 8);
+  --space-10: calc(var(--spacing) * 10);
+  --space-12: calc(var(--spacing) * 12);
+  --space-16: calc(var(--spacing) * 16);
+  --page-measure: 72rem;
+  --space-page: var(--space-5);
+}
+@media (width >= 48rem){ :root{ --space-page: var(--space-8); } }
+
+*{ box-sizing: border-box; }
+body{ margin: 0; background: var(--secondary); color: var(--foreground); font-family: var(--font-sans); font-size: var(--text-sm); line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+h1,p,ol,ul,dl,dd,fieldset,legend,figure,figcaption{ margin: 0; }
+ul,ol{ padding: 0; list-style: none; }
+fieldset{ border: 0; padding: 0; min-inline-size: 0; }
+button{ font: inherit; color: inherit; }
+:is(a,button,input,label):focus-visible{ outline: var(--border-width-medium) solid var(--ring); outline-offset: 2px; }
+
+.frame{ inline-size: 100%; max-inline-size: calc(var(--page-measure) + var(--space-page) * 2); margin-inline: auto; padding-inline: var(--space-page); }
+.board{ display: grid; gap: var(--space-10); padding: var(--space-8) var(--space-8) var(--space-12); }
+.flow{ display: grid; gap: var(--space-2); }
+.label{ font-family: var(--font-mono); font-size: var(--text-2xs); line-height: var(--leading-ui); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.screen{ display: grid; overflow: hidden; background: var(--background); border: var(--border-width-thin) solid var(--border); border-radius: var(--radius-lg); container-type: inline-size; }
+
+.bar{ border-block-end: var(--border-width-thin) solid var(--border); }
+.bar .frame{ display: flex; align-items: center; justify-content: space-between; gap: var(--space-6); block-size: 60px; }
+.lockup{ display: flex; align-items: center; gap: var(--space-2); text-decoration: none; color: inherit; }
+.mk{ display: block; flex: none; }
+.mk-crown{ fill: var(--accent); }
+.mk-band{ fill: color-mix(in oklab, var(--accent) 76%, var(--foreground)); }
+.mk-head{ fill: var(--primary); }
+.mk-eye{ fill: var(--primary-foreground); }
+.wordmark{ font-family: var(--font-display); font-size: var(--text-lg); font-weight: 700; line-height: var(--leading-solid); letter-spacing: var(--tracking-tight); }
+.nav{ display: none; align-items: center; gap: var(--space-6); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+@media (width >= 48rem){ .nav{ display: flex; } }
+
+.steps{ border-block-end: var(--border-width-thin) solid var(--border); }
+.steps .frame{ display: flex; align-items: stretch; gap: var(--space-5); overflow-x: auto; }
+.step{ display: flex; align-items: center; gap: var(--space-2); block-size: 44px; padding-block-start: 2px; font-size: var(--text-xs); color: var(--muted-foreground); text-decoration: none; border-block-end: var(--border-width-medium) solid transparent; white-space: nowrap; }
+.step__n{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-2xs); }
+.step[aria-current="step"]{ color: var(--foreground); font-weight: 700; border-block-end-color: var(--primary); }
+.step--done{ color: var(--foreground); }
+.step--done .step__n{ color: var(--accent-text); }
+
+.page{ display: grid; gap: var(--space-5); padding-block: var(--space-3) var(--space-7); }
+.shelf{ position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-block-start: calc(var(--space-2) * -1); }
+.shelf__label{ position: relative; z-index: 4; display: inline-grid; gap: 2px; padding: var(--space-3) var(--space-5); background: var(--card); border-radius: 2px; transform: rotate(-1deg); box-shadow: 3px 4px 0 color-mix(in oklab, var(--foreground) 13%, transparent); }
+.shelf__h{ font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: var(--leading-tight); letter-spacing: var(--tracking-display); }
+.shelf__facts{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.key{ display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.req{ display: inline-block; inline-size: 6px; block-size: 6px; background: var(--primary-text); border-radius: 1px; }
+
+/* the sheet: a setting and its effect share a ruled row */
+.rows{ display: grid; border-block-start: var(--border-width-thin) solid var(--border); }
+.row{ display: grid; gap: var(--space-4); padding-block: var(--space-5); border-block-end: var(--border-width-thin) solid var(--border); }
+@container (inline-size >= 800px){ .row{ grid-template-columns: minmax(0,0.95fr) minmax(0,1fr); column-gap: var(--space-10); } }
+.thead{ display: grid; gap: var(--space-4); padding-block: 0 var(--space-3); }
+@container (inline-size >= 800px){ .thead{ grid-template-columns: minmax(0,0.95fr) minmax(0,1fr); column-gap: var(--space-10); } }
+.th{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); }
+.set{ display: grid; gap: var(--space-2); min-inline-size: 0; }
+.lb{ display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 700; letter-spacing: var(--tracking-tight); }
+.lb .count{ font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--muted-foreground); font-weight: 400; }
+.input{ inline-size: 100%; min-block-size: 38px; padding: 0 var(--space-3); border: var(--border-width-thin) solid var(--input); border-radius: var(--radius-sm); background: var(--card); color: var(--foreground); font-family: var(--font-sans); font-size: var(--text-base); }
+.input--sm{ max-inline-size: 9rem; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.inline{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+.stepper{ display: inline-flex; align-items: center; inline-size: fit-content; border: var(--border-width-thin) solid var(--input); border-radius: var(--radius-sm); background: var(--card); overflow: hidden; }
+.stepper button{ inline-size: 30px; block-size: 36px; padding: 0; border: 0; background: transparent; color: var(--foreground); cursor: pointer; }
+.stepper button:hover{ background: var(--muted); }
+.stepper output{ min-inline-size: 32px; text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-sm); }
+.flags{ display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); }
+.flag{ display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 32px; font-size: var(--text-sm); cursor: pointer; }
+.flag input{ inline-size: 16px; block-size: 16px; margin: 0; accent-color: var(--primary-text); }
+.rack{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-1) var(--space-4); }
+@container (inline-size >= 700px){ .rack{ grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.all{ display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 30px; font-size: var(--text-sm); cursor: pointer; }
+.all input{ inline-size: 14px; block-size: 14px; margin: 0; accent-color: var(--primary-text); }
+.all:has(input:checked){ font-weight: 700; }
+
+.eff{ display: grid; gap: var(--space-2); align-content: start; padding-block-start: 1px; min-inline-size: 0; }
+.eff__r{ font-size: var(--text-sm); line-height: var(--leading-body); }
+.eff__r b{ font-weight: 700; }
+.chain{ display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); font-size: var(--text-sm); }
+.arw{ flex: none; inline-size: 20px; block-size: 11px; color: var(--muted-foreground); }
+.out{ color: var(--muted-foreground); text-decoration: line-through; text-decoration-thickness: var(--border-width-thin); }
+.inn{ color: var(--accent-text); font-weight: 700; }
+.names{ font-size: var(--text-sm); line-height: var(--leading-ui); color: var(--foreground); }
+.mute{ color: var(--muted-foreground); }
+
+/* staples */
+.grp{ display: grid; gap: var(--space-2); }
+.rack2{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: var(--space-6); }
+.list{ display: grid; grid-template-columns: 16px minmax(0,1fr); align-items: center; column-gap: var(--space-3); min-block-size: 32px; border-block-end: var(--border-width-thin) solid var(--border); font-size: var(--text-sm); cursor: pointer; }
+.mine{ display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.mine__chip{ display: inline-flex; align-items: center; gap: var(--space-2); min-block-size: 32px; padding-inline: var(--space-3) var(--space-1); border: var(--border-width-thin) solid color-mix(in oklab, var(--primary) 46%, var(--border)); border-radius: var(--radius-sm); background: color-mix(in oklab, var(--primary) 14%, var(--card)); font-size: var(--text-sm); }
+.chip__x{ display: grid; place-items: center; inline-size: 20px; block-size: 20px; padding: 0; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted-foreground); cursor: pointer; }
+.chip__x:hover{ color: var(--foreground); background: var(--muted); }
+.addline{ display: grid; gap: var(--space-2); }
+.lb--sub{ font-family: var(--font-mono); font-size: var(--text-2xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--muted-foreground); font-weight: 400; }
+
+.foot{ display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-4); }
+.actions{ display: flex; align-items: center; gap: var(--space-3); }
+.btn{ display: inline-flex; align-items: center; justify-content: center; min-block-size: 40px; padding: 0 var(--space-5); border-radius: var(--radius-md); border: var(--border-width-thin) solid var(--border); background: transparent; font-size: var(--text-sm); font-weight: 700; line-height: var(--leading-tight); cursor: pointer; }
+.btn:hover{ background: var(--muted); }
+.btn--primary{ border-color: var(--primary); background: var(--primary); color: var(--primary-foreground); }
+.btn--primary:hover{ background: color-mix(in oklab, var(--primary) 92%, var(--foreground)); }
+.btn--quiet{ border-color: transparent; color: var(--muted-foreground); font-weight: 400; }
+.btn--quiet:hover{ background: var(--muted); color: var(--foreground); }
+.defs{ position: absolute; inline-size: 0; block-size: 0; overflow: hidden; }
+.x{ display: block; flex: none; }
+</style>
+<svg aria-hidden="true" class="defs" data-kid="1" data-name="hidden SVG symbol definitions" focusable="false"><defs>
+<symbol id="arw" viewbox="0 0 24 12"><path d="M1 6h19M15 1.5 21 6l-6 4.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"></path></symbol>
+<symbol id="x" viewbox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.4"></path></symbol>
+</defs></svg>
+<div class="board" data-kid="2" data-name="page layout container">
+<section class="flow" data-kid="2-1" data-name="step 2 diet screen section">
+<p class="label" data-kid="2-1-1" data-name="section label text">Step 2 — Diet</p>
+<div class="screen" data-kid="2-1-2" data-name="diet screen panel">
+<header class="bar" data-kid="2-1-2-1" data-name="top app bar"><div class="frame" data-kid="2-1-2-1-1" data-name="app bar content frame">
+<a class="lockup" data-kid="2-1-2-1-1-1" data-name="brand logo link" href="/">
+<svg aria-hidden="true" class="mk" data-kid="2-1-2-1-1-1-1" data-name="llama brand logo icon" height="28" viewbox="0 0 32 32" width="28"><g><rect class="mk-band" height="8.8" rx="1.8" width="12.8" x="9.6" y="9.4"></rect><ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g><circle class="mk-head" cx="16" cy="22" r="8.8"></circle><g><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="11.35" y="18.35"></rect><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="17.75" y="18.35"></rect></g></svg>
+<span class="wordmark" data-kid="2-1-2-1-1-1-2" data-name="brand wordmark text">Chef Llama</span>
+</a>
+<nav aria-label="Site" class="nav" data-kid="2-1-2-1-1-2" data-name="main site navigation"><span data-kid="2-1-2-1-1-2-1" data-name="nav link to pantry">Pantry</span><span data-kid="2-1-2-1-1-2-2" data-name="nav link to saved recipes">Saved</span><span data-kid="2-1-2-1-1-2-3" data-name="nav link to account">Account</span></nav>
+</div></header>
+<nav aria-label="Setup" class="steps" data-kid="2-1-2-2" data-name="onboarding progress steps nav"><div class="frame" data-kid="2-1-2-2-1" data-name="steps nav container">
+<a class="step step--done" data-kid="2-1-2-2-1-1" data-name="completed step 1 devices link" href="#"><span class="step__n" data-kid="2-1-2-2-1-1-1" data-name="step number badge">1</span>Devices</a>
+<a aria-current="step" class="step" data-kid="2-1-2-2-1-2" data-name="active step 2 diet link" href="#"><span class="step__n" data-kid="2-1-2-2-1-2-1" data-name="step number badge">2</span>Diet</a>
+<a class="step" data-kid="2-1-2-2-1-3" data-name="upcoming step 3 staples link" href="#"><span class="step__n" data-kid="2-1-2-2-1-3-1" data-name="step number badge">3</span>Staples</a>
+<a class="step" data-kid="2-1-2-2-1-4" data-name="upcoming step 4 cooking state link" href="#"><span class="step__n" data-kid="2-1-2-2-1-4-1" data-name="step number badge">4</span>Cooking state</a>
+</div></nav>
+<main class="frame page" data-kid="2-1-2-3" data-name="diet form main content">
+<header class="shelf" data-kid="2-1-2-3-1" data-name="page title shelf header">
+<div class="shelf__label" data-kid="2-1-2-3-1-1" data-name="tilted label card">
+<h1 class="shelf__h" data-kid="2-1-2-3-1-1-1" data-name="page title">Diet</h1>
+<p class="shelf__facts" data-kid="2-1-2-3-1-1-2" data-name="page title caption">First cook</p>
+</div>
+</header>
+<div class="thead" data-kid="2-1-2-3-2" data-name="table header row">
+<p class="th" data-kid="2-1-2-3-2-1" data-name="setting column header">Setting</p>
+<p class="th" data-kid="2-1-2-3-2-2" data-name="effect column header">What it does</p>
+</div>
+<div class="rows" data-kid="2-1-2-3-3" data-name="diet settings rule rows">
+<div class="row" data-kid="2-1-2-3-3-1" data-name="diet name setting row">
+<div class="set" data-kid="2-1-2-3-3-1-1" data-name="setting control group">
+<label class="lb" data-kid="2-1-2-3-3-1-1-1" data-name="diet name field label" for="c2-name">Diet name</label>
+<input class="input" data-kid="2-1-2-3-3-1-1-2" data-name="diet name text input" id="c2-name" type="text" value="Home"/>
+</div>
+<p class="eff__r" data-kid="2-1-2-3-3-1-2" data-name="setting effect description"><b data-kid="2-1-2-3-3-1-2-1" data-name="required field note">Required.</b> Saved as the name of this Diet.</p>
+</div>
+<div class="row" data-kid="2-1-2-3-3-2" data-name="servings setting row">
+<div class="set" data-kid="2-1-2-3-3-2-1" data-name="setting control group">
+<span class="lb" data-kid="2-1-2-3-3-2-1-1" data-name="servings field label">Servings</span>
+<div class="stepper" data-kid="2-1-2-3-3-2-1-2" data-name="stepper control"><button aria-label="One fewer serving" data-kid="2-1-2-3-3-2-1-2-1" data-name="decrement servings button" type="button">−</button><output data-kid="2-1-2-3-3-2-1-2-2" data-name="current servings value display">2</output><button aria-label="One more serving" data-kid="2-1-2-3-3-2-1-2-3" data-name="increment servings button" type="button">+</button></div>
+</div>
+<p class="eff__r" data-kid="2-1-2-3-3-2-2" data-name="setting effect description">Every quantity in the Recipe follows it.</p>
+</div>
+<div class="row" data-kid="2-1-2-3-3-3" data-name="kcal setting row">
+<div class="set" data-kid="2-1-2-3-3-3-1" data-name="setting control group">
+<label class="lb" data-kid="2-1-2-3-3-3-1-1" data-name="kcal per serving label" for="c2-kcal">kcal per serving</label>
+<input class="input input--sm" data-kid="2-1-2-3-3-3-1-2" data-name="kcal per serving input" id="c2-kcal" type="text" value="600"/>
+</div>
+<p class="eff__r" data-kid="2-1-2-3-3-3-2" data-name="setting effect description">A target. The Recipe may go over it.</p>
+</div>
+<div class="row" data-kid="2-1-2-3-3-4" data-name="flags setting row">
+<div class="set" data-kid="2-1-2-3-3-4-1" data-name="setting control group">
+<fieldset class="set" data-kid="2-1-2-3-3-4-1-1" data-name="flags fieldset">
+<legend class="lb" data-kid="2-1-2-3-3-4-1-1-1" data-name="flags heading legend">Flags</legend>
+<div class="flags" data-kid="2-1-2-3-3-4-1-1-2" data-name="flags checkbox group">
+<label class="flag" data-kid="2-1-2-3-3-4-1-1-2-1" data-name="vegan flag checkbox label"><input data-kid="2-1-2-3-3-4-1-1-2-1-1" data-name="vegan flag checkbox" type="checkbox"/>vegan</label>
+<label class="flag" data-kid="2-1-2-3-3-4-1-1-2-2" data-name="vegetarian flag checkbox label"><input checked="" data-kid="2-1-2-3-3-4-1-1-2-2-1" data-name="vegetarian flag checkbox" type="checkbox"/>vegetarian</label>
+<label class="flag" data-kid="2-1-2-3-3-4-1-1-2-3" data-name="gluten free flag checkbox label"><input data-kid="2-1-2-3-3-4-1-1-2-3-1" data-name="gluten free flag checkbox" type="checkbox"/>gluten free</label>
+</div>
+</fieldset>
+</div>
+<div class="eff" data-kid="2-1-2-3-3-4-2" data-name="flags effect column">
+<p class="eff__r" data-kid="2-1-2-3-3-4-2-1" data-name="flags effect description"><b data-kid="2-1-2-3-3-4-2-1-1" data-name="hard limit note">A hard limit, never traded.</b> A chicken Recipe is cooked with firm tofu.</p>
+<p class="chain" data-kid="2-1-2-3-3-4-2-2" data-name="ingredient substitution chain"><span class="out" data-kid="2-1-2-3-3-4-2-2-1" data-name="excluded original ingredient">chicken</span><svg aria-hidden="true" class="arw" data-kid="2-1-2-3-3-4-2-2-2" data-name="substitution arrow icon" viewbox="0 0 24 12"><use href="#arw"></use></svg><span class="inn" data-kid="2-1-2-3-3-4-2-2-3" data-name="included substitute ingredient">firm tofu</span></p>
+</div>
+</div>
+<div class="row" data-kid="2-1-2-3-3-5" data-name="allergies setting row">
+<div class="set" data-kid="2-1-2-3-3-5-1" data-name="setting control group">
+<fieldset class="set" data-kid="2-1-2-3-3-5-1-1" data-name="allergies fieldset">
+<legend class="lb" data-kid="2-1-2-3-3-5-1-1-1" data-name="allergies heading legend">Allergies <span class="count" data-kid="2-1-2-3-3-5-1-1-1-1" data-name="allergies selected count">2 / 15</span></legend>
+<div class="rack" data-kid="2-1-2-3-3-5-1-1-2" data-name="allergies checkbox rack">
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-1" data-name="milk allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-1-1" data-name="milk allergy checkbox" type="checkbox"/>milk</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-2" data-name="egg allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-2-1" data-name="egg allergy checkbox" type="checkbox"/>egg</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-3" data-name="peanut allergy checkbox label"><input checked="" data-kid="2-1-2-3-3-5-1-1-2-3-1" data-name="peanut allergy checkbox" type="checkbox"/>peanut</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-4" data-name="tree nuts allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-4-1" data-name="tree nuts allergy checkbox" type="checkbox"/>tree nuts</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-5" data-name="sesame allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-5-1" data-name="sesame allergy checkbox" type="checkbox"/>sesame</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-6" data-name="soy allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-6-1" data-name="soy allergy checkbox" type="checkbox"/>soy</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-7" data-name="wheat allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-7-1" data-name="wheat allergy checkbox" type="checkbox"/>wheat</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-8" data-name="fish allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-8-1" data-name="fish allergy checkbox" type="checkbox"/>fish</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-9" data-name="shellfish allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-9-1" data-name="shellfish allergy checkbox" type="checkbox"/>shellfish</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-10" data-name="mollusc allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-10-1" data-name="mollusc allergy checkbox" type="checkbox"/>mollusc</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-11" data-name="sulphites allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-11-1" data-name="sulphites allergy checkbox" type="checkbox"/>sulphites</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-12" data-name="lupin allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-12-1" data-name="lupin allergy checkbox" type="checkbox"/>lupin</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-13" data-name="celery allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-13-1" data-name="celery allergy checkbox" type="checkbox"/>celery</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-14" data-name="mustard allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-14-1" data-name="mustard allergy checkbox" type="checkbox"/>mustard</label>
+<label class="all" data-kid="2-1-2-3-3-5-1-1-2-15" data-name="kiwi fruit allergy checkbox label"><input data-kid="2-1-2-3-3-5-1-1-2-15-1" data-name="kiwi fruit allergy checkbox" type="checkbox"/>kiwi fruit</label>
+</div>
+<div class="addline" data-kid="2-1-2-3-3-5-1-1-3" data-name="custom allergy add line">
+<label class="lb--sub" data-kid="2-1-2-3-3-5-1-1-3-1" data-name="custom allergy field label" for="c2-other">Another allergy</label>
+<input class="input" data-kid="2-1-2-3-3-5-1-1-3-2" data-name="custom allergy text input" id="c2-other" placeholder="e.g. banana" type="text"/>
+</div>
+</fieldset>
+</div>
+<p class="eff__r" data-kid="2-1-2-3-3-5-2" data-name="allergies effect description">Checked against every ingredient in the Recipe.</p>
+</div>
+</div>
+<div class="foot" data-kid="2-1-2-3-4" data-name="page footer">
+<div class="actions" data-kid="2-1-2-3-4-1" data-name="footer actions bar">
+<button class="btn btn--quiet" data-kid="2-1-2-3-4-1-1" data-name="back navigation button" type="button">Back</button>
+<button class="btn btn--primary" data-kid="2-1-2-3-4-1-2" data-name="save diet primary button" type="button">Save Diet</button>
+</div>
+</div>
+</main>
+</div>
+</section>
+<section class="flow" data-kid="2-2" data-name="step 3 staples screen section">
+<p class="label" data-kid="2-2-1" data-name="section label text">Step 3 — Staples</p>
+<div class="screen" data-kid="2-2-2" data-name="staples screen panel">
+<header class="bar" data-kid="2-2-2-1" data-name="top app bar"><div class="frame" data-kid="2-2-2-1-1" data-name="app bar content frame">
+<a class="lockup" data-kid="2-2-2-1-1-1" data-name="brand logo link" href="/">
+<svg aria-hidden="true" class="mk" data-kid="2-2-2-1-1-1-1" data-name="llama brand logo icon" height="28" viewbox="0 0 32 32" width="28"><g><rect class="mk-band" height="8.8" rx="1.8" width="12.8" x="9.6" y="9.4"></rect><ellipse class="mk-crown" cx="15.2" cy="9.6" rx="9.8" ry="4.6" transform="rotate(-6 15.2 9.6)"></ellipse></g><circle class="mk-head" cx="16" cy="22" r="8.8"></circle><g><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="11.35" y="18.35"></rect><rect class="mk-eye" height="7.5" rx="1.35" width="2.9" x="17.75" y="18.35"></rect></g></svg>
+<span class="wordmark" data-kid="2-2-2-1-1-1-2" data-name="brand wordmark text">Chef Llama</span>
+</a>
+<nav aria-label="Site" class="nav" data-kid="2-2-2-1-1-2" data-name="main site navigation"><span data-kid="2-2-2-1-1-2-1" data-name="nav link to pantry">Pantry</span><span data-kid="2-2-2-1-1-2-2" data-name="nav link to saved recipes">Saved</span><span data-kid="2-2-2-1-1-2-3" data-name="nav link to account">Account</span></nav>
+</div></header>
+<nav aria-label="Setup" class="steps" data-kid="2-2-2-2" data-name="onboarding progress steps nav"><div class="frame" data-kid="2-2-2-2-1" data-name="steps nav container">
+<a class="step step--done" data-kid="2-2-2-2-1-1" data-name="completed step 1 devices link" href="#"><span class="step__n" data-kid="2-2-2-2-1-1-1" data-name="step number badge">1</span>Devices</a>
+<a class="step step--done" data-kid="2-2-2-2-1-2" data-name="completed step 2 diet link" href="#"><span class="step__n" data-kid="2-2-2-2-1-2-1" data-name="step number badge">2</span>Diet</a>
+<a aria-current="step" class="step" data-kid="2-2-2-2-1-3" data-name="active step 3 staples link" href="#"><span class="step__n" data-kid="2-2-2-2-1-3-1" data-name="step number badge">3</span>Staples</a>
+<a class="step" data-kid="2-2-2-2-1-4" data-name="upcoming step 4 cooking state link" href="#"><span class="step__n" data-kid="2-2-2-2-1-4-1" data-name="step number badge">4</span>Cooking state</a>
+</div></nav>
+<main class="frame page" data-kid="2-2-2-3" data-name="staples form main content">
+<header class="shelf" data-kid="2-2-2-3-1" data-name="page title shelf header">
+<div class="shelf__label" data-kid="2-2-2-3-1-1" data-name="tilted label card">
+<h1 class="shelf__h" data-kid="2-2-2-3-1-1-1" data-name="page title">Staples</h1>
+<p class="shelf__facts" data-kid="2-2-2-3-1-1-2" data-name="page title caption">5 ticked</p>
+</div>
+</header>
+<p class="eff__r" data-kid="2-2-2-3-2" data-name="page intro description"><b data-kid="2-2-2-3-2-1" data-name="explanation strong lead-in">Ticked staples stay off the ingredient list.</b> The Recipe can still bring one in when it suits the dish, so you never add them again.</p>
+<div class="thead" data-kid="2-2-2-3-3" data-name="table header row">
+<p class="th" data-kid="2-2-2-3-3-1" data-name="staples column header">Staple</p>
+<p class="th" data-kid="2-2-2-3-3-2" data-name="listed items column header">On the ingredient list</p>
+</div>
+<div class="rows" data-kid="2-2-2-3-4" data-name="staples grouping rows">
+<div class="row" data-kid="2-2-2-3-4-1" data-name="essentials staples row">
+<div class="set" data-kid="2-2-2-3-4-1-1" data-name="setting control group">
+<fieldset class="set" data-kid="2-2-2-3-4-1-1-1" data-name="basics fieldset">
+<legend class="lb" data-kid="2-2-2-3-4-1-1-1-1" data-name="basics heading legend">The basics</legend>
+<div class="rack2" data-kid="2-2-2-3-4-1-1-1-2" data-name="basics two-column rack">
+<div data-kid="2-2-2-3-4-1-1-1-2-1" data-name="basics left column">
+<label class="list" data-kid="2-2-2-3-4-1-1-1-2-1-1" data-name="salt staple list label"><input checked="" data-kid="2-2-2-3-4-1-1-1-2-1-1-1" data-name="salt staple checkbox" type="checkbox"/>salt</label>
+<label class="list" data-kid="2-2-2-3-4-1-1-1-2-1-2" data-name="olive oil staple list label"><input checked="" data-kid="2-2-2-3-4-1-1-1-2-1-2-1" data-name="olive oil staple checkbox" type="checkbox"/>olive oil</label>
+<label class="list" data-kid="2-2-2-3-4-1-1-1-2-1-3" data-name="water staple list label"><input data-kid="2-2-2-3-4-1-1-1-2-1-3-1" data-name="water staple checkbox" type="checkbox"/>water</label>
+</div>
+<div data-kid="2-2-2-3-4-1-1-1-2-2" data-name="basics right column">
+<label class="list" data-kid="2-2-2-3-4-1-1-1-2-2-1" data-name="black pepper staple list label"><input checked="" data-kid="2-2-2-3-4-1-1-1-2-2-1-1" data-name="black pepper staple checkbox" type="checkbox"/>black pepper</label>
+<label class="list" data-kid="2-2-2-3-4-1-1-1-2-2-2" data-name="butter staple list label"><input data-kid="2-2-2-3-4-1-1-1-2-2-2-1" data-name="butter staple checkbox" type="checkbox"/>butter</label>
+<label class="list" data-kid="2-2-2-3-4-1-1-1-2-2-3" data-name="sugar staple list label"><input data-kid="2-2-2-3-4-1-1-1-2-2-3-1" data-name="sugar staple checkbox" type="checkbox"/>sugar</label>
+</div>
+</div>
+</fieldset>
+</div>
+<p class="names" data-kid="2-2-2-3-4-1-2" data-name="essentials still-listed note">water, butter, sugar</p>
+</div>
+<div class="row" data-kid="2-2-2-3-4-2" data-name="spices and herbs row">
+<div class="set" data-kid="2-2-2-3-4-2-1" data-name="setting control group">
+<fieldset class="set" data-kid="2-2-2-3-4-2-1-1" data-name="spices and herbs fieldset">
+<legend class="lb" data-kid="2-2-2-3-4-2-1-1-1" data-name="spices and herbs heading legend">Spices and herbs</legend>
+<div class="rack2" data-kid="2-2-2-3-4-2-1-1-2" data-name="spices and herbs two-column rack">
+<div data-kid="2-2-2-3-4-2-1-1-2-1" data-name="spices left column">
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-1-1" data-name="chilli flakes list label"><input data-kid="2-2-2-3-4-2-1-1-2-1-1-1" data-name="chilli flakes checkbox" type="checkbox"/>chilli flakes</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-1-2" data-name="cumin list label"><input checked="" data-kid="2-2-2-3-4-2-1-1-2-1-2-1" data-name="cumin checkbox" type="checkbox"/>cumin</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-1-3" data-name="paprika list label"><input checked="" data-kid="2-2-2-3-4-2-1-1-2-1-3-1" data-name="paprika checkbox" type="checkbox"/>paprika</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-1-4" data-name="oregano list label"><input data-kid="2-2-2-3-4-2-1-1-2-1-4-1" data-name="oregano checkbox" type="checkbox"/>oregano</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-1-5" data-name="turmeric list label"><input data-kid="2-2-2-3-4-2-1-1-2-1-5-1" data-name="turmeric checkbox" type="checkbox"/>turmeric</label>
+</div>
+<div data-kid="2-2-2-3-4-2-1-1-2-2" data-name="spices right column">
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-2-1" data-name="cinnamon list label"><input data-kid="2-2-2-3-4-2-1-1-2-2-1-1" data-name="cinnamon checkbox" type="checkbox"/>cinnamon</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-2-2" data-name="curry powder list label"><input data-kid="2-2-2-3-4-2-1-1-2-2-2-1" data-name="curry powder checkbox" type="checkbox"/>curry powder</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-2-3" data-name="garlic powder list label"><input data-kid="2-2-2-3-4-2-1-1-2-2-3-1" data-name="garlic powder checkbox" type="checkbox"/>garlic powder</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-2-4" data-name="ginger list label"><input data-kid="2-2-2-3-4-2-1-1-2-2-4-1" data-name="ginger checkbox" type="checkbox"/>ginger</label>
+<label class="list" data-kid="2-2-2-3-4-2-1-1-2-2-5" data-name="coriander list label"><input data-kid="2-2-2-3-4-2-1-1-2-2-5-1" data-name="coriander checkbox" type="checkbox"/>coriander</label>
+</div>
+</div>
+</fieldset>
+</div>
+<p class="names" data-kid="2-2-2-3-4-2-2" data-name="spices still-listed note">chilli flakes, oregano, turmeric, cinnamon, curry powder, garlic powder, ginger, coriander</p>
+</div>
+<div class="row" data-kid="2-2-2-3-4-3" data-name="custom staples row">
+<div class="set" data-kid="2-2-2-3-4-3-1" data-name="setting control group">
+<fieldset class="set" data-kid="2-2-2-3-4-3-1-1" data-name="custom staples fieldset">
+<legend class="lb" data-kid="2-2-2-3-4-3-1-1-1" data-name="custom staples heading legend">Your own</legend>
+<div class="mine" data-kid="2-2-2-3-4-3-1-1-2" data-name="custom staple chips container">
+<span class="mine__chip" data-kid="2-2-2-3-4-3-1-1-2-1" data-name="soy sauce custom staple chip">soy sauce<button aria-label="Remove soy sauce" class="chip__x" data-kid="2-2-2-3-4-3-1-1-2-1-1" data-name="soy sauce remove button" type="button"><svg class="x" data-kid="2-2-2-3-4-3-1-1-2-1-1-1" data-name="close X icon" height="10" width="10"><use href="#x"></use></svg></button></span>
+<span class="mine__chip" data-kid="2-2-2-3-4-3-1-1-2-2" data-name="chicken stock custom staple chip">chicken stock<button aria-label="Remove chicken stock" class="chip__x" data-kid="2-2-2-3-4-3-1-1-2-2-1" data-name="chicken stock remove button" type="button"><svg class="x" data-kid="2-2-2-3-4-3-1-1-2-2-1-1" data-name="close X icon" height="10" width="10"><use href="#x"></use></svg></button></span>
+</div>
+<div class="addline" data-kid="2-2-2-3-4-3-1-1-3" data-name="custom staple add line">
+<label class="lb--sub" data-kid="2-2-2-3-4-3-1-1-3-1" data-name="custom staple label" for="c2-add">Add a staple</label>
+<input class="input" data-kid="2-2-2-3-4-3-1-1-3-2" data-name="custom staple text input" id="c2-add" placeholder="e.g. fish sauce" type="text"/>
+</div>
+</fieldset>
+</div>
+<p class="names" data-kid="2-2-2-3-4-3-2" data-name="custom staples note">Held for every Recipe, never listed.</p>
+</div>
+</div>
+<div class="foot" data-kid="2-2-2-3-5" data-name="page footer">
+<div class="actions" data-kid="2-2-2-3-5-1" data-name="footer actions bar">
+<button class="btn btn--quiet" data-kid="2-2-2-3-5-1-1" data-name="back navigation button" type="button">Back</button>
+<button class="btn btn--primary" data-kid="2-2-2-3-5-1-2" data-name="continue primary button" type="button">Continue</button>
+</div>
+</div>
+</main>
+</div>
+</section>
+</div></div>
+</body></html>
