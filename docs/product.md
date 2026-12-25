@@ -10,7 +10,7 @@
 
 ### Job
 - Pantry (**≥3 non-staple** chips, max 16) → **one Recipe tonight**. Similar cards after it exists. Photo later. Solo Cook, about 1–4 people. Staples do **not** count toward the minimum (see [Staples](#staples)).
-- Constraints: Diet flags and the avoid list are **hard**; kcal and time are **targets**; servings 1–12, default 2; kcal stamped. Staples are the Cook’s **user-chosen** on-hand list (not a fixed app set); up to 2 may be assumed via `need` if forgotten (see [Staples](#staples)).
+- Constraints: Dietary requirements and the avoid list are **hard**; kcal and time are **targets**; servings 1–12, default 2; kcal stamped. Staples are the Cook’s **user-chosen** on-hand list (not a fixed app set): a ticked staple stays **off** the ingredient list, and the Recipe may still call one in through `need` when the dish wants it (see [Staples](#staples)).
 
 ### Site vs App
 - The brochure Site is split from the App. Generate never lives on the brochure, and `/` has no generator and no chat.
@@ -44,6 +44,7 @@
 
 ### Staples
 - Staples are **user-chosen and customisable**, not a fixed app list.
+- **A tick means the staple stays off the ingredient list** (26 Nov 2026) — not "in case you forgot". The Recipe may still bring one in through `need` when the dish wants it, and the reason the list is the Cook's own is that a Cook may be allergic to butter or dislike pepper. The tick and the hint carry that meaning; there is no `assumed` label.
 - **Chip minimum:** Generate requires **≥3 non-staple** pantry chips. Staples do **not** count toward that minimum.
 - **Dedupe against pantry chips:** when a cook chip resolves (canonical name or alias via the NZ pantry seed) to one of the user’s staples, do **not** add a second chip. Show a short inline note (for example “Olive oil is already in your staples”) and clear the input. Never block or scold.
 - Autocomplete **hides** staples or **greys** them with a **staple** tag.
@@ -52,7 +53,9 @@
 
 ### Diet
 - **Required** before the first Generate: completed via **`/onboarding`** (Diet #1).
-  - Fields: `name` (default Home); **hard flags** `vegan` | `vegetarian` (empty OK) — matched via pantry intrinsic composition; optional preference flags `gluten_free` | `keto` | `halal` | `paleo` are **not** per-item pantry tags (short rules for the AI + label disclaimer); **avoid list** (ingredient chips via the chip canonicalizer, hard, max 16, empty OK); optional `kcal` (target → `kcal_over`); `servings` 1–12, default 2; optional `max_minutes` (target, no overtime kind); **`skill`** (closed three-level picklist — see below); **`method`** and optional **`devices`** (see below).
+  - Fields: `name` (default Home); **Dietary requirements** (the Diet's `flags` — see below); **avoid list** (ingredient chips via the chip canonicalizer, hard, max 16, empty OK); optional `kcal` (target → `kcal_over`); `servings` 1–12, default 2; **`skill`** (closed three-level picklist — see below); **`method`** and optional **`devices`** (see below). **Max time is not a Diet field:** the method sets the cooking time, so the target is per cook on `/pantry`.
+
+- **Dietary requirements, and there are eight** (24 Nov 2026; the field is not called Flags). Four whole-dish rules — `vegan`, `vegetarian`, `pescatarian`, `halal` — then `gluten_free`, `dairy_free`, `keto`, `paleo`. All eight are hard, and they split from the avoid list by *reason* rather than strength: an allergy is a reaction, a requirement is a standing choice, so `dairy_free` and the `milk` avoid entry can both be true and mean different things, and `gluten_free` is not the same limit as the `wheat` avoid entry. Effect-level duplicates are deliberate. `vegan` and `vegetarian` are also read from the pantry seed's intrinsic `diets`; the other six travel as prompt rules with the label disclaimer, never as per-item pantry tags. **`vegan` implies `vegetarian`, and the implied rule stays selectable** rather than being locked or annotated — the pair is normalised on save, so the stored Diet holds `vegan` alone. Board: `onboarding.canvas#var_diet3`.
 
 - **Skill level** is a v1 Diet field with **three levels**, plus a **this-run toggle** on `/pantry`. It steers the cook: technique choice, step detail, whether steps may run in parallel, and time estimates. Exact level labels are Open.
 - **Cooking method and devices** (v1 Diet fields; Valibot shape, also in [data.md](./data.md) / [ai.md](./ai.md)):
