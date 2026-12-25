@@ -1,6 +1,7 @@
 # Agent rules — Chef Llama
 
-Paid-for and emailed work need Coinnich's yes. Merge is gated auto-merge;
+Paid-for and emailed work need Coinnich's yes. Merge is the Kody `./coordinator`'s,
+not GitHub auto-merge — see [`docs/ci.md`](./docs/ci.md#required-checks-today);
 escalate via `needs-ruling` / `needs-clarity`. Setup: [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ## Docs map
@@ -17,7 +18,7 @@ Topic files (Decided / Open; no ADRs — ADR skills write inline in Decided):
 `docs/folder-organisation.md` `docs/GLOSSARY.md` `docs/icons.md` `docs/lint.md`
 `docs/ops.md` `docs/payments.md` `docs/previews.md` `docs/product.md`
 `docs/security.md` `docs/seo.md` `docs/skills.md` `docs/tests.md`
-`docs/theme.md` `docs/v2.md`
+`docs/theme.md` `docs/v2.md` `docs/design.md` `docs/kombai-brief.md`
 
 ## Agent skills map
 
