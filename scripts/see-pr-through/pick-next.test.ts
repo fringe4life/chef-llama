@@ -30,7 +30,7 @@ test("skips blocked, non-default base, blockedBy, non-draft and non-waiting entr
     e(6),
   ], NOW);
   expect(r.pick?.pr).toBe(6);
-  expect(r.skipped.map((s) => s.pr).sort()).toEqual([1, 2, 3, 4]);
+  expect(r.skipped.map((s) => s.pr).sort((a, b) => a - b)).toEqual([1, 2, 3, 4]);
 });
 
 test("missing blast label or size sorts last within the tie", () => {

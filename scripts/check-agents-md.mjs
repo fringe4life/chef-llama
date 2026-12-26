@@ -58,7 +58,9 @@ async function pathKind(rel) {
 	}
 	try {
 		const s = await stat(join(ROOT, rel));
-		return s.isFile() ? "file" : s.isDirectory() ? "dir" : "other";
+		if (s.isFile()) return "file";
+		if (s.isDirectory()) return "dir";
+		return "other";
 	} catch {
 		return "missing";
 	}
@@ -250,11 +252,23 @@ function hasDecidedHeading(text) {
 }
 
 /** GFM heading id: lowercase, drop punctuation, each remaining space becomes a hyphen. */
+function stripAtxClosingHashes(title) {
+	let hashStart = title.length;
+	while (hashStart > 0 && title[hashStart - 1] === "#") hashStart -= 1;
+	if (hashStart === title.length) return title;
+	let spaceStart = hashStart;
+	while (
+		spaceStart > 0 &&
+		(title[spaceStart - 1] === " " || title[spaceStart - 1] === "\t")
+	) {
+		spaceStart -= 1;
+	}
+	if (spaceStart === hashStart) return title;
+	return title.slice(0, spaceStart);
+}
+
 export function headingSlug(raw) {
-	let title = raw.trimEnd();
-	// Strip optional trailing ATX closing hashes (` ##`).
-	const hashClose = /[ \t]+#+$/.exec(title);
-	if (hashClose) title = title.slice(0, hashClose.index);
+	const title = stripAtxClosingHashes(raw.trimEnd());
 	return title
 		.toLowerCase()
 		.replace(/[^\p{L}\p{N}\p{M}\s_-]/gu, "")
@@ -340,6 +354,48 @@ function unwrapAngleHref(href) {
 	return href;
 }
 
+function readParenHref(scan, close) {
+	const end = scan.indexOf(")", close + 2);
+	if (end === -1) return null;
+	const inside = scan.slice(close + 2, end).trim();
+	return {
+		href: unwrapAngleHref(inside.split(/\s+/, 1)[0] ?? ""),
+		next: end + 1,
+	};
+}
+
+function readBracketRef(scan, start, close, defs) {
+	const end = scan.indexOf("]", close + 2);
+	if (end === -1) return null;
+	const ref = scan.slice(close + 2, end);
+	const label = collapseLabel(ref || scan.slice(start + 1, close));
+	return { href: defs.get(label), next: end + 1 };
+}
+
+function pushHref(hrefs, href) {
+	if (href) hrefs.push(href);
+}
+
+function nextMarkdownHref(scan, i, defs) {
+	if (scan[i] !== "[" || (i > 0 && scan[i - 1] === "!")) return { next: i + 1 };
+	const close = scan.indexOf("]", i + 1);
+	if (close === -1) return { stop: true };
+	const after = scan[close + 1];
+	if (after === "(") {
+		const parsed = readParenHref(scan, close);
+		return parsed ? { href: parsed.href, next: parsed.next } : { stop: true };
+	}
+	if (after === "[") {
+		const parsed = readBracketRef(scan, i, close, defs);
+		return parsed ? { href: parsed.href, next: parsed.next } : { stop: true };
+	}
+	if (after === ":") return { next: close + 1 };
+	return {
+		href: defs.get(collapseLabel(scan.slice(i + 1, close))),
+		next: close + 1,
+	};
+}
+
 /** Collect markdown link targets, skipping fenced/inline code and resolving references. */
 export function markdownHrefs(text) {
 	const scan = linkScanText(text);
@@ -347,43 +403,10 @@ export function markdownHrefs(text) {
 	const hrefs = [];
 	let i = 0;
 	while (i < scan.length) {
-		if (scan[i] !== "[") {
-			i += 1;
-			continue;
-		}
-		if (i > 0 && scan[i - 1] === "!") {
-			i += 1;
-			continue;
-		}
-		const close = scan.indexOf("]", i + 1);
-		if (close === -1) break;
-		const after = scan[close + 1];
-		if (after === "(") {
-			const end = scan.indexOf(")", close + 2);
-			if (end === -1) break;
-			const inside = scan.slice(close + 2, end).trim();
-			const href = unwrapAngleHref(inside.split(/\s+/, 1)[0] ?? "");
-			if (href) hrefs.push(href);
-			i = end + 1;
-			continue;
-		}
-		if (after === "[") {
-			const end = scan.indexOf("]", close + 2);
-			if (end === -1) break;
-			const ref = scan.slice(close + 2, end);
-			const label = collapseLabel(ref || scan.slice(i + 1, close));
-			const dest = defs.get(label);
-			if (dest) hrefs.push(dest);
-			i = end + 1;
-			continue;
-		}
-		if (after === ":") {
-			i = close + 1;
-			continue;
-		}
-		const dest = defs.get(collapseLabel(scan.slice(i + 1, close)));
-		if (dest) hrefs.push(dest);
-		i = close + 1;
+		const step = nextMarkdownHref(scan, i, defs);
+		if (step.stop) break;
+		pushHref(hrefs, step.href);
+		i = step.next;
 	}
 	return hrefs;
 }
@@ -449,51 +472,51 @@ async function collectAgentsFiles(dir) {
 	return out;
 }
 
-async function main() {
-	const rootAgentsPath = join(ROOT, "AGENTS.md");
+async function requireRootAgentsText() {
 	const rootKind = await pathKind("AGENTS.md");
 	if (rootKind === "missing") {
 		errors.push(`root AGENTS.md is missing${STAGED ? " from the Git index" : ""}`);
-		printAndExit();
-		return;
+		return null;
 	}
 	if (rootKind !== "file") {
 		errors.push("root AGENTS.md is not a file");
-		printAndExit();
-		return;
+		return null;
 	}
+	return readText("AGENTS.md");
+}
 
-	const rootText = await readText("AGENTS.md");
-	errors.push(
-		...physicalLineCountErrors("AGENTS.md", rootText, ROOT_AGENTS_MAX),
-	);
+async function agentsFileText(file, rel, rootAgentsPath, rootText) {
+	if (file === rootAgentsPath) return rootText;
+	if (STAGED && INDEX.has(rel)) return readText(rel);
+	return readFile(file, "utf8");
+}
 
+function agentsFileCapErrors(rel, lines) {
+	const out = [];
+	if (rel !== "AGENTS.md" && lines.length > NESTED_AGENTS_MAX) {
+		out.push(
+			`${rel} has ${lines.length} physical lines (max ${NESTED_AGENTS_MAX}; blanks count)`,
+		);
+	}
+	for (let i = 0; i < lines.length; i++) {
+		if (lines[i].length > LINE_MAX) {
+			out.push(`${rel}:${i + 1} is ${lines[i].length} chars (max ${LINE_MAX})`);
+		}
+	}
+	return out;
+}
+
+async function checkAgentsFiles(rootText) {
+	const rootAgentsPath = join(ROOT, "AGENTS.md");
 	const agentsFiles = await collectAgentsFiles(ROOT);
 	for (const file of agentsFiles) {
 		const rel = relative(ROOT, file) || "AGENTS.md";
-		const text =
-			file === rootAgentsPath
-				? rootText
-				: STAGED && INDEX.has(rel)
-					? await readText(rel)
-					: await readFile(file, "utf8");
-		const lines = physicalLines(text);
-		const isRoot = rel === "AGENTS.md";
-		if (!isRoot && lines.length > NESTED_AGENTS_MAX) {
-			errors.push(
-				`${rel} has ${lines.length} physical lines (max ${NESTED_AGENTS_MAX}; blanks count)`,
-			);
-		}
-		for (let i = 0; i < lines.length; i++) {
-			if (lines[i].length > LINE_MAX) {
-				errors.push(
-					`${rel}:${i + 1} is ${lines[i].length} chars (max ${LINE_MAX})`,
-				);
-			}
-		}
+		const text = await agentsFileText(file, rel, rootAgentsPath, rootText);
+		errors.push(...agentsFileCapErrors(rel, physicalLines(text)));
 	}
+}
 
-	const listed = listedDocsPaths(rootText);
+async function checkListedDocs(listed) {
 	for (const path of [...listed].sort((a, b) => a.localeCompare(b))) {
 		const kind = await pathKind(path);
 		if (kind === "missing") {
@@ -502,14 +525,14 @@ async function main() {
 			errors.push(`AGENTS.md lists ${path}, but that path is not a regular file`);
 		}
 	}
+}
 
+async function checkDecidedDocsListed(listed) {
 	const docsFiles = await listDocsMarkdown();
 	if (docsFiles === null) {
 		errors.push("docs/ directory is missing");
-		printAndExit();
-		return;
+		return false;
 	}
-
 	for (const rel of docsFiles) {
 		const text = await readText(rel);
 		if (hasDecidedHeading(text) && !listed.has(rel)) {
@@ -518,42 +541,61 @@ async function main() {
 			);
 		}
 	}
+	return true;
+}
 
-	const decisionsKind = await pathKind("docs/DECISIONS.md");
-	if (decisionsKind === "file") {
-		const indexText = await readText("docs/DECISIONS.md");
-		const files = new Map();
-		for (const href of markdownHrefs(indexText)) {
-			if (isAbsoluteOrSchemeHref(href)) continue;
-			const resolved = resolveLocalHref("docs/DECISIONS.md", href);
-			if (resolved.error) continue;
-			const rel = resolved.rel;
-			if (rel === ".." || rel.startsWith("../") || files.has(rel)) continue;
-			const kind = await pathKind(rel);
-			files.set(rel, kind === "file" ? await readText(rel) : null);
-		}
-		errors.push(...decisionLinkErrors(indexText, files));
+async function loadLocalLinkTargets(sourceRel, text, files) {
+	for (const href of markdownHrefs(text)) {
+		if (isAbsoluteOrSchemeHref(href)) continue;
+		const resolved = resolveLocalHref(sourceRel, href);
+		if (resolved.error) continue;
+		const rel = resolved.rel;
+		if (rel === ".." || rel.startsWith("../") || files.has(rel)) continue;
+		const kind = await pathKind(rel);
+		files.set(rel, kind === "file" ? await readText(rel) : null);
 	}
+}
 
+async function checkDecisionsIndex() {
+	if ((await pathKind("docs/DECISIONS.md")) !== "file") return;
+	const indexText = await readText("docs/DECISIONS.md");
+	const files = new Map();
+	await loadLocalLinkTargets("docs/DECISIONS.md", indexText, files);
+	errors.push(...decisionLinkErrors(indexText, files));
+}
+
+async function checkFrontDoors(rootText) {
 	const frontDoorFiles = new Map();
 	for (const rel of FRONT_DOORS) {
 		if ((await pathKind(rel)) !== "file") continue;
 		const text = rel === "AGENTS.md" ? rootText : await readText(rel);
 		frontDoorFiles.set(rel, text);
-		for (const href of markdownHrefs(text)) {
-			if (isAbsoluteOrSchemeHref(href)) continue;
-			const resolved = resolveLocalHref(rel, href);
-			if (resolved.error) continue;
-			const target = resolved.rel;
-			if (target === ".." || target.startsWith("../") || frontDoorFiles.has(target)) {
-				continue;
-			}
-			const kind = await pathKind(target);
-			frontDoorFiles.set(target, kind === "file" ? await readText(target) : null);
-		}
+		await loadLocalLinkTargets(rel, text, frontDoorFiles);
 		errors.push(...localMarkdownLinkErrors(rel, text, frontDoorFiles));
 	}
+}
 
+async function main() {
+	const rootText = await requireRootAgentsText();
+	if (rootText === null) {
+		printAndExit();
+		return;
+	}
+
+	errors.push(
+		...physicalLineCountErrors("AGENTS.md", rootText, ROOT_AGENTS_MAX),
+	);
+	await checkAgentsFiles(rootText);
+
+	const listed = listedDocsPaths(rootText);
+	await checkListedDocs(listed);
+	if (!(await checkDecidedDocsListed(listed))) {
+		printAndExit();
+		return;
+	}
+
+	await checkDecisionsIndex();
+	await checkFrontDoors(rootText);
 	printAndExit();
 }
 

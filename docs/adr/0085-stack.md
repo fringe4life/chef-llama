@@ -14,6 +14,8 @@
   - `eslint-plugin-slop` (`createSlopConfig()`), **kept** (see § eslint-plugin-slop below)
   - `eslint-plugin-compat` (`compat/compat` at `error`, `lintAllEsApis: true`) on `*.{js,ts,svelte}` via `svelte-eslint-parser`
   - `@eslint/css` (`css/use-baseline` at `error` with `{ available: 2024 }` on `*.css`)
+  - `eslint-plugin-sonarjs` (`recommended`) on `*.{js,mjs,cjs,ts,mts,cts,svelte}` so SonarJS smells fail lint before SonarCloud
+  - `@html-eslint/eslint-plugin` (`html/require-title` at `error`) on `src/app.html` (Sonar `Web:PageWithoutTitleCheck`)
   - local `chef/*`
-- No `recommendedTypeChecked` in v1 (slow and noisy with Effect).
+- No `recommendedTypeChecked` in v1 (slow and noisy with Effect). SonarJS rules that need type information stay on SonarCloud until a type-aware ESLint project covers `scripts/` and `tests/`.
 - Fallow `bulletproof` (see [folder-organisation.md](../folder-organisation.md)). Pin `fallow` and `fallow-type-aware` to the same exact version (see [ci.md](../ci.md#dependencies)).

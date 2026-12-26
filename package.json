@@ -40,6 +40,7 @@
   "devDependencies": {
     "@eslint/css": "1.2.0",
     "@eslint/js": "10.0.1",
+    "@html-eslint/eslint-plugin": "0.70.0",
     "@stylexjs/eslint-plugin": "0.19.2",
     "@stylexjs/unplugin": "0.19.2",
     "@sveltejs/adapter-cloudflare": "10.1.0",
@@ -49,6 +50,7 @@
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "eslint": "10.17.0",
     "eslint-plugin-compat": "7.0.2",
+    "eslint-plugin-sonarjs": "4.2.3",
     "eslint-plugin-svelte": "3.24.1",
     "fallow": "4.0.1",
     "fallow-type-aware": "4.0.1",

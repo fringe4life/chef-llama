@@ -1,7 +1,9 @@
 import js from '@eslint/js';
 import css from '@eslint/css';
+import html from '@html-eslint/eslint-plugin';
 import stylexPlugin from '@stylexjs/eslint-plugin';
 import compat from 'eslint-plugin-compat';
+import sonarjs from 'eslint-plugin-sonarjs';
 import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import svelteParser from 'svelte-eslint-parser';
@@ -10,6 +12,12 @@ import chef from './eslint/plugin.js';
 
 const jsFiles = ['**/*.{js,mjs,cjs,ts,mts,cts,svelte}'];
 const svelteFiles = ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'];
+const sonarRecommended = /** @type {import('eslint').Linter.Config | undefined} */ (
+	/** @type {unknown} */ (sonarjs.configs?.recommended)
+);
+if (!sonarRecommended) {
+	throw new Error('eslint-plugin-sonarjs is missing configs.recommended');
+}
 
 /**
  * @param {import('eslint').Linter.Config[]} configs
@@ -37,6 +45,10 @@ export default tseslint.config(
 	},
 	...scoped(tseslint.configs.recommended, jsFiles),
 	...scoped(svelte.configs.recommended, svelteFiles),
+	{
+		...sonarRecommended,
+		files: jsFiles
+	},
 	{
 		...compat.configs['flat/recommended'],
 		files: jsFiles,
@@ -78,7 +90,15 @@ export default tseslint.config(
 		}
 	},
 	{
-		files: ['scripts/**/*.mjs', 'tests/**/*.mjs', 'eslint/**/*.js'],
+		files: ['src/app.html'],
+		plugins: { html },
+		language: 'html/html',
+		rules: {
+			'html/require-title': 'error'
+		}
+	},
+	{
+		files: ['scripts/**/*.{mjs,js,ts}', 'tests/**/*.{mjs,js,ts}', 'eslint/**/*.js'],
 		languageOptions: {
 			globals: globals.node
 		},

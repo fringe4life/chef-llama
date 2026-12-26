@@ -1,4 +1,4 @@
-import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { accessSync, constants, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -14,6 +14,22 @@ import {
 
 const ROOT = join(import.meta.dirname, '..');
 const SCRIPT = join(ROOT, 'scripts/commit-identity.mjs');
+
+function bunExecutable() {
+  if (process.execPath.endsWith('/bun') || process.execPath.endsWith('\\bun')) return process.execPath;
+  const home = process.env.HOME ?? process.env.USERPROFILE ?? '';
+  for (const candidate of [join(home, '.bun/bin/bun'), '/usr/local/bin/bun', '/usr/bin/bun']) {
+    try {
+      accessSync(candidate, constants.X_OK);
+      return candidate;
+    } catch {
+      continue;
+    }
+  }
+  throw new Error('bun executable not found at a fixed path');
+}
+
+const BUN = bunExecutable();
 const BOT = {
   authorName: BOT_NAME,
   authorEmail: BOT_EMAIL,
@@ -130,7 +146,7 @@ describe('hook CLI', () => {
   it('prepare then commit-msg accepts a valid message and rejects Proton domains', () => {
     const { cwd, file } = initHookRepo();
     writeFileSync(file, 'Add hooks\n');
-    const prepared = spawnSync('bun', [SCRIPT, 'prepare-commit-msg', file, 'message'], {
+    const prepared = spawnSync(BUN, [SCRIPT, 'prepare-commit-msg', file, 'message'], {
       cwd,
       encoding: 'utf8',
     });
@@ -144,11 +160,11 @@ describe('hook CLI', () => {
       GIT_COMMITTER_NAME: BOT_NAME,
       GIT_COMMITTER_EMAIL: BOT_EMAIL,
     };
-    const ok = spawnSync('bun', [SCRIPT, 'commit-msg', file], { cwd, encoding: 'utf8', env });
+    const ok = spawnSync(BUN, [SCRIPT, 'commit-msg', file], { cwd, encoding: 'utf8', env });
     expect(ok.status).toBe(0);
 
     writeFileSync(file, `Add hooks\n\n${REQUIRED_TRAILER}\n`);
-    const bad = spawnSync('bun', [SCRIPT, 'commit-msg', file], {
+    const bad = spawnSync(BUN, [SCRIPT, 'commit-msg', file], {
       cwd,
       encoding: 'utf8',
       env: { ...env, GIT_AUTHOR_EMAIL: 'dev@proton.me' },
@@ -162,7 +178,7 @@ describe('hook CLI', () => {
     const { cwd } = initHookRepo();
     const outside = join(cwd, 'secret.txt');
     writeFileSync(outside, 'Add hooks\n');
-    const result = spawnSync('bun', [SCRIPT, 'commit-msg', outside], {
+    const result = spawnSync(BUN, [SCRIPT, 'commit-msg', outside], {
       cwd,
       encoding: 'utf8',
     });

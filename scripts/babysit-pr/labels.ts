@@ -74,7 +74,7 @@ function seedOne(run: Run, github: string, spec: LabelSpec): SeedStep {
     if (/HTTP 404|Not Found/i.test(got.err + got.out)) return writeLabel(run, github, spec, "create");
     return { log: 'note: could not read label "' + spec.name + '" on ' + github + ": " + reason(got), failed: true };
   }
-  let existing: Existing = {};
+  let existing: Existing;
   try { existing = JSON.parse(got.out) as Existing; } catch { existing = {}; }
   const same = (existing.color ?? "").toLowerCase() === spec.color.toLowerCase() && (existing.description ?? "") === spec.description;
   if (same) return { log: 'label "' + spec.name + '": present on ' + github, failed: false };

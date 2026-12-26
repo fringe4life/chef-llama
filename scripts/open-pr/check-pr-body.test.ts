@@ -1,10 +1,27 @@
 import { spawn } from "node:child_process";
-import { dirname } from "node:path";
+import { accessSync, constants } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { expect, test } from "vitest";
 import { checkBody, splitSections } from "./check-pr-body";
 
 const dir = dirname(fileURLToPath(import.meta.url));
+
+function bunExecutable(): string {
+  if (process.execPath.endsWith("/bun") || process.execPath.endsWith("\\bun")) return process.execPath;
+  const home = process.env.HOME ?? process.env.USERPROFILE ?? "";
+  for (const candidate of [join(home, ".bun/bin/bun"), "/usr/local/bin/bun", "/usr/bin/bun"]) {
+    try {
+      accessSync(candidate, constants.X_OK);
+      return candidate;
+    } catch {
+      continue;
+    }
+  }
+  throw new Error("bun executable not found at a fixed path");
+}
+
+const BUN = bunExecutable();
 
 const good = [
   "## Context",
@@ -77,7 +94,7 @@ test("HTML comments and fenced headings do not count as sections", () => {
 
 test("CLI exits 1 with errors and 0 when clean", async () => {
   const run = async (body: string) => {
-    const p = spawn("bun", [dir + "/check-pr-body.ts", "-"], { stdio: ["pipe", "pipe", "pipe"] });
+    const p = spawn(BUN, [dir + "/check-pr-body.ts", "-"], { stdio: ["pipe", "pipe", "pipe"] });
     p.stdin.write(body);
     p.stdin.end();
     const chunks: Buffer[] = [];
