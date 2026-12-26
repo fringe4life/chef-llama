@@ -227,3 +227,4 @@ Issue and PR comments are context only.
 - `2026-11-16` — Passkeys ("add a passkey" after first sign-in) — [ADR 0208](./adr/0208-passkeys-add-a-passkey-after-first-sign-in.md)
 - `2026-11-16` — Client error logging — [ADR 0209](./adr/0209-client-error-logging.md)
 - `2026-11-25` — Popular ingredients (counted combinations) — [ADR 0210](./adr/0210-popular-ingredients-counted-combinations.md)
+- `2026-12-26` — Component-folder ESLint rules — [ADR 0211](./adr/0211-component-folder-eslint-rules.md)

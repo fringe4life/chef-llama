@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const tokens = readFileSync(join(root, 'src/lib/theme/tokens.stylex.ts'), 'utf8');
 const motion = readFileSync(join(root, 'src/lib/theme/motion.stylex.ts'), 'utf8');
-const type = readFileSync(join(root, 'src/lib/theme/typography.ts'), 'utf8');
+const type = readFileSync(join(root, 'src/lib/theme/typography.styles.ts'), 'utf8');
 const manifest = JSON.parse(readFileSync(join(root, 'typography.manifest.json'), 'utf8'));
 
 describe('Saffron tokens', () => {

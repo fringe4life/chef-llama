@@ -213,3 +213,4 @@ link here instead of restating the decision. Index: [DECISIONS.md](../DECISIONS.
 - [ADR 0208](./0208-passkeys-add-a-passkey-after-first-sign-in.md) — Passkeys ("add a passkey" after first sign-in) (2026-11-16)
 - [ADR 0209](./0209-client-error-logging.md) — Client error logging (2026-11-16)
 - [ADR 0210](./0210-popular-ingredients-counted-combinations.md) — Popular ingredients (counted combinations) (2026-11-25)
+- [ADR 0211](./0211-component-folder-eslint-rules.md) — Component-folder ESLint rules (2026-12-26)

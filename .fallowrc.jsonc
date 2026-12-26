@@ -44,6 +44,10 @@
       {
         "name": "shared",
         "patterns": ["src/shared/**", "src/lib/**"]
+      },
+      {
+        "name": "chef-eslint",
+        "patterns": ["eslint/**"]
       }
     ],
     "rules": [
@@ -77,6 +81,10 @@
       },
       {
         "from": "shared",
+        "allow": []
+      },
+      {
+        "from": "chef-eslint",
         "allow": []
       }
     ]

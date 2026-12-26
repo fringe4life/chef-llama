@@ -3,7 +3,7 @@
 	import '#lib/theme/tokens.css';
 	import '#lib/theme/tokens.stylex.ts';
 	import '#lib/theme/motion.stylex.ts';
-	import '#lib/theme/typography.ts';
+	import '#lib/theme/typography.styles.ts';
 
 	if (import.meta.env.DEV) {
 		stylexDevRuntime();

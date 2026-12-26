@@ -1,8 +1,8 @@
 <script lang="ts">
 	import * as stylex from '@stylexjs/stylex';
 	import { colors, space } from '#lib/theme/tokens.stylex.ts';
-	import { frame } from '#lib/theme/frame.ts';
-	import { typography } from '#lib/theme/typography.ts';
+	import { frame } from '#lib/theme/frame.styles.ts';
+	import { typography } from '#lib/theme/typography.styles.ts';
 
 	const styles = stylex.create({
 		page: {
