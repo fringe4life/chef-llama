@@ -177,23 +177,36 @@ function usageAndExit() {
 	process.exit(1);
 }
 
-function commitEditMsgPath() {
-	const gitPath = execFileSync(GIT_BIN, ["rev-parse", "--git-path", "COMMIT_EDITMSG"], {
-		encoding: "utf8",
-		stdio: ["ignore", "pipe", "pipe"],
-	}).trim();
-	return resolve(gitPath);
+function allowedHookFileName(file) {
+	const name = basename(String(file ?? ""));
+	if (name === "COMMIT_EDITMSG") return "COMMIT_EDITMSG";
+	if (name === "MERGE_MSG") return "MERGE_MSG";
+	if (name === "SQUASH_MSG") return "SQUASH_MSG";
+	return null;
 }
 
-function runPrepare(source) {
-	const messageFile = commitEditMsgPath();
+function hookMessagePath(name) {
+	try {
+		const gitPath = execFileSync(GIT_BIN, ["rev-parse", "--git-path", name], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "pipe"],
+		}).trim();
+		return resolve(gitPath);
+	} catch {
+		console.error("commit-identity: not a git directory");
+		process.exit(1);
+	}
+}
+
+function runPrepare(name, source) {
+	const messageFile = hookMessagePath(name);
 	const current = readFileSync(messageFile, "utf8");
 	const next = prepareCommitMessage(current, source ?? "");
 	if (next !== current) writeFileSync(messageFile, next);
 }
 
-function runCommitMsg() {
-	const message = readFileSync(commitEditMsgPath(), "utf8");
+function runCommitMsg(name) {
+	const message = readFileSync(hookMessagePath(name), "utf8");
 	const errors = checkCommitMessage(message, readGitIdentity());
 	if (errors.length === 0) return;
 	console.error("commit-msg: identity check failed");
@@ -207,8 +220,13 @@ const isMain =
 
 if (isMain) {
 	const [, , command, file, source] = process.argv;
-	if (!command || !file || basename(file) !== "COMMIT_EDITMSG") usageAndExit();
-	if (command === "prepare-commit-msg") runPrepare(source);
-	else if (command === "commit-msg") runCommitMsg();
+	const name = allowedHookFileName(file);
+	if (!command || !file) usageAndExit();
+	if (name === null) {
+		console.error("commit-identity: commit message file name is not allowed");
+		process.exit(1);
+	}
+	if (command === "prepare-commit-msg") runPrepare(name, source);
+	else if (command === "commit-msg") runCommitMsg(name);
 	else usageAndExit();
 }
