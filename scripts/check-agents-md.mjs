@@ -79,7 +79,7 @@ async function listDocsMarkdown() {
 		return out.sort((a, b) => a.localeCompare(b));
 	}
 	async function walk(dir, rel) {
-		let entries = [];
+		let entries;
 		try {
 			entries = await readdir(dir, { withFileTypes: true });
 		} catch {

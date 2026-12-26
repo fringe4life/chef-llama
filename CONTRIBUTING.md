@@ -16,6 +16,7 @@ Use bun. Pin exact dependency versions in `package.json` (no `^`, `~`, or `*`).
 - `bun run check:agents` — 30/40/120 line caps, `docs/*.md` paths, `## Decided`
   index, plus local markdown links/anchors in `AGENTS.md`, this file, and
   [`docs/DECISIONS.md`](./docs/DECISIONS.md) (`scripts/check-agents-md.mjs`)
+- `bun run build` / `bun run lint` / `bun run check` — Vite build, ESLint, svelte-check
 - `bun run test` — Vitest (`vitest run --exclude 'spikes/**'`). Never bare `bun test`.
 - `bun run ingredients:generate` / `bun run ingredients:validate` — NZ pantry seed
 

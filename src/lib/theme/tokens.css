@@ -1,0 +1,69 @@
+@import './reset.css';
+
+:root {
+	color-scheme: light dark;
+	font-synthesis: none;
+	--space-page: var(--space-5);
+}
+
+:root:has(> body[data-colorscheme='light']) {
+	color-scheme: light;
+}
+
+:root:has(> body[data-colorscheme='dark']) {
+	color-scheme: dark;
+}
+
+@media (width >= 48rem) {
+	:root {
+		--space-page: var(--space-8);
+	}
+}
+
+@layer base {
+	body {
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		line-height: var(--leading-body);
+		color: var(--foreground);
+		background: var(--background);
+	}
+
+	:focus-visible {
+		outline: var(--border-width-medium) solid var(--ring);
+		outline-offset: 2px;
+	}
+
+	dialog::backdrop {
+		background: color-mix(in oklab, var(--foreground) 40%, transparent);
+	}
+
+	[popover] {
+		background: var(--popover);
+		color: var(--popover-foreground);
+		border: var(--border-width-thin) solid var(--border);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	@layer base {
+		:root {
+			scroll-behavior: smooth;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	:root {
+		--duration-tick: 0.01ms;
+		--duration-quick: 0.01ms;
+		--duration-base: 0.01ms;
+		--duration-slow: 0.01ms;
+	}
+
+	*,
+	::before,
+	::after {
+		animation-iteration-count: 1;
+	}
+}
