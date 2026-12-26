@@ -46,7 +46,7 @@
 
 ### Avoid tiers (discouraged / restricted / hazardous)
 
-- Settled in [ADR 0095](./adr/0095-avoid-tiers-discouraged-restricted-hazardous.md) (`2026-11-17`).
+- Settled in [ADR 0095](./adr/0095-avoid-tiers-discouraged-restricted-hazardous.md) (`2026-11-17`, `2026-12-26`).
 
 ### eslint-plugin-slop: kept
 
@@ -54,7 +54,7 @@
 
 ### Pre-commit: husky + lint-staged
 
-- Settled in [ADR 0097](./adr/0097-pre-commit-husky-lint-staged.md) (`2026-11-16`).
+- Settled in [ADR 0097](./adr/0097-pre-commit-husky-lint-staged.md) (`2026-11-16`, `2026-12-26`).
 
 ### Fallow defaults
 

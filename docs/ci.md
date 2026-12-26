@@ -38,11 +38,15 @@
 
 ### Hooks
 
-- Settled in [ADR 0043](./adr/0043-hooks.md) (`2026-11-16`).
+- Settled in [ADR 0043](./adr/0043-hooks.md) (`2026-11-16`, `2026-12-26`).
+
+### Commit identity
+
+- Settled in [ADR 0211](./adr/0211-commit-identity-and-husky-hooks.md) (`2026-12-26`).
 
 ### Workflows beyond the gate
 
-- Settled in [ADR 0044](./adr/0044-workflows-beyond-the-gate.md) (`2026-11-16`).
+- Settled in [ADR 0044](./adr/0044-workflows-beyond-the-gate.md) (`2026-11-16`, `2026-12-26`).
 
 ### Repo
 
