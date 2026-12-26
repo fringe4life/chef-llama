@@ -28,7 +28,7 @@ export function listProductCanvasFiles(canvasDir = DEFAULT_CANVAS_DIR, { all = f
       return all || !NON_PRODUCT.has(name);
     })
     .map((file) => join(canvasDir, file))
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 }
 
 export function rowIsViolation(row) {
@@ -146,11 +146,71 @@ export function collectCanvas(file) {
   const data = JSON.parse(stripComments(raw));
   const name = file.split('/').pop().replace('.canvas', '');
   const nodes = [];
-  for (const [id, node] of Object.entries(data.nodes || {})) {
+  const entries = data.nodes ? Object.entries(data.nodes) : [];
+  for (const [id, node] of entries) {
     if (!node.html) continue;
-    nodes.push({ id, label: node.label || id, html: unescapeCss(node.html) });
+    nodes.push({ id, label: node.label ? node.label : id, html: unescapeCss(node.html) });
   }
   return { name, nodes };
+}
+
+const TYPE_PROPS = ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'];
+
+function textLadder(tokens) {
+  const ladder = new Map();
+  for (const [name, value] of tokens) {
+    if (!name.startsWith('--text-')) continue;
+    const px = lengthInPx(value, tokens);
+    if (typeof px === 'number') ladder.set(px.toFixed(2), name.replace('--text-', ''));
+  }
+  return ladder;
+}
+
+function sizePxOf(sizeValue, tokens, fontBase) {
+  let sizePx = sizeValue ? lengthInPx(sizeValue, tokens) : null;
+  if (typeof sizePx === 'object' && sizePx?.em) sizePx = sizePx.em * fontBase;
+  return sizePx;
+}
+
+function leadingOf(leadingValue, tokens, sizePx) {
+  if (leadingValue === undefined) return 'absent';
+  if (/^normal$/i.test(leadingValue.trim())) return 'unnamed';
+  const asNumber = unitless(leadingValue, tokens);
+  if (asNumber !== null) return Number(asNumber.toFixed(3));
+  const px = lengthInPx(leadingValue, tokens);
+  if (typeof px === 'number' && sizePx) return Number((px / sizePx).toFixed(3));
+  return 'unnamed';
+}
+
+function trackingOf(trackingValue, tokens, sizePx) {
+  if (trackingValue === undefined) return 'absent';
+  const resolved = resolveVars(trackingValue, tokens).replace(/\s+/g, '');
+  const em = /^(-?[\d.]+)em$/.exec(resolved);
+  const px = /^(-?[\d.]+)px$/.exec(resolved);
+  if (em) return Number(em[1]);
+  if (px && sizePx) return Number((Number(px[1]) / sizePx).toFixed(4));
+  if (Number(resolved) === 0 || resolved === '0') return 0;
+  return 'unnamed';
+}
+
+function rowFromDecls(canvas, node, selector, decls, conditions, tokens, fontBase, ladder) {
+  const byProperty = new Map(decls.map((d) => [d.property, d.value]));
+  if (![...byProperty.keys()].some((p) => TYPE_PROPS.includes(p))) return null;
+  const sizePx = sizePxOf(byProperty.get('font-size'), tokens, fontBase);
+  const sizeToken = typeof sizePx === 'number' ? ladder.get(Number(sizePx).toFixed(2)) ?? null : null;
+  return {
+    canvas: canvas.name,
+    node: node.id,
+    label: node.label,
+    selector: selector.replace(/\s+/g, ' ').trim().slice(0, 90),
+    conditions,
+    face: byProperty.has('font-family') ? faceOf(byProperty.get('font-family'), tokens) : 'absent',
+    sizePx: typeof sizePx === 'number' ? Number(sizePx.toFixed(2)) : null,
+    sizeToken,
+    weight: byProperty.has('font-weight') ? Number(byProperty.get('font-weight')) : null,
+    leading: leadingOf(byProperty.get('line-height'), tokens, sizePx),
+    tracking: trackingOf(byProperty.get('letter-spacing'), tokens, sizePx),
+  };
 }
 
 export function rowsFor(canvas) {
@@ -159,59 +219,10 @@ export function rowsFor(canvas) {
     const css = [...node.html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
     const tokens = rootTokens(css);
     const fontBase = unitless(tokens.get('--font-base') || '1rem', tokens) ?? 16;
-    const ladder = new Map();
-    for (const [name, value] of tokens) {
-      if (!name.startsWith('--text-')) continue;
-      const px = lengthInPx(value, tokens);
-      if (typeof px === 'number') ladder.set(px.toFixed(2), name.replace('--text-', ''));
-    }
+    const ladder = textLadder(tokens);
     const push = (selector, decls, conditions) => {
-      const byProperty = new Map(decls.map((d) => [d.property, d.value]));
-      if (![...byProperty.keys()].some((p) => ['font-family', 'font-size', 'font-weight', 'line-height', 'letter-spacing'].includes(p))) return;
-      const sizeValue = byProperty.get('font-size');
-      let sizePx = sizeValue ? lengthInPx(sizeValue, tokens) : null;
-      if (typeof sizePx === 'object' && sizePx?.em) sizePx = sizePx.em * fontBase;
-      const sizeToken = typeof sizePx === 'number' ? ladder.get(Number(sizePx).toFixed(2)) ?? null : null;
-
-      const leadingValue = byProperty.get('line-height');
-      let leading = 'absent';
-      if (leadingValue !== undefined) {
-        if (/^normal$/i.test(leadingValue.trim())) leading = 'unnamed';
-        else {
-          const asNumber = unitless(leadingValue, tokens);
-          if (asNumber !== null) leading = Number(asNumber.toFixed(3));
-          else {
-            const px = lengthInPx(leadingValue, tokens);
-            leading = typeof px === 'number' && sizePx ? Number((px / sizePx).toFixed(3)) : 'unnamed';
-          }
-        }
-      }
-
-      const trackingValue = byProperty.get('letter-spacing');
-      let tracking = 'absent';
-      if (trackingValue !== undefined) {
-        const resolved = resolveVars(trackingValue, tokens).replace(/\s+/g, '');
-        const em = /^(-?[\d.]+)em$/.exec(resolved);
-        const px = /^(-?[\d.]+)px$/.exec(resolved);
-        if (em) tracking = Number(em[1]);
-        else if (px && sizePx) tracking = Number((Number(px[1]) / sizePx).toFixed(4));
-        else if (Number(resolved) === 0 || resolved === '0') tracking = 0;
-        else tracking = 'unnamed';
-      }
-
-      rows.push({
-        canvas: canvas.name,
-        node: node.id,
-        label: node.label,
-        selector: selector.replace(/\s+/g, ' ').trim().slice(0, 90),
-        conditions,
-        face: byProperty.has('font-family') ? faceOf(byProperty.get('font-family'), tokens) : 'absent',
-        sizePx: typeof sizePx === 'number' ? Number(sizePx.toFixed(2)) : null,
-        sizeToken,
-        weight: byProperty.has('font-weight') ? Number(byProperty.get('font-weight')) : null,
-        leading,
-        tracking,
-      });
+      const row = rowFromDecls(canvas, node, selector, decls, conditions, tokens, fontBase, ladder);
+      if (row) rows.push(row);
     };
     for (const rule of parseRules(css)) push(rule.selector, declarationsOf(rule.body), rule.conditions);
     for (const match of node.html.matchAll(/style="([^"]*)"/g)) {
@@ -277,7 +288,9 @@ export function buildReport(rows, scope) {
       weights: build(weights, namedKeys.weights),
       faces: build(faces, namedKeys.faces),
     };
-    byAxis.violations = Object.fromEntries(Object.entries(byAxis).map(([axis, bucket]) => [axis, bucket.declarations - bucket.named]));
+    byAxis.violations = Object.fromEntries(
+      MANIFEST_SCOPE.map((axis) => [axis, byAxis[axis].declarations - byAxis[axis].named]),
+    );
     return byAxis;
   };
 
@@ -307,7 +320,7 @@ export function buildReport(rows, scope) {
 
   return {
     measuredAt: new Date().toISOString(),
-    scope: [...scope].sort(),
+    scope: [...scope].sort((a, b) => a.localeCompare(b)),
     declarations: rows.length,
     coverage: coverage(),
     values: {
@@ -337,7 +350,10 @@ export function runCensus({
   const report = buildReport(rows, canvases.map((c) => c.name));
   const { sizes, leadings, trackings, weights, faces } = report.buckets;
 
-  const line = (label, bucket) => `${label.padEnd(9)} ${String(bucket.distinct).padStart(3)} distinct  ${String(bucket.total).padStart(4)} decls  ${bucket.entries.slice(0, 6).map(([k, c]) => `${k} x${c}`).join(', ')}`;
+  const line = (label, bucket) => {
+    const samples = bucket.entries.slice(0, 6).map(([k, c]) => k + ' x' + c).join(', ');
+    return label.padEnd(9) + ' ' + String(bucket.distinct).padStart(3) + ' distinct  ' + String(bucket.total).padStart(4) + ' decls  ' + samples;
+  };
 
   if (!quiet) {
     console.log(`typography census  scope: ${report.scope.join(', ')}`);
@@ -380,7 +396,6 @@ function main(argv = process.argv.slice(2)) {
     return at === -1 ? fallback : argv[at + 1];
   };
 
-  void MANIFEST_SCOPE;
   const { exitCode } = runCensus({
     canvasDir: valueOf('--dir', DEFAULT_CANVAS_DIR),
     all: has('--all'),

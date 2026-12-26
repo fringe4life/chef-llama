@@ -60,7 +60,7 @@ describe('typography census --strict off-token leading/tracking', () => {
 </style><p class="p">x</p>`);
     const { report, exitCode } = runCensus({ canvasDir: dir, quiet: true, strict: true });
     expect(report.violations.length).toBeGreaterThan(0);
-    expect(report.violations.some((v) => v.leading === 1.3)).toBe(true);
+    expect(report.violations.some((v) => typeof v.leading === 'number' && Math.abs(v.leading - 1.3) < 1e-9)).toBe(true);
     expect(exitCode).toBe(1);
     expect(rowIsViolation({ sizeToken: 'sm', sizePx: 14, leading: 1.3, tracking: 'absent', weight: null, face: 'sans' })).toBe(true);
   });
@@ -71,7 +71,7 @@ describe('typography census --strict off-token leading/tracking', () => {
 </style><p class="p">x</p>`);
     const { report, exitCode } = runCensus({ canvasDir: dir, quiet: true, strict: true });
     expect(report.violations.length).toBeGreaterThan(0);
-    expect(report.violations.some((v) => v.tracking === -0.015)).toBe(true);
+    expect(report.violations.some((v) => typeof v.tracking === 'number' && Math.abs(v.tracking - -0.015) < 1e-9)).toBe(true);
     expect(exitCode).toBe(1);
     expect(rowIsViolation({ sizeToken: 'sm', sizePx: 14, leading: 'absent', tracking: -0.015, weight: null, face: 'sans' })).toBe(true);
   });

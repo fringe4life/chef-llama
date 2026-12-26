@@ -187,16 +187,15 @@ if (import.meta.main) {
   const json = args.includes("--json");
 
   let body = "";
-  let changed: string[] = [];
+  let changed: string[];
   let current: string[] = [];
-  let base = flag(args, "--base");
+  const base = flag(args, "--base");
   if (pr) {
     const v = realRun(["gh", "pr", "view", pr, "--json", "body,labels,baseRefName,files"]);
     if (v.code !== 0) { console.error("blast-radius: gh pr view failed: " + v.err.split("\n")[0]); process.exit(2); }
     const j = JSON.parse(v.out);
     body = j.body ?? "";
     current = (j.labels ?? []).map((l: { name: string }) => l.name);
-    base ??= j.baseRefName;
     changed = (j.files ?? []).map((f: { path: string }) => f.path);
   } else {
     if (!base) { console.error("usage: bun scripts/babysit-pr/blast-radius.ts (--pr <n> | --base <ref>) [--body <file>] [--dry-run] [--json]"); process.exit(2); }
@@ -238,9 +237,20 @@ if (import.meta.main) {
   if (json) console.log(JSON.stringify({ ...b, changed, current, ...diff, applied, dryRun: dry }));
   else {
     console.log("door: " + b.door + " (" + b.doorReason + ")");
-    console.log(b.size ? "blast: " + b.size + " (" + b.outside.length + " caller file(s) outside Scope" + (b.outside.length ? ": " + b.outside.join(", ") : "") + ")" : "blast: unknown (" + b.callersNote + ")");
+    let blastLine = "blast: unknown (" + b.callersNote + ")";
+    if (b.size) {
+      let outside = "";
+      if (b.outside.length) outside = ": " + b.outside.join(", ");
+      blastLine = "blast: " + b.size + " (" + b.outside.length + " caller file(s) outside Scope" + outside + ")";
+    }
+    console.log(blastLine);
     console.log("tier: " + b.tier + " (" + b.tierReason + ")");
     if (b.skipped.length) console.log("note: fallow listed no exports for " + b.skipped.join(", ") + "; callers of those files are not counted");
-    if (pr) console.log(dry ? "dry run: would add [" + diff.add.join(", ") + "] remove [" + diff.remove.join(", ") + "]" : applied.length ? "labels: " + applied.join("; ") : "labels: already correct");
+    if (pr) {
+      let labelLine = "labels: already correct";
+      if (dry) labelLine = "dry run: would add [" + diff.add.join(", ") + "] remove [" + diff.remove.join(", ") + "]";
+      else if (applied.length) labelLine = "labels: " + applied.join("; ");
+      console.log(labelLine);
+    }
   }
 }

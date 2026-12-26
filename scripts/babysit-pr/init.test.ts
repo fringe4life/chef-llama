@@ -25,6 +25,7 @@ test("creates docs/agents/pr-tiers.json once and leaves existing file unchanged"
   };
 
   const first = initRepo({ repo: dir, run });
+  expect(calls.length).toBeGreaterThan(0);
   expect(first).toContain(CONFIG_PATH + ": created");
   expect(first).toContain('label "needs-ruling": created on fringe4life/van-life');
   expect(first).toContain('label "needs-clarity": created on fringe4life/van-life');

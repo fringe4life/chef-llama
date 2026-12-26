@@ -4,7 +4,7 @@ import { DEFAULTS } from "./risk-tier";
 
 const body = [
   "## Context", "Closes #1", "Goal: x", "Docs: none", "",
-  "## Scope", "- \`src/lib/fmt/**\`", "- \`src/lib/cart.ts\`", "",
+  "## Scope", "- `src/lib/fmt/**`", "- `src/lib/cart.ts`", "",
   "## Summary", "s", "", "## Test plan", "t",
 ].join("\n");
 
