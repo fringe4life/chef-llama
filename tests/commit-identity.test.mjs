@@ -113,12 +113,24 @@ describe('checkCommitMessage', () => {
   });
 });
 
+function initHookRepo() {
+  const dir = mkdtempSync(join(tmpdir(), 'commit-identity-'));
+  const init = spawnSync('git', ['init'], { cwd: dir, encoding: 'utf8' });
+  expect(init.status).toBe(0);
+  const gitDir = spawnSync('git', ['rev-parse', '--absolute-git-dir'], {
+    cwd: dir,
+    encoding: 'utf8',
+  });
+  const file = join(gitDir.stdout.trim(), 'COMMIT_EDITMSG');
+  writeFileSync(file, 'Add hooks\n');
+  return { dir, file };
+}
+
 describe('hook CLI', () => {
   it('prepare then commit-msg accepts a valid message and rejects Proton domains', () => {
-    const dir = mkdtempSync(join(tmpdir(), 'commit-identity-'));
-    const file = join(dir, 'COMMIT_EDITMSG');
-    writeFileSync(file, 'Add hooks\n');
+    const { dir, file } = initHookRepo();
     const prepared = spawnSync('bun', [SCRIPT, 'prepare-commit-msg', file, 'message'], {
+      cwd: dir,
       encoding: 'utf8',
     });
     expect(prepared.status).toBe(0);
@@ -131,16 +143,33 @@ describe('hook CLI', () => {
       GIT_COMMITTER_NAME: BOT_NAME,
       GIT_COMMITTER_EMAIL: BOT_EMAIL,
     };
-    const ok = spawnSync('bun', [SCRIPT, 'commit-msg', file], { encoding: 'utf8', env });
+    const ok = spawnSync('bun', [SCRIPT, 'commit-msg', file], {
+      cwd: dir,
+      encoding: 'utf8',
+      env,
+    });
     expect(ok.status).toBe(0);
 
     writeFileSync(file, `Add hooks\n\n${REQUIRED_TRAILER}\n`);
     const bad = spawnSync('bun', [SCRIPT, 'commit-msg', file], {
+      cwd: dir,
       encoding: 'utf8',
       env: { ...env, GIT_AUTHOR_EMAIL: 'dev@proton.me' },
     });
     expect(bad.status).toBe(1);
     expect(bad.stderr).toContain('Proton Mail domain');
     expect(bad.stderr).not.toContain('dev@proton.me');
+  });
+
+  it('rejects a CLI path whose basename is not COMMIT_EDITMSG', () => {
+    const { dir } = initHookRepo();
+    const outside = join(dir, 'outside.txt');
+    writeFileSync(outside, 'Add hooks\n');
+    const result = spawnSync('bun', [SCRIPT, 'commit-msg', outside], {
+      cwd: dir,
+      encoding: 'utf8',
+    });
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('usage:');
   });
 });

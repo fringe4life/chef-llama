@@ -7,7 +7,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const REQUIRED_TRAILER =
@@ -177,14 +177,23 @@ function usageAndExit() {
 	process.exit(1);
 }
 
-function runPrepare(file, source) {
-	const current = readFileSync(file, "utf8");
-	const next = prepareCommitMessage(current, source ?? "");
-	if (next !== current) writeFileSync(file, next);
+function commitEditMsgPath() {
+	const gitPath = execFileSync(GIT_BIN, ["rev-parse", "--git-path", "COMMIT_EDITMSG"], {
+		encoding: "utf8",
+		stdio: ["ignore", "pipe", "pipe"],
+	}).trim();
+	return resolve(gitPath);
 }
 
-function runCommitMsg(file) {
-	const message = readFileSync(file, "utf8");
+function runPrepare(source) {
+	const messageFile = commitEditMsgPath();
+	const current = readFileSync(messageFile, "utf8");
+	const next = prepareCommitMessage(current, source ?? "");
+	if (next !== current) writeFileSync(messageFile, next);
+}
+
+function runCommitMsg() {
+	const message = readFileSync(commitEditMsgPath(), "utf8");
 	const errors = checkCommitMessage(message, readGitIdentity());
 	if (errors.length === 0) return;
 	console.error("commit-msg: identity check failed");
@@ -198,8 +207,8 @@ const isMain =
 
 if (isMain) {
 	const [, , command, file, source] = process.argv;
-	if (!command || !file) usageAndExit();
-	if (command === "prepare-commit-msg") runPrepare(file, source);
-	else if (command === "commit-msg") runCommitMsg(file);
+	if (!command || !file || basename(file) !== "COMMIT_EDITMSG") usageAndExit();
+	if (command === "prepare-commit-msg") runPrepare(source);
+	else if (command === "commit-msg") runCommitMsg();
 	else usageAndExit();
 }
