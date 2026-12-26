@@ -7,7 +7,7 @@
  */
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const REQUIRED_TRAILER =
@@ -16,6 +16,7 @@ export const BOT_NAME = "fringe4life";
 export const BOT_EMAIL = "9681404+fringe4life@users.noreply.github.com";
 
 const GIT_BIN = "/usr/bin/git";
+const HOOK_MSG_FILES = new Set(["COMMIT_EDITMSG", "MERGE_MSG", "SQUASH_MSG"]);
 const CO_AUTHOR_RE = /^co-authored-by:\s+/i;
 const PREPARE_SOURCES = new Set([
 	"",
@@ -177,14 +178,41 @@ function usageAndExit() {
 	process.exit(1);
 }
 
+function gitAbsoluteDir() {
+	try {
+		return execFileSync(GIT_BIN, ["rev-parse", "--absolute-git-dir"], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "pipe"],
+		}).trim();
+	} catch {
+		return "";
+	}
+}
+
+function resolveHookMessageFile(file) {
+	const name = basename(String(file ?? ""));
+	if (!HOOK_MSG_FILES.has(name)) {
+		console.error("commit-identity: commit message file name is not allowed");
+		process.exit(1);
+	}
+	const gitDir = gitAbsoluteDir();
+	if (gitDir === "") {
+		console.error("commit-identity: not a git directory");
+		process.exit(1);
+	}
+	return resolve(gitDir, name);
+}
+
 function runPrepare(file, source) {
-	const current = readFileSync(file, "utf8");
+	const path = resolveHookMessageFile(file);
+	const current = readFileSync(path, "utf8");
 	const next = prepareCommitMessage(current, source ?? "");
-	if (next !== current) writeFileSync(file, next);
+	if (next !== current) writeFileSync(path, next);
 }
 
 function runCommitMsg(file) {
-	const message = readFileSync(file, "utf8");
+	const path = resolveHookMessageFile(file);
+	const message = readFileSync(path, "utf8");
 	const errors = checkCommitMessage(message, readGitIdentity());
 	if (errors.length === 0) return;
 	console.error("commit-msg: identity check failed");
