@@ -27,4 +27,11 @@
 
 ### `APP_ENV`
 
-- Settled in [ADR 0128](./adr/0128-app-env.md) (`2026-12-08`).
+- Settled in [ADR 0128](./adr/0128-app-env.md) (`2026-12-08`, `2026-12-26`).
+
+## Open
+
+- Infisical environment for previews: per-PR env vs one shared `preview`.
+- How preview bots obtain Infisical-managed values, and inactive-token cleanup.
+
+Track these on [issue 127](https://github.com/fringe4life/chef-llama/issues/127).

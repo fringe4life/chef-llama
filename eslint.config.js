@@ -36,7 +36,8 @@ export default tseslint.config(
 			'node_modules/**',
 			'spikes/**',
 			'.kombai/**',
-			'.cloudflare/**'
+			'.cloudflare/**',
+			'env.d.ts'
 		]
 	},
 	{
