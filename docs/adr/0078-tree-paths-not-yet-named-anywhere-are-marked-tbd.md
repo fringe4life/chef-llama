@@ -8,7 +8,7 @@
 
 ```
 src/
-  routes/                       # Fallow "routes" zone
+  routes/                       # Fallow "app" zone
     (static)/  about pricing how-to terms privacy  llms.txt/
     (site)/    +page  recent/  recipes/[slug=slug]/  sitemap-index.xml/
     (app)/     onboarding/  pantry/  saved/  account/{,usage,packs}/
