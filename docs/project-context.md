@@ -2,7 +2,7 @@
 
 Owner: Coinnich c. GitHub: `fringe4life/chef-llama`.
 
-Settled decisions live in the topic files, indexed in [DECISIONS.md](./DECISIONS.md). This file is a briefing, not a second source.
+Settled decisions live in ADRs under [adr/](./adr/README.md), indexed in [DECISIONS.md](./DECISIONS.md). This file is a briefing, not a second source.
 
 ## Product
 

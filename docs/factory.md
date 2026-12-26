@@ -1,24 +1,21 @@
 # Software factory: architecture hunt and agent-friction review
 
-> Settled decisions live here. Open items: GitHub issues labelled `doc:factory`. Lint: [lint.md](./lint.md). Observability: [ops.md](./ops.md). Actions: [ci.md](./ci.md).
+> Settled decisions live in ADRs; this file links to them. Open items: GitHub issues labelled `doc:factory`. Lint: [lint.md](./lint.md). Observability: [ops.md](./ops.md). Actions: [ci.md](./ci.md).
 
 This is the recurring **outlet** for agent work. Comments and raw `$effect` are banned; agents instead attach a redacted transcript (or export/summary) at the end of each run, and a cron **reviewer** — not the implementer — turns repeated friction into lint rules, tests, skills, or architecture changes. Doc files stay few.
 
 ## Decided
 
-- **There is no GitHub Actions “architecture cron” on `main` today.** The repo has no `.github/workflows` yet. The planned hunts are **Cursor Automations**.
-- **Three scheduled Automations** (Coinnich, 16 Nov 2026; cap raised from 2). They are:
-  1. **Architecture hunt** — skill = Pocock `improve-codebase-architecture`, **issues only**, **PR creation off**. Model still **Composer 2.5 standard** (Fast off) unless that is later changed. Cadence (fortnightly vs weekly): `doc:factory` / `doc:ops`.
-  2. **Agent-friction retro** — the third, **separate** Automation, **every 3 days**, reviewer model **Grok 4.6 medium**, **Fast off**. (~10 runs a month.) Daily would be ideal but costs too much. Agents are the main code writers and need this built-in outlet. Folding retro into the architecture hunt is rejected (different model, prompt and cadence).
-  3. **Deps review** — monthly; it also keeps the exact `package.json` versions current (see [ci.md](./ci.md#dependencies)).
-- **No slop cron.** Prod exceptions (Workers Issues → Cursor → draft fix PR) stay a separate **event** path; do **not** poll Workers Logs from GitHub Actions (see [ops.md](./ops.md)). Hunts must not use the cook model or Workers AI (Neurons are account-wide). Premium is required. Hunts do not use a Site-Worker Cron Trigger.
-- **Do not rely on self-review alone.** The implementer stores a **redacted transcript, export, or summary**. The 3-day reviewer applies `/retro`-style criteria to those sources plus CI / review / disable / revert signals. Self-review does not grade its own friction.
-- **Transcript store:** redacted files under **`.agents/retros/` on the PR branch**. Layout: `.agents/retros/<date>-<pr-or-sha>-<agent_id>.jsonl` plus a matching `.meta.yml` (pointers, hashes, redaction status). Short pointer in the PR body only (GitHub’s practical body cap is about **65,536** characters — too small for a transcript). Do **not** merge `.agents/retros/` to `main` (keeps docs few; the reviewer reads the PR head ref). Optional Actions artifact backup (`retention-days: 30`; platform default is 90 days). Not a gist or a long-lived extra branch.
-- **Redact first** (gitleaks and/or trufflehog patterns, plus generic email, token and key patterns; personal identifiers load at runtime from the `REDACT_DENYLIST` secret, never written in the repo) — the repo is public. Replace hits with `REDACTED-<kind>` and record `redacted: true` in `.meta.yml`. If redaction fails, do not store the file.
-- **Export size:** default is a redacted full-enough export (user/assistant text, tool names, short tool results). Design cap ~**80,000 tokens** (~320 KB text); above that, keep a structured summary plus friction excerpts. Do not silently ship an unredacted dump over the cap.
-- **Export paths** (verified against Cursor docs, 16 Nov 2026): prefer `CURSOR_TRANSCRIPT_PATH` in a `stop` hook when transcripts are enabled ([Hooks](https://cursor.com/docs/hooks)); else v0 `GET /v0/agents/{id}/conversation` if a Cursor API key is in the environment (do not commit a key; [v0 API](https://cursor.com/docs/cloud-agent/api/v0)); always-available fallback is an end-of-run structured export. v1 has no REST transcript route; the SSE stream expires.
-- **Reviewer model availability:** official Automations docs say “You can select which model the cloud agent uses for your automation” ([Automations](https://cursor.com/docs/cloud-agent/automations)). The Grok 4.6 help page lists it as available in Automations ([help](https://cursor.com/help/models-and-usage/grok-4-6)). On Premium, **Fast is the default** speed tier and must be turned **off**. Effort **medium** must be set explicitly (named-model default is **high**). Confirm the **web** picker at cursor.com/automations when first wired; if medium is missing, pick Grok 4.6 standard at the lowest offered effort and record the gap — do not silently fall back to Composer 2.5 without OK.
-- **Reviewer inputs:** `.agents/retros/` on PR heads in the window; optional artifact backup; CI failures/reruns; PR review threads; `eslint-disable` / `@ts-expect-error` / `*.hazardous.*` diffs; reverts; open issues for dedupe. Cap **five** proposals; stay silent if nothing clears the threshold. Output is one draft issue or one draft PR. Each proposal is a lint, test, skill, or architecture change — never a code comment and never a new sprawling doc.
-- **No comment or doc sprawl.** Proposals become lints, tests, skills, or architecture changes. Topic files stay few. Nothing merges without Coinnich’s yes. Bot commits, if any, are co-authored `Coinnich <chefllamanz@gmail.com>` (never a personal address).
-- Pocock `/retro` is a real, user-invoked skill (`disable-model-invocation: true`) at https://github.com/mattpocock/skills/blob/main/skills/engineering/retro/SKILL.md (fetched 16 Nov 2026). The factory job is closer to his in-progress **Retro task** than to the architecture survey.
-- **Monthly retro cost (estimate, ~10 runs):** list price beyond the weekly Cursor-model pool, Grok 4.6 standard (Fast off, $2 / M input, $0.50 / M cached input, $6 / M output; Fast is $4 / $1 / $12 — do not use Fast): **~US$2.10–$4.60 / month** for tight (~80k in + 8k out, ~$0.21/run) to large (~200k in + 10k out, ~$0.46/run) packs. Inside the Premium weekly pool, cash overage may be $0, but these runs share the pool with the editor. Architecture-hunt cost is separate and depends on its cadence.
+- There is no GitHub Actions “architecture cron” on `main` today: [ADR 0064](./adr/0064-there-is-no-github-actions-architecture-cron-on-main-today.md) (`2026-11-16`)
+- Three scheduled Automations: [ADR 0065](./adr/0065-three-scheduled-automations.md) (`2026-11-16`)
+- No slop cron: [ADR 0066](./adr/0066-no-slop-cron.md) (`2026-11-16`)
+- Do not rely on self-review alone: [ADR 0067](./adr/0067-do-not-rely-on-self-review-alone.md) (`2026-11-18`)
+- Transcript store: [ADR 0068](./adr/0068-transcript-store.md) (`2026-11-18`)
+- Redact first: [ADR 0069](./adr/0069-redact-first.md) (`2026-11-18`)
+- Export size: [ADR 0070](./adr/0070-export-size.md) (`2026-11-18`)
+- Export paths: [ADR 0071](./adr/0071-export-paths.md) (`2026-11-16`)
+- Reviewer model availability: [ADR 0072](./adr/0072-reviewer-model-availability.md) (`2026-11-16`)
+- Reviewer inputs: [ADR 0073](./adr/0073-reviewer-inputs.md) (`2026-11-18`)
+- No comment or doc sprawl: [ADR 0074](./adr/0074-no-comment-or-doc-sprawl.md) (`2026-11-18`)
+- Pocock `/retro` skill: [ADR 0075](./adr/0075-pocock-retro-is-a-real-user-invoked-skill-disable-model-invo.md) (`2026-11-16`)
+- Monthly retro cost (estimate, ~10 runs): [ADR 0076](./adr/0076-monthly-retro-cost-estimate-10-runs.md) (`2026-11-18`)

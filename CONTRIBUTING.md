@@ -80,9 +80,10 @@ git config user.email "9681404+fringe4life@users.noreply.github.com"
 - Merge only a SHA that has passing required checks. If HEAD moved after the
   last green run, wait for a new one (GitHub auto-merge does this).
 
-Decisions live only in `docs/` topic files (Decided / Open), indexed in
-[`docs/DECISIONS.md`](./docs/DECISIONS.md). There are no ADRs. GitHub issues are
-short tasks that link to a topic; they never carry decisions. Grill-round issue
-comments are context only. Change a decision only by editing that Decided
-section in a PR Coinnich approves. If a task needs a decision, add it to the
-topic's Open section. See [docs/skills.md](./docs/skills.md).
+Settled decisions live in [`docs/adr/`](./docs/adr/README.md), indexed in
+[`docs/DECISIONS.md`](./docs/DECISIONS.md). Topic files link to those ADRs
+instead of restating them. GitHub issues are short tasks that link to a topic
+or ADR; they never carry decisions. Grill-round issue comments are context
+only. Change a decision only by editing its ADR in a PR Coinnich approves.
+If a task needs a decision, track it in a GitHub issue labelled `doc:<topic>`.
+See [docs/skills.md](./docs/skills.md).

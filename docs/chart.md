@@ -1,101 +1,39 @@
 # Usage chart: sideways CSS bars on `/account`
 
-> Settled decisions live here. Open items: GitHub issues labelled `doc:chart`. Tokens, colour and browser-floor rationale: [theme.md](./theme.md). Machine-readable floor: `browserslist` in [`package.json`](../package.json). `/account` scope: `doc:auth`.
+> Settled decisions live in ADRs; this file links to them. Open items: GitHub issues labelled `doc:chart`. Tokens, colour and browser-floor rationale: [theme.md](./theme.md). Machine-readable floor: `browserslist` in [`package.json`](../package.json). `/account` scope: `doc:auth`.
 
 ## Decided
 
-**The usage chart is sideways CSS bars**: rows, one per bucket, with no chart library. An earlier design ("CSS marks + popover, no chart library") lost three premises: the popover, the always-visible table of exact numbers, and the column chart. The constraints that survived are restated here in full so the chart can be built from this file alone. Background and the rejected paths were in the research note `2026-11-06-bucket-composition-states.md` (not in this repo). Kombai canvas references, all in `.kombai/canvas/chart.canvas`: `var_rail_collect_1107` (final form, 390 and 720), `var_narrow_place_1107` (value placement comparison), `var_markcount_1107` (mark-count arithmetic), `var_bucketstates_1106` (state matrix).
+The chart contract is the eight ADRs below. Canvas and rejected-path notes sit in [ADR 0027](./adr/0027-1-sideways-not-columns.md).
 
 ### 1. Sideways, not columns
-The chart is a list of rows, one per bucket, each row carrying the current period and the previous period as two bars on a shared scale. There is no column form.
 
-A paired column slot needs two 24 px marks plus the gap, so the floor is **56 px per bucket**:
-
-| Range | Buckets | Marks | Minimum width | 356 px phone | 560 px panel |
-|---|---:|---:|---|---|---|
-| Month | 4 | 8 | 224 px | fits | fits |
-| Week | 7 | 14 | 392 px | does not fit | fits, nothing spare |
-| Year | 12 | 24 | 672 px | no | no |
-
-Horizontal scroll is not an escape: it hides the comparison pair behind a gesture, fights the page's own vertical scroll, and makes a pairwise comparison depend on scroll position. Rows have no width floor — bucket count becomes row count on an axis the page already scrolls. A second, independent reason: **the column form cannot label the ghost at all**, because the label band has one position per bucket and a slot holds two marks.
-
-Cost accepted: a column chart shows the year's silhouette at a glance and a row list does not. If that silhouette is a real job it is a separate range-level summary, not a second orientation of this chart.
+- Settled in [ADR 0027](./adr/0027-1-sideways-not-columns.md) (`2026-11-17`).
 
 ### 2. Marks
-- **One element per bar**, split by a hard-stop gradient at the funding boundary with a 2 px gap; never two stacked divs.
-- **The component derives the state** and exposes it as `data-shape` — `none | gift | credit | both`. CSS cannot compare counts to zero at the floor, so the component decides and the stylesheet renders.
-- **A zero bucket keeps a 3 px tick**, not an empty space and not a floating `0`. Zero is measured; it is not absence. The tick must be present in the row form, not only in a column form.
-- **An absent or short previous period draws nothing.** A comparison that cannot be made is not shown, rather than shown hatching a caveat.
-- **A non-zero segment clamps to 3 px** so one cook is never invisible and the gap never swallows it.
-- **Previous period is the same geometry, washed** to its mark's wash token, with a faint ink rim on the previous bar only — the rim is load-bearing, since no wash of this hue reaches 3:1. Both tokens are the theme's (see below).
-- **No hatch, no `data-incomplete`.** With no short-window ghost there is nothing for it to mark.
 
-**Colour is two marks.** The gift mark paints the free segment, the credit mark the paid one; each carries a wash for the previous period and an ink for its count figure, and the bar outline is shared. The token names, values and mixes are defined once, in [theme.md § Chart marks](./theme.md#chart-marks), and are not restated here.
+- Settled in [ADR 0028](./adr/0028-2-marks.md) (`2026-11-17`).
 
 ### 3. Values are text in the chart
-Every funding count for every period is a **real text node** — not a tooltip, not a table, not generated content.
 
-Each value is **its own grid item**: `<span class="v">{n}<i>{free|paid}</i></span>`. That is what lets one set of four numbers sit under two bars at narrow width and collect into a rail at wide width; a single wrapper cannot be in two places, and duplicating the values into a second block would put the same number in the DOM twice.
-
-**Narrow (below the rail threshold):** each pair sits under its own bar, gathered at the bar's origin, words inline — `1 free` then `8 paid`. No Now/Prev headings, because position already says whose the values are.
-
-**Wide:** all four collect into a rail at the right, with `free` / `paid` as row labels and `Now` / `Prev` as column headings; the words drop out of the values. The headings earn their place only here, because the values have left the bars' rows.
-
-Placement decisions, with the numbers behind them:
-
-| Placement | Verdict |
-|---|---|
-| Gathered at the bar's origin | **Chosen.** One fixed block, same x on every row; adjacent numbers compare with each other as well as down the list; stable at any bucket size. |
-| Spread to the row edges | Rejected. Forms two columns, but 250 px apart on a phone, and the right-hand value sits at the row edge, asserting an attachment to the bar's end that is false on every row. |
-| Tied to the bar's own end | Rejected. The strongest reading when it fits — `8 paid` lands under the credit segment's end — but the pair needs ~82 px of unbreakable text, so a bucket must reach ~27% of the axis to host its own labels. Below that it degenerates into the gathered form, which makes the position of a number a function of its own value. That is a conditional, not a placement. |
+- Settled in [ADR 0029](./adr/0029-3-values-are-text-in-the-chart.md) (`2026-11-17`).
 
 ### 4. The rail is a container query, not a second component
-Same markup at both widths; the only difference is `grid-template-areas`. `container-type: inline-size` goes on the card (an element cannot query its own inline size), and the threshold is a **content-box** width, not a viewport width — the same chart in a sidebar and full-width must not share a breakpoint.
 
-```css
-.lane{                                    /* narrow */
-  grid-template-columns:24px minmax(0,1fr) auto;
-  grid-template-areas:
-    "head head head"
-    "tagN now  now"
-    ".    fN   pN"
-    "tagP prev prev"
-    ".    fP   pP";
-}
-
-@container (min-width:560px){             /* rail */
-  .lane{
-    grid-template-columns:24px minmax(0,1fr) 1.9em 2.5em 2.5em;
-    grid-template-areas:
-      "head  head  hk    hnow  hprev"
-      "tagN  now   kfree fN    fP"
-      "tagP  prev  kpaid pN    pP";
-  }
-}
-```
-
-No `display` toggles beyond the rail's own labels. No `data-form`, no `data-timeline`: the form follows the container, and the window name cannot carry the mark count anyway (a year is 12 marks now, 24 once prior-year data exists).
+- Settled in [ADR 0030](./adr/0030-4-the-rail-is-a-container-query-not-a-second-component.md) (`2026-11-17`).
 
 ### 5. Delta
-A **bare arrow aimed on an invisible clock face**: the tail is the pivot, the tip swings between the one and five o'clock positions, and no dial is drawn.
 
-- one step either way: ±32°
-- two or more: ±56°
-- unchanged: horizontal
-- no earlier period: an em dash, never a level arrow (a level arrow asserts a comparison that came out at zero)
-
-A signed numeral was rejected: beside four figures in a rail it reads as a fifth figure. An arrow is a different shape class. The value goes in the SVG's `<title>`, so the arrow is not decoration-only.
+- Settled in [ADR 0031](./adr/0031-5-delta.md) (`2026-11-17`).
 
 ### 6. Not in this design
-Tooltip · popover · CSS anchor positioning · the always-visible data table · `data-incomplete` and the hatch · the column form · any chart library.
+
+- Settled in [ADR 0032](./adr/0032-6-not-in-this-design.md) (`2026-11-17`).
 
 ### 7. Accessibility
-- The plot is a `<figure>`; the marks are `aria-hidden` decoration, and a `<figcaption>` carries the period.
-- **The values are the accessible content**, because they are text — this replaces the "table as the SC 1.1.1 equivalent" arrangement. Two paths to one number was the redundancy cost of keeping both.
-- Each bucket is a list item: the date, then the figures as text. No per-bucket control, so no tab stops inside the chart and no SC 2.5.8 question for marks.
-- The funding split is stated in words (`free` / `paid`), so colour is never the only carrier.
+
+- Settled in [ADR 0033](./adr/0033-7-accessibility.md) (`2026-11-17`).
 
 ### 8. Implementation notes
-- StyleX, static classes only; per-mark numbers arrive as custom properties on the element (`--g`, `--t`, `--pg`, `--pt`, `--max`). A count must never share a property name with a colour token — that bug silently painted nothing once already.
-- `font-variant-numeric: tabular-nums` on every figure. `font-weight: 600` is a no-op in the current mono stack (400/500/600 render identically; only 700 differs), so do not rely on weight for emphasis.
-- The bar's `block-size` is cosmetic (fixed 11 px / 9 px); **length** encodes the value.
+
+- Settled in [ADR 0034](./adr/0034-8-implementation-notes.md) (`2026-11-17`).
