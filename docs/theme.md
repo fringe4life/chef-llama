@@ -1,6 +1,6 @@
 # Theme: tokens, colour scheme, typography, z-index, motion, icons, design loop
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not.
+> Settled decisions live here. Open items: GitHub issues labelled `doc:theme`. Index: [DECISIONS.md](./DECISIONS.md).
 
 ## Decided
 
@@ -366,7 +366,7 @@ The `$effect` ban and the files-override are in [lint.md](./lint.md#effect-banne
 Prefer `gridTemplateAreas` (for example `"header" "content" "footer"` on small containers and `"header header" "sidebar content" "footer footer"` at a container query around 768 px, or the usage-chart rail in [chart.md](./chart.md)) over anonymous track grids and numeric line placement. Lint: `chef/prefer-named-grid-areas` plus numeric-line `no-restricted-syntax`, with a built-in exception for `repeat(auto-fill|auto-fit)` and minmax-only tracks (see [lint.md](./lint.md#stylex)).
 
 ### Icons
-- No icon libraries, no icon package and no sprite dependency: custom SVG only, animated with in-file CSS, `light-dark()` and `prefers-reduced-motion`. The eight cooking-method glyphs, their five parts, the form states and the size cuts are [icons.md](./icons.md).
+- Icon decisions: [icons.md](./icons.md).
 
 ### Design loop
 - Lock one repo CSS token file + one landing before any Kombai Code pass. Kombai Design mode, one `/` + token sticker, Variants 1, Passes 1. Paper MCP only after a frame is selected.

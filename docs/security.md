@@ -1,6 +1,6 @@
 # Security: rate limiting, WAF, zone hardening, secrets, supply chain
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Numbers marked "unverified" are starting points, not load-tested.
+> Settled decisions live here. Open items: GitHub issues labelled `doc:security`. Numbers marked "unverified" are starting points, not load-tested.
 
 ## Decided
 
@@ -53,7 +53,7 @@ Better Auth's built-in limiter is **off**: `rateLimit: { enabled: false }`. In B
   | `/pantry` GET | Binding | `userId` | 30 / 10 s |
   | Generate POST, free | Pool DO + binding + WAF W3 | `userId`; HMAC(IP) for burst | 3 / day signed-in; burst 5 / 10 s |
   | Generate POST, paid (Credits) | Binding + Credit DO hold; no daily cap | `userId` | 10 / 10 s |
-  | Generate / publish, **new accounts** (stricter) | Binding + DO | `userId` | tighter than paid burst (exact numbers Open; moderation approach in [product.md](./product.md#moderation-approach)) |
+  | Generate / publish, **new accounts** (stricter) | Binding + DO | `userId` | tighter than paid burst (exact numbers: `doc:security`; moderation approach in [product.md](./product.md#moderation-approach)) |
   | Save / unsave (`POST /saved?/remote=…` without JS, `/_app/remote/…` with JS; the limit runs inside the remote function) | Binding + WAF W3 (Origin) | `userId` | 20 / 10 s |
   | Checkout session create (Jobs Worker) | Binding + Credit DO starter flag | `userId` | 5 / 60 s |
   | Account deletion | Binding | `userId` | 3 / 60 s |
@@ -83,7 +83,7 @@ Better Auth's built-in limiter is **off**: `rateLimit: { enabled: false }`. In B
 
 ### Secrets and environment variables
 - **Infisical** holds every value (production, preview, local). CI deploy jobs use Infisical OIDC (`id-token: write`). Alchemy passes secrets to the Worker as `Config.Redacted`. Never D1 plaintext for BYO keys (v2, `BYO_WRAP_KEY`).
-- **Varlock** sits alongside Infisical as the schema, loader and validator (decided). How it fits next to SvelteKit 3's `defineEnvVars` is a recommendation, below under Open.
+- **Varlock** sits alongside Infisical as the schema, loader and validator (decided). How it fits next to SvelteKit 3's `defineEnvVars`: `doc:security`.
 
 ### Lint-enforced security
 - `chef/no-raw-fetch`: global `fetch` is banned; use SvelteKit's `fetch` (exceptions in [lint.md](./lint.md)).

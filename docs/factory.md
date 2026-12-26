@@ -1,6 +1,6 @@
 # Software factory: architecture hunt and agent-friction review
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Lint outlets are in [lint.md](./lint.md); production observability stays in [ops.md](./ops.md); Actions hardening in [ci.md](./ci.md).
+> Settled decisions live here. Open items: GitHub issues labelled `doc:factory`. Lint: [lint.md](./lint.md). Observability: [ops.md](./ops.md). Actions: [ci.md](./ci.md).
 
 This is the recurring **outlet** for agent work. Comments and raw `$effect` are banned; agents instead attach a redacted transcript (or export/summary) at the end of each run, and a cron **reviewer** — not the implementer — turns repeated friction into lint rules, tests, skills, or architecture changes. Doc files stay few.
 
@@ -8,7 +8,7 @@ This is the recurring **outlet** for agent work. Comments and raw `$effect` are 
 
 - **There is no GitHub Actions “architecture cron” on `main` today.** The repo has no `.github/workflows` yet. The planned hunts are **Cursor Automations**.
 - **Three scheduled Automations** (Coinnich, 16 Nov 2026; cap raised from 2). They are:
-  1. **Architecture hunt** — skill = Pocock `improve-codebase-architecture`, **issues only**, **PR creation off**. Model still **Composer 2.5 standard** (Fast off) unless that is later changed. Cadence (fortnightly vs weekly) is Open.
+  1. **Architecture hunt** — skill = Pocock `improve-codebase-architecture`, **issues only**, **PR creation off**. Model still **Composer 2.5 standard** (Fast off) unless that is later changed. Cadence (fortnightly vs weekly): `doc:factory` / `doc:ops`.
   2. **Agent-friction retro** — the third, **separate** Automation, **every 3 days**, reviewer model **Grok 4.6 medium**, **Fast off**. (~10 runs a month.) Daily would be ideal but costs too much. Agents are the main code writers and need this built-in outlet. Folding retro into the architecture hunt is rejected (different model, prompt and cadence).
   3. **Deps review** — monthly; it also keeps the exact `package.json` versions current (see [ci.md](./ci.md#dependencies)).
 - **No slop cron.** Prod exceptions (Workers Issues → Cursor → draft fix PR) stay a separate **event** path; do **not** poll Workers Logs from GitHub Actions (see [ops.md](./ops.md)). Hunts must not use the cook model or Workers AI (Neurons are account-wide). Premium is required. Hunts do not use a Site-Worker Cron Trigger.

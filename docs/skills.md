@@ -1,6 +1,6 @@
 # Agent skills: Matt Pocock's skills in the repo
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Automations that use these skills are in [factory.md](./factory.md) and [ops.md](./ops.md).
+> Settled decisions live here. Open items: GitHub issues labelled `doc:skills`. Automations: [factory.md](./factory.md), [ops.md](./ops.md).
 
 Sources (read 16 Nov 2026 NZDT): the [mattpocock/skills README](https://github.com/mattpocock/skills) at commit `5863806` (12 Nov 2026), the `skills` CLI 1.8.1 README and agent table, and Cursor's [Agent Skills](https://cursor.com/docs/context/skills) docs.
 

@@ -1,6 +1,6 @@
 # Cursor hooks: Fallow, lint and other checks for agents
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Git hooks (husky + lint-staged) are in [lint.md](./lint.md#pre-commit-husky--lint-staged); CI is in [ci.md](./ci.md).
+> Settled decisions live here. Open items: GitHub issues labelled `doc:cursor-hooks`. Git hooks: [lint.md](./lint.md#pre-commit-husky--lint-staged). CI: [ci.md](./ci.md).
 
 Source: Cursor docs, [Hooks](https://cursor.com/docs/agent/hooks) (read 16 Nov 2026 NZDT). Event names, fields and limits below are from that page, not from memory.
 

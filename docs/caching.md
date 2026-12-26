@@ -1,6 +1,6 @@
 # Caching and 0-JS public pages
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not.
+> Settled decisions live here. Open items: GitHub issues labelled `doc:caching`. Index: [DECISIONS.md](./DECISIONS.md).
 
 ## Decided
 
@@ -21,10 +21,10 @@
 
 ### Edge TTL for recipes
 - **v1 baseline for every public recipe:** **browser 300, edge 2592000 (30 days), no `swr`**, tag `recipe-{ulid}`.
-- The old split (**Popular recipes: edge one year (31536000)** vs not-on-Popular 30 days) is **dropped**. v1 has **Recent** (date-sorted published list, short cache) and no Popular *recipe* ranking; counted Popular ingredients are **v2**.
+- The old split (**Popular recipes: edge one year (31536000)** vs not-on-Popular 30 days) is **dropped**. v1 public list: [product.md](./product.md#recent). v2 Popular: [v2.md](./v2.md).
 - Not needed for cost (see above): the 30-day edge TTL is an explicit upper bound that still holds if deploys become rare or cross-version caching is ever turned on. A miss after 30 days costs one Worker run and one D1 read.
 - Size estimate behind it: a measured stub recipe page was 1,426 B raw (610 B brotli); a full recipe is likely 5–10 KB raw. Even 1,000 new recipes a day for a year is about 365,000 pages × 10 KB ≈ 3.7 GB, at no storage cost.
-- **Private / unpublished** recipes are never `publicCache`d (owner-only or 404 — see [product.md](./product.md#publish-and-privacy)).
+- **Private / unpublished** recipes are never `publicCache`d ([product.md](./product.md#publish-and-privacy)).
 
 ### `publicCache(event, { browser, edge, swr?, tags })` is the only way to cache
 - Lives in `#lib/server/cache`. Throws unless the route is under `(static)` or `(site)` and the method is GET/HEAD.
@@ -53,7 +53,7 @@
 - **Recent** must stay edge SSR (D1 date query). Short TTL keeps new publishes visible without a purge cron (optional purge of tag `recent` on publish is tracked under `doc:caching`).
 - Public layouts never import auth, and `getSession` never runs on public routes. The shared `Nav.svelte` has a plain Sign in link.
 - Do not add ogygia or `OGYGIA_SECRET`. Measured: the ogygia runtime is about 22 KB brotli, against about 0.5–0.8 KB HTML + about 0.6 KB CSS for a 0-JS page.
-- Public bodies are byte-identical with and without a session cookie. Published recipe HTML never includes Diet / avoid-list / profile fields ([product.md](./product.md#publish-and-privacy)).
+- Public bodies are byte-identical with and without a session cookie. Published HTML: [product.md](./product.md#publish-and-privacy).
 
 ### Cache purge route
 - **Why a service binding:** Workers Cache belongs to the Worker that filled it. Only code running in the **Site Worker's** default entrypoint can purge it; another Worker can't, and a zone purge (dashboard or API) doesn't touch it. The Site Worker runs `cache.purge({ tags })` (imported from `cloudflare:workers`) when called over a service binding. The cache is shared across every way the Worker is invoked, so a purge run inside a binding request clears what public requests cached.
@@ -61,7 +61,7 @@
   - It is meant to be reached **only through the service binding** (from account deletion, publish/unpublish, report-hide, and from a cron Worker when one exists for **v2** Popular ingredients). No custom domain, route or `workers.dev` hostname exists for it, and it is not linked or listed anywhere.
   - The Site Worker's public hostname still serves every path, so the route also rejects anything that didn't come through the binding: a WAF condition blocks `/__internal/*` at the zone (binding calls don't pass through the zone; it is folded into the existing W2 block rule so W5 stays spare, see [security.md](./security.md#rate-limiting)), the handler requires a shared secret header (from Infisical, see [security.md](./security.md#secrets-and-environment-variables)), accepts only POST with a JSON list of tags matching the `CacheTag` pattern, and answers anything else with a plain 404. It never sets cache headers (the default-deny hook makes it `private, no-store`).
 - Account deletion uses this route for `recipe-{ulid}` tags (and `recent` if that Cook’s publishes were listed).
-- **No weekly Popular snapshot cron in v1.** Recent is a live (short-cached) query. Counted Popular ingredients (KV `POPULAR`, weekly rebuild, `sitemap-popular.xml`) are **v2** — see [v2.md](./v2.md). No cron ping of `/` to keep it warm. Query strings on `/recent` redirect to the clean URL.
+- **No weekly Popular snapshot cron in v1.** Recent is a live (short-cached) query ([product.md](./product.md#recent)). v2 Popular: [v2.md](./v2.md). No cron ping of `/`. Query strings on `/recent` redirect to the clean URL.
 
 ### Kit 3.2 param matchers
 - A single `src/params.ts` using `defineParams` from `@sveltejs/kit/params`, with Valibot schemas from `#lib/schemas/*` and the brands `RecipeSlug`, `RecipeId`, `UserId`, and `DietId`. Matchers run on the server **and** in the browser, so they never import `#lib/server/*`. A matcher miss is a 404 before load (no-store via the hook). No `src/id-patterns.ts`. Mirrors dollar-holler `src/params.ts` + `#lib/schemas/cursor-id.ts`. See [data.md](./data.md#brands-enter-by-a-guard).

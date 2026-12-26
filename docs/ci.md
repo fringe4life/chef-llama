@@ -1,6 +1,6 @@
 # CI, hooks, dependencies, GitHub Actions
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Previews are in [previews.md](./previews.md), security in [security.md](./security.md), lint rules in [lint.md](./lint.md), the software-factory and agent-friction jobs in [factory.md](./factory.md).
+> Settled decisions live here. Open items: GitHub issues labelled `doc:ci`. Previews: [previews.md](./previews.md). Security: [security.md](./security.md). Lint: [lint.md](./lint.md). Factory: [factory.md](./factory.md).
 
 ## Decided
 

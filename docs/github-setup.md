@@ -27,7 +27,7 @@ Do not invent a production domain.
 
 ## Cloud Agent skills (not GitHub)
 
-Matt Pocock / `grill-with-docs` already live on Fedora at `/home/cc/.agents/skills/`. Cursor **does not** copy that folder to Cloud Agents ([Skills](https://cursor.com/docs/skills)). **Accepted:** copy the grill set into **larder** `.agents/skills/` (not committed yet). `.cursor/environment.json` has **no** skills key.
+Install and location: [skills.md](./skills.md#where-skills-live).
 
 ## Issue index (workstreams)
 
