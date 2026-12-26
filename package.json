@@ -25,6 +25,7 @@
     "check": "svelte-kit sync && svelte-check --tsgo --tsconfig ./tsconfig.json --output machine",
     "test": "vitest run --exclude 'spikes/**'",
     "check:agents": "bun scripts/check-agents-md.mjs",
+    "fallow": "svelte-kit sync && fallow audit",
     "ingredients:generate": "node scripts/generate-nz-pantry.mjs",
     "ingredients:validate": "node scripts/validate-nz-pantry.mjs"
   },
@@ -49,6 +50,8 @@
     "eslint": "10.17.0",
     "eslint-plugin-compat": "7.0.2",
     "eslint-plugin-svelte": "3.24.1",
+    "fallow": "4.0.1",
+    "fallow-type-aware": "4.0.1",
     "globals": "17.15.1",
     "husky": "9.1.7",
     "lightningcss": "1.33.0",

@@ -1,0 +1,84 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "minimumVersion": "4.0.1",
+  "typeAware": {
+    "enabled": true,
+    "projects": ["tsconfig.json"],
+    "require": "best-effort"
+  },
+  "audit": {
+    "gate": "new-only"
+  },
+  "boundaries": {
+    "preset": "bulletproof",
+    "zones": [
+      {
+        "name": "primitives",
+        "patterns": ["src/shared/components/primitives/**"]
+      },
+      {
+        "name": "patterns",
+        "patterns": ["src/shared/components/patterns/**"]
+      },
+      {
+        "name": "theme",
+        "patterns": ["src/lib/theme/**"]
+      },
+      {
+        "name": "server",
+        "patterns": ["src/lib/server/**"]
+      },
+      {
+        "name": "app",
+        "patterns": ["src/app/**"]
+      },
+      {
+        "name": "routes",
+        "patterns": ["src/routes/**"]
+      },
+      {
+        "name": "features",
+        "patterns": ["src/features/**"],
+        "autoDiscover": ["src/features"]
+      },
+      {
+        "name": "shared",
+        "patterns": ["src/shared/**", "src/lib/**"]
+      }
+    ],
+    "rules": [
+      {
+        "from": "primitives",
+        "allow": ["theme", "shared"]
+      },
+      {
+        "from": "patterns",
+        "allow": ["primitives", "theme", "shared"]
+      },
+      {
+        "from": "theme",
+        "allow": ["shared"]
+      },
+      {
+        "from": "server",
+        "allow": ["shared"]
+      },
+      {
+        "from": "app",
+        "allow": ["features", "shared", "server", "theme", "primitives", "patterns"]
+      },
+      {
+        "from": "routes",
+        "allow": ["features", "shared", "server", "theme", "primitives", "patterns"]
+      },
+      {
+        "from": "features",
+        "allow": ["shared", "server", "theme", "primitives", "patterns"]
+      },
+      {
+        "from": "shared",
+        "allow": []
+      }
+    ]
+  }
+}

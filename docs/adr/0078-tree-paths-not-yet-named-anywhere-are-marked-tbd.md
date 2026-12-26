@@ -1,14 +1,14 @@
 # Tree (paths not yet named anywhere are marked TBD)
 
 - Status: Accepted
-- Date: 2026-11-16
+- Date: 2026-11-16, 2026-12-26
 - Topic: [docs/folder-organisation.md#tree-paths-not-yet-named-anywhere-are-marked-tbd](../folder-organisation.md#tree-paths-not-yet-named-anywhere-are-marked-tbd)
 
 ## Decision
 
 ```
 src/
-  routes/                       # Fallow "app" zone
+  routes/                       # Fallow "routes" zone
     (static)/  about pricing how-to terms privacy  llms.txt/
     (site)/    +page  recent/  recipes/[slug=slug]/  sitemap-index.xml/
     (app)/     onboarding/  pantry/  saved/  account/{,usage,packs}/
@@ -16,6 +16,8 @@ src/
   features/
     diet/                       # v1 feature, Diet DO
   shared/                       # chip canonicalizer, string-only
+    components/primitives/      # Fallow zone; may import theme and shared
+    components/patterns/        # may import primitives, theme, and shared
   lib/
     id.ts                       # newId()
     schemas/                    # Valibot (#lib/schemas/*)

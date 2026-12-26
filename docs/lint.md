@@ -6,7 +6,7 @@
 
 ### Stack
 
-- Settled in [ADR 0085](./adr/0085-stack.md) (`2026-11-16`).
+- Settled in [ADR 0085](./adr/0085-stack.md) (`2026-11-16`, `2026-12-26`).
 
 ### Cache / public-page rules
 
@@ -58,4 +58,4 @@
 
 ### Fallow defaults
 
-- Settled in [ADR 0098](./adr/0098-fallow-defaults.md) (`2026-11-16`).
+- Settled in [ADR 0098](./adr/0098-fallow-defaults.md) (`2026-11-16`, `2026-12-26`).

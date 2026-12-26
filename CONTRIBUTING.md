@@ -18,6 +18,7 @@ Use bun. Pin exact dependency versions in `package.json` (no `^`, `~`, or `*`).
   [`docs/DECISIONS.md`](./docs/DECISIONS.md) (`scripts/check-agents-md.mjs`)
 - `bun run build` / `bun run lint` / `bun run check` — Vite build, ESLint, svelte-check
 - `bun run test` — Vitest (`vitest run --exclude 'spikes/**'`). Never bare `bun test`.
+- `bun run fallow` — Fallow `audit` (new-only PR gate).
 - `bun run ingredients:generate` / `bun run ingredients:validate` — NZ pantry seed
 
 Do not skip Git hooks (`--no-verify`, `HUSKY=0`); fix the lint error.

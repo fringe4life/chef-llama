@@ -1,7 +1,7 @@
 # Stack
 
 - Status: Accepted
-- Date: 2026-11-16
+- Date: 2026-11-16, 2026-12-26
 - Topic: [docs/lint.md#stack](../lint.md#stack)
 
 ## Decision
@@ -16,4 +16,4 @@
   - `@eslint/css` (`css/use-baseline` at `error` with `{ available: 2024 }` on `*.css`)
   - local `chef/*`
 - No `recommendedTypeChecked` in v1 (slow and noisy with Effect).
-- Fallow `bulletproof` (see [folder-organisation.md](../folder-organisation.md)). Fallow is currently `3.43.1`; pin it exactly when coding starts (see [ci.md](../ci.md#dependencies)).
+- Fallow `bulletproof` (see [folder-organisation.md](../folder-organisation.md)). Pin `fallow` and `fallow-type-aware` to the same exact version (see [ci.md](../ci.md#dependencies)).
