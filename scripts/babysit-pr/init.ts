@@ -5,20 +5,12 @@ import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { flag } from "../open-pr/flag";
 import { DEFAULTS } from "./risk-tier";
+import { seedLabels } from "./labels";
 
 export type Run = (cmd: string[]) => { code: number; out: string; err: string };
 
 export const CONFIG_PATH = "docs/agents/pr-tiers.json";
-const LABELS = [
-  { name: "needs-ruling", description: "PR requires a human ruling between options", color: "D93F0B" },
-  { name: "needs-clarity", description: "PR intent, scope, or linked docs are unclear", color: "FBCA04" },
-  // Blast radius labels, written only by scripts/babysit-pr/blast-radius.ts.
-  { name: "door:one-way", description: "Blast radius: hard to reverse after merge", color: "B60205" },
-  { name: "door:two-way", description: "Blast radius: easy to reverse after merge", color: "0E8A16" },
-  { name: "blast:small", description: "Blast radius: no caller files outside Scope", color: "C2E0C6" },
-  { name: "blast:medium", description: "Blast radius: 1 to 4 caller files outside Scope", color: "FBCA04" },
-  { name: "blast:high", description: "Blast radius: 5 or more caller files outside Scope", color: "D93F0B" },
-] as const;
+
 
 const realRun: Run = (cmd) => {
   const r = Bun.spawnSync(cmd);
@@ -52,26 +44,7 @@ export function initRepo(opts: { repo: string; github?: string; run?: Run }): st
     return logs;
   }
 
-  const auth = run(["gh", "auth", "status"]);
-  if (auth.code !== 0) {
-    logs.push("note: gh is not authenticated; labels not ensured on " + github + ". Run gh auth login, then rerun.");
-    return logs;
-  }
-
-  for (const label of LABELS) {
-    const r = run([
-      "gh", "label", "create", label.name,
-      "--repo", github,
-      "--description", label.description,
-      "--color", label.color,
-      "--force",
-    ]);
-    if (r.code !== 0) {
-      logs.push('note: could not ensure label "' + label.name + '" on ' + github + ": " + r.err.trim().split("\n")[0]);
-    } else {
-      logs.push('label "' + label.name + '": ensured on ' + github);
-    }
-  }
+  logs.push(...seedLabels(run, github));
   return logs;
 }
 
