@@ -1,6 +1,6 @@
 # Lint and static guardrails
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Logging mechanics: [ops.md § Logging](./ops.md#logging). StyleX tokens: [theme.md](./theme.md).
+> Settled decisions live here. Open items: GitHub issues labelled `doc:lint`. Logging: [ops.md](./ops.md#logging). Tokens: [theme.md](./theme.md).
 
 ## Decided
 
@@ -131,7 +131,7 @@ Agents use these three names. Each tier's **rule list will grow over time** (the
 | Tier | Name | Hatch | ESLint | CI | Retro / self-review |
 |---|---|---|---|---|---|
 | A — not preferred | **discouraged** | `eslint-disable-next-line <rule> -- <reason>` only (`require-description`) | **error** | Fails until fixed or disabled with a reason. Keep `--max-warnings=0` in lint-staged, the Cursor `stop` hook and CI (a `warn` would also fail under that flag). | The 3-day retro counts new disable comments in this set. A rising count means "improve the default or add a skill," not a new doc file. |
-| B — moderately bad | **restricted** | Same disable-comment format | **error** | Same as A; a pull request that adds more than a small number of restricted disables can get a sticky comment (threshold Open). | Counted in a separate bucket from discouraged. |
+| B — moderately bad | **restricted** | Same disable-comment format | **error** | Same as A; a pull request that adds more than a small number of restricted disables can get a sticky comment (threshold: `doc:lint`). | Counted in a separate bucket from discouraged. |
 | C — almost always misused | **hazardous** | File suffix `*.hazardous.svelte` / `*.hazardous.ts` / `*.hazardous.svelte.ts` only. `no-restricted-disable` on these rules so a one-line disable cannot bypass the hatch. | **error**, off only in the suffix files (and the existing `scripts/*.mjs` exception for `console`) | Existing `flag-hazardous-files.yml`: label + sticky comment; the job does not fail (lint already failed if the rune or `console` is used outside the hatch). | New or renamed `*.hazardous.*` files are a first-class retro input. |
 
 Starting lists (will grow):

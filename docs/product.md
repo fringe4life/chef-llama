@@ -1,6 +1,6 @@
 # Product: job, routes, Diet, Recent, Try me, onboarding, pending, errors
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Vocabulary is in `docs/GLOSSARY.md` (kept as is). Payments are in [payments.md](./payments.md), the cook and prompt in [ai.md](./ai.md), caching in [caching.md](./caching.md). Ads exploration (not a decision): [ads.md](./ads.md).
+> Settled decisions live here. Open items: GitHub issues labelled `doc:product`. Vocabulary: [GLOSSARY.md](./GLOSSARY.md). Payments: [payments.md](./payments.md). Cook: [ai.md](./ai.md). Cache: [caching.md](./caching.md). Ads (not a decision): [ads.md](./ads.md).
 
 ## Decided
 
@@ -21,7 +21,7 @@
 | Group | Routes | Notes |
 |---|---|---|
 | `(static)` | `/about` `/pricing` `/how-to` `/terms` `/privacy` `/llms.txt` | prerender, `csr=false` |
-| `(site)` | `/` (**Try me** starter pantries + HTML links → `/pantry?i=`), `/recent` (**Recent** — date-sorted published recipes), `/recipes/[slug=slug]`, `/sitemap-index.xml` | edge SSR, `csr=false`, Workers Cache. v1 public recipe list is **Recent**, not Popular ranking. Counted Popular ingredients stay **v2** ([v2.md](./v2.md)). |
+| `(site)` | `/` (**Try me** starter pantries + HTML links → `/pantry?i=`), `/recent` (**Recent** — date-sorted published recipes), `/recipes/[slug=slug]`, `/sitemap-index.xml` | edge SSR, `csr=false`, Workers Cache. Public list: [Recent](#recent). v2 Popular: [v2.md](./v2.md). |
 | — | `/sign-in`, `/api/auth/[...all]`, `robots.txt` | `/sitemap.xml` is a build-time static asset from svelte-sitemap, not a Kit route (see [seo.md](./seo.md#sitemaps)) |
 | `(app)` | `/onboarding` `/pantry` `/saved` `/account` `/account/usage` `/account/packs` | signed in, `csr=true`, `private, no-store` |
 - Folder layout: [folder-organisation.md](./folder-organisation.md).
@@ -49,7 +49,7 @@
 - **Dedupe against pantry chips:** when a cook chip resolves (canonical name or alias via the NZ pantry seed) to one of the user’s staples, do **not** add a second chip. Show a short inline note (for example “Olive oil is already in your staples”) and clear the input. Never block or scold.
 - Autocomplete **hides** staples or **greys** them with a **staple** tag.
 - The **server also dedupes** so the AI prompt lists each ingredient only once.
-- Exact edit UX (onboarding vs Diet settings) and max list length remain Open.
+- Exact edit UX (onboarding vs Diet settings) and max list length: `doc:product`.
 
 ### Diet
 - **Required** before the first Generate: completed via **`/onboarding`** (Diet #1).
@@ -58,14 +58,7 @@
 - **Dietary requirements, and there are eight** (24 Nov 2026; the field is not called Flags). Four whole-dish rules — `vegan`, `vegetarian`, `pescatarian`, `halal` — then `gluten_free`, `dairy_free`, `keto`, `paleo`. All eight are hard, and they split from the avoid list by *reason* rather than strength: an allergy is a reaction, a requirement is a standing choice, so `dairy_free` and the `milk` avoid entry can both be true and mean different things, and `gluten_free` is not the same limit as the `wheat` avoid entry. Effect-level duplicates are deliberate. `vegan` and `vegetarian` are also read from the pantry seed's intrinsic `diets`; the other six travel as prompt rules with the label disclaimer, never as per-item pantry tags. **`vegan` implies `vegetarian`, and the implied rule stays selectable** rather than being locked or annotated — the pair is normalised on save, so the stored Diet holds `vegan` alone. Board: `onboarding.canvas#var_diet3`.
 
 - **Skill level** is a v1 Diet field with **three levels**, plus a **this-run toggle** on `/pantry`. It steers the cook: technique choice, step detail, whether steps may run in parallel, and time estimates. Exact level labels are Open.
-- **Cooking method and devices** (v1 Diet fields; Valibot shape, also in [data.md](./data.md) / [ai.md](./ai.md)):
-
-  ```ts
-  method: v.picklist(['fry-pan','saucepan','oven','air-fryer','slow-cooker','pressure-cooker','grill','no-cook'])
-  devices: v.optional(v.pipe(v.array(methodEnum), v.maxLength(3)))
-  ```
-
-  Product intent: devices the Cook **owns** (from onboarding) constrain feasibility; a **primary** `method`, plus optionally a **second** device for that cook. The schema allows up to three entries in `devices`; v1 UI aims at primary + one optional second. This-run toggles may change method / devices for one Generate.
+- **Cooking method and devices** (v1 Diet fields). Valibot shape: [data.md](./data.md#query-layer-and-validation). Glyphs and labels: [icons.md](./icons.md#the-eight-cooking-methods). Devices the Cook **owns** (from onboarding) constrain feasibility; a **primary** `method`, plus optionally a **second** device for that cook. Schema `devices` max length is 3; v1 UI aims at primary + one optional second. This-run toggles may change method / devices for one Generate.
 - **Avoid list (no curated allergen tags on pantry items).** The Cook lists ingredients **or selectable group chips** (`dairy`, `wheat`) to avoid. Code **blocks** pantry chips whose canonical slug or alias matches an avoid entry. Group chips expand via parent links: `wheat` → `parent === "wheat"`; `dairy` → `parent === "dairy"` **or** `intrinsic.dairy` (so bakery with wheat parent + dairy flag is covered by both). Seed rows carry **no** `allergens[]` / `may contain` data. **UI must tell Cooks they are responsible for checking their own product labels** — the seed is not a medical allergen database. A blocked chip is **swapped** and highlighted, never used as-is. This-run toggles may tighten or loosen diet **flags** (for example drop vegetarian for one cook) and change servings, time, kcal, skill, method, and devices, but they can **never** remove or ignore an avoid-list entry.
 
 - **Multi-Diet in v1:** `/pantry` has a Diet switcher that sets the active Diet before Generate. Cooks can add, rename, edit, and delete Diets. Deleting the active Diet falls back to another remaining Diet. Each Recipe records which Diet it was cooked for (internal only on public pages).
@@ -75,7 +68,7 @@
 - v1’s public recipe list is **Recent**: a **date-sorted** query of **published** recipes (newest first). It replaces the old Popular *recipe* ranking (impractical: no live ranking, no HN gravity, no save/view counts).
 - **Short Workers Cache**, **no cron**, **no ranking snapshot**, **no KV Popular rebuild**. Cache TTLs: [caching.md](./caching.md#headers-by-route).
 - Route: **`/recent`** under `(site)`, edge SSR, `csr=false`, 0 JS. Cards are SSR HTML linking to `/recipes/[slug]`.
-- Counted **Popular ingredients** (canonical IDs, pairs/triples, cron, cache, sitemap) remains **v2** — see [v2.md](./v2.md).
+- Counted **Popular ingredients**: [v2.md](./v2.md).
 
 ### Try me
 - Curated starter pantries on **`/`** so a Cook can tap once, land on `/pantry` with chips prefilled, and still **Generate with their own Diet**. Complementary to Recent (Recent lists published recipes; Try me seeds pantries).
@@ -174,10 +167,10 @@ Publish to Recent only when:
 - Living feature-detect (`light-dark`, `showModal`, `popover`, `sessionStorage`) before a Checkout Session (see [payments.md](./payments.md)).
 
 ### Icons
-- No Lucide / Simple Icons / Tabler / Phosphor / Iconify. Chrome pictograms are custom animated SVG. OAuth marks come from official kits (see [theme.md](./theme.md#icons)). **Kombai owns icon artwork**; there is no separate icons topic file.
+- [icons.md](./icons.md). Theme: [theme.md](./theme.md#icons).
 
 ### Tools vs buttons
 - `add_ingredients`, `remove_ingredients` and `topup` are free. `make_recipe` costs 1 Credit after the gift. The brochure chat composer is rejected.
 
 ### Automations
-- **Three scheduled Cursor Automations**: architecture hunt, **agent-friction retro every 3 days** (the third Automation) on Grok 4.6 medium, and the monthly deps review. **No slop cron**; `eslint-plugin-slop` runs in lint instead (see [lint.md](./lint.md)). Details: [factory.md](./factory.md); ops summary: [ops.md](./ops.md).
+- [factory.md](./factory.md). Ops: [ops.md](./ops.md).

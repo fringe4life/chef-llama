@@ -1,6 +1,6 @@
 # Branch previews
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not.
+> Settled decisions live here. Open items: GitHub issues labelled `doc:previews`. Index: [DECISIONS.md](./DECISIONS.md).
 
 ## Decided
 - Mechanism: **Alchemy per-PR stages** `pr-{n}`, each with an isolated copy of every resource: Worker, both D1s, DO namespaces including the pool DO, and KV. Production bindings are never attached.

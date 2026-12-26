@@ -1,6 +1,6 @@
 # SEO: indexing, sharing, head tags, sitemaps, robots.txt, AI crawlers and agents
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. How public pages are cached (Workers Cache, `publicCache`, tags) is in [caching.md](./caching.md).
+> Settled decisions live here. Open items: GitHub issues labelled `doc:seo`. Cache: [caching.md](./caching.md).
 
 ## Decided
 
@@ -11,17 +11,16 @@
 ### What is indexed
 | Route | Index | Notes |
 |---|---|---|
-| `/`, `/recent` | yes | Edge SSR + Workers Cache. `/` lists curated **Try me** starter pantries; `/recent` lists date-sorted **published** recipes (see [product.md](./product.md#recent); [caching.md](./caching.md)) |
+| `/`, `/recent` | yes | Edge SSR + Workers Cache. `/` is Try me; `/recent` is published recipes ([product.md](./product.md#recent); [caching.md](./caching.md)) |
 | `/about` `/pricing` `/how-to` `/terms` `/privacy` | yes | Prerendered `(static)` pages |
 | `/recipes/[slug]` | **`noindex`** | Every generated recipe stays `noindex` by default. Listing on Recent does **not** flip robots. |
 | `/pantry` `/saved` `/sign-in` `/onboarding` `/account` | no | Session pages: `noindex` and `robots.txt` Disallow where applicable |
 
-- **Publish defaults:** free-tier recipes are eligible for **Recent** by default after moderation / quality gates; paid Cooks may opt out (private). See [product.md](./product.md#publish-and-privacy). Unpublished / private recipes are not on Recent and are not treated as public brochure HTML.
-- **`/recipes/[slug]` is never auth-gated for published rows:** gating would break link previews (Facebook's `facebookexternalhit`, Slack, iMessage fetch anonymously). Private / unpublished behaviour is Open in product.
-- **Public recipe HTML never exposes** profile, Diet, avoid list, or medical diets ([product.md](./product.md#publish-and-privacy)).
+- **Publish defaults** and public HTML: [product.md](./product.md#publish-and-privacy). Unpublished / private recipes are not on Recent.
+- **`/recipes/[slug]` is never auth-gated for published rows:** gating would break link previews (Facebook's `facebookexternalhit`, Slack, iMessage fetch anonymously). Private / unpublished behaviour: `doc:product`.
 - **`noindex` with a robots meta tag, not a `robots.txt` Disallow**, on recipe pages, so crawlers can fetch the page and see the `noindex`.
-- **No weekly Popular purge / recipe robots flip in v1** — there is no Popular *recipe* ranking list. Account deletion and report-hide still purge cache tags ([caching.md](./caching.md#cache-purge-route)). Counted Popular ingredients are **v2** ([v2.md](./v2.md)).
-- One canonical URL per published recipe: `/recipes/{title}-{8-char suffix}`. A bare suffix or wrong title part gets a SvelteKit `redirect(301)` to the canonical slug; unknown is 404; deleted is 410. None of these are cached (see [data.md](./data.md) and [caching.md](./caching.md#headers-by-route)).
+- **No weekly Popular purge / recipe robots flip in v1.** Cache tags: [caching.md](./caching.md#cache-purge-route). v2 Popular: [v2.md](./v2.md).
+- Canonical recipe URLs: [data.md](./data.md#recipe-slugs). Uncached 301/404/410: [caching.md](./caching.md#headers-by-route).
 
 ### Head tags
 - **Kit's own `<svelte:head>`**, with values from `load`, not from remote functions. **No SEO library:** not `svelte-seo` (its 2.0 tests pin Kit 2, and its JSON-LD support would go unused), not `svelte-meta-tags`.
@@ -63,4 +62,4 @@
 - **v1: agents get the same 0-JS HTML as everyone.** Public pages are small server-rendered HTML with no client JS, so agents that fetch a URL can already read them. No separate agent API.
 
 ### Crawlers hit the cache, not the database
-- Crawler GETs on public pages should be Workers Cache hits, so search traffic never touches D1, KV or Vectorize on a HIT. `/recent` has a **short** TTL so misses are expected more often than for static Try me. Public pages send no `Set-Cookie` and no `Vary: Cookie`, and their bodies are the same for every visitor. Mechanism: [caching.md](./caching.md).
+- Crawler GETs on public pages should be Workers Cache hits, so search traffic never touches D1, KV or Vectorize on a HIT. `/recent` has a **short** TTL ([caching.md](./caching.md#headers-by-route)). Public pages send no `Set-Cookie` and no `Vary: Cookie`; bodies match for every visitor ([caching.md](./caching.md)).

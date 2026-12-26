@@ -1,6 +1,6 @@
 # Folder organisation
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not.
+> Settled decisions live here. Open items: GitHub issues labelled `doc:folder-organisation`. Index: [DECISIONS.md](./DECISIONS.md).
 
 ## Decided
 

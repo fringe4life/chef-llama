@@ -1,20 +1,17 @@
 # Ops: observability, logging, warm Workers, Automations, deps ledger
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not.
+> Settled decisions live here. Open items: GitHub issues labelled `doc:ops`. Index: [DECISIONS.md](./DECISIONS.md).
 
 ## Decided
 - **Observability v1**: Workers Paid **Logs + Issues + Analytics Engine** `writeDataPoint` per Generate. **No Sentry in v1.** No `@effect/opentelemetry` NodeSdk on workerd.
 - **Workers are not always-on**: rely on cache + a small isolate, not min-instances or cron pings. No cron ping of `/`.
-- **v1 public list is Recent** (date-sorted published recipes, short cache, **no cron**, no ranking). Brochure pantry seeds are **Try me** (static). Counted **Popular ingredients** (canonical IDs, pairs/triples, KV snapshot, cache/sitemap refresh) are **v2** ([v2.md](./v2.md); product: [product.md](./product.md#recent)). **No weekly Popular cron in v1.** Purge route for account deletion / publish / report-hide remains ([caching.md](./caching.md#cache-purge-route)).
-- **Request billing with Workers Cache on:** every request to the Site Worker is billed, including cache hits, static-asset requests and service-binding calls; cache storage is free. Workers Paid includes 10M requests/month, then US$0.30 per million. Details: [caching.md](./caching.md#decided).
+- **v1 public list is Recent.** Product: [product.md](./product.md#recent). v2 Popular: [v2.md](./v2.md). Purge: [caching.md](./caching.md#cache-purge-route). No weekly Popular cron in v1.
+- **Request billing with Workers Cache on:** [caching.md](./caching.md#what-the-cache-costs-and-how-big-it-gets-cloudflare-docs-read-16-nov-2026-nzdt).
 - **Production exceptions**: Cloudflare Workers Issues → Cursor Automation → draft fix PRs. An **event** path, not a fourth scheduled hunt. Don't poll Logs from GitHub Actions.
-- **Three scheduled Cursor Automations** (the cap is 3). Premium is required. Spend cap. PR creation off unless a run is explicitly allowed to open one draft digest. Never the cook model or Workers AI (Neurons are account-wide and would eat the gift). Details and cost: [factory.md](./factory.md).
-  1. **Architecture hunt**: Pocock `improve-codebase-architecture`, issues only. Composer 2.5 standard (Fast off) unless changed. Cadence is tracked under `doc:factory` / `doc:ops`.
-  2. **Agent-friction retro**, the third Automation: **every 3 days**, reviewer **Grok 4.6 medium**, Fast off. Agents attach a redacted transcript; this job does the `/retro`-style review. About 10 runs/month; estimated list-price overage about US$2.10–$4.60/month.
-  3. **Deps review**: monthly. It also keeps the exact versions in `package.json` current (see [ci.md](./ci.md#dependencies)).
+- **Three scheduled Cursor Automations** (the cap is 3). Premium is required. Spend cap. PR creation off unless a run is explicitly allowed to open one draft digest. Never the cook model or Workers AI (Neurons are account-wide and would eat the gift). Jobs, models, cadence pointers, and cost: [factory.md](./factory.md).
 - **Secrets manager: Infisical**, with Varlock as schema and loader (see [security.md](./security.md#secrets-and-environment-variables)). CI deploy jobs use Infisical OIDC. It holds the synthetic-check cookie (`SYNTHETIC_CHECK_COOKIE`) and preview-only secrets.
 - **Domain: `chefllama.nz`**, on Coinnich's main Cloudflare account.
-- **Synthetic check schedule (v1.1): GitHub Actions.** GitHub Actions `schedule` (outside-in, off-the-hour minute) + the post-deploy run + `workflow_dispatch`, rather than a Cloudflare Cron Trigger. GitHub can delay or drop scheduled runs at busy times (especially on the hour), and on public repos it disables scheduled workflows after 60 days without activity ([GitHub Docs: `schedule`](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule), fetched 16 Nov 2026). The post-deploy run is the guaranteed one, and a monthly check confirms the workflow is still enabled. Details in [tests.md](./tests.md#synthetic-check).
+- **Synthetic check schedule (v1.1): GitHub Actions.** Details: [tests.md](./tests.md#synthetic-check).
 
 ### Logging
 - **Sanctioned module.** `src/lib/server/log.hazardous.ts` is the only logging module: an Effect Logger that always passes **one flat plain object** to console (Workers Logs indexes object keys; never `JSON.stringify` a string), plus a tiny `log.debug/info/warn/error` helper for hooks and glue. Level → console method: `error`/`fatal` → `console.error`, `warn` → `console.warn`, `debug`/`trace` → `console.debug`, else `console.log`.

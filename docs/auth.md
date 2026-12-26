@@ -1,6 +1,6 @@
 # Auth: Better Auth, sign-in, sessions, guest Generate
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not.
+> Settled decisions live here. Open items: GitHub issues labelled `doc:auth`. Index: [DECISIONS.md](./DECISIONS.md).
 
 ## Decided
 
@@ -14,7 +14,7 @@
 ### Methods
 - v1: **Google** and **email OTP** only. A last-used-method cookie on `/sign-in`.
 - **Apple is out.** Sign in with Apple needs the paid Apple Developer Program (US$99/year, https://developer.apple.com/programs/enroll/).
-- **Facebook is out for now** (see Open).
+- **Facebook is out for now** (`doc:auth`).
 - OAuth marks: official brand kits only (Google), no icon libraries.
 
 ### Gate

@@ -1,6 +1,6 @@
 # Tests: seams, fixtures, Playwright, synthetic check
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live, and it **owns the Playwright setup**. **Decided** is settled; **Open** is not.
+> Settled decisions live here, and this file **owns the Playwright setup**. Open items: GitHub issues labelled `doc:tests`.
 
 ## Decided
 
@@ -68,10 +68,8 @@
 - Each custom `chef/*` rule ships with RuleTester cases (see [lint.md](./lint.md)).
 
 ### Previews
-- Preview click-through uses the **seeded fixture cook** on each `pr-{n}` stage (see [previews.md](./previews.md#preview-login)): sign in through the real `/sign-in` page with the preview-only fixed email OTP (`APP_ENV=preview` + Infisical secret + fixture email), or fall back to a CI-minted host-scoped session cookie for Playwright `storageState` (session row seeded in that preview's `AUTH_DB`). `testUtils()` only in a CI-side auth factory, never deployed.
-- CI fails if the preview-OTP code appears in the production bundle. OTP and session cookies never go in PR comments or logs.
-- Screenshots at 390×844, 768×1024 and 1280×720 (see [previews.md](./previews.md)).
-- Previews call **real Workers AI** for now (~8 neurons per generate). A stub or credit-limited QA token is a v2 question.
+- Preview login, OTP guards, fixture cook, and Workers AI: [previews.md](./previews.md#preview-login).
+- Screenshots at 390×844, 768×1024 and 1280×720.
 
 ## Candidate: TanStack Oracles
 
