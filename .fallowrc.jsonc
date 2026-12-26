@@ -30,10 +30,6 @@
       },
       {
         "name": "app",
-        "patterns": ["src/app/**"]
-      },
-      {
-        "name": "routes",
         "patterns": ["src/routes/**"]
       },
       {
@@ -43,17 +39,17 @@
       },
       {
         "name": "shared",
-        "patterns": ["src/shared/**", "src/lib/**"]
+        "patterns": ["src/shared/*"]
       }
     ],
     "rules": [
       {
         "from": "primitives",
-        "allow": ["theme", "shared"]
+        "allow": ["shared", "theme"]
       },
       {
         "from": "patterns",
-        "allow": ["primitives", "theme", "shared"]
+        "allow": ["primitives", "shared", "theme"]
       },
       {
         "from": "theme",
@@ -61,24 +57,32 @@
       },
       {
         "from": "server",
-        "allow": ["shared"]
+        "allow": ["shared", "theme"]
       },
       {
         "from": "app",
-        "allow": ["features", "shared", "server", "theme", "primitives", "patterns"]
-      },
-      {
-        "from": "routes",
-        "allow": ["features", "shared", "server", "theme", "primitives", "patterns"]
+        "allow": ["features", "patterns", "primitives", "shared", "theme", "server"]
       },
       {
         "from": "features",
-        "allow": ["shared", "server", "theme", "primitives", "patterns"]
+        "allow": ["patterns", "primitives", "shared", "theme", "server"]
       },
       {
         "from": "shared",
-        "allow": []
+        "allow": ["theme"]
       }
-    ]
+    ],
+    "coverage": {
+      "requireAllFiles": true,
+      "allowUnmatched": [
+        "src/app.d.ts",
+        "src/app.html",
+        "eslint.config.js",
+        "vite.config.ts",
+        "scripts/**",
+        "tests/**",
+        "spikes/**"
+      ]
+    }
   }
 }
