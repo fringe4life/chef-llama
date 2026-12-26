@@ -6,6 +6,7 @@ import svelte from 'eslint-plugin-svelte';
 import globals from 'globals';
 import svelteParser from 'svelte-eslint-parser';
 import tseslint from 'typescript-eslint';
+import chef from './eslint/plugin.js';
 
 const jsFiles = ['**/*.{js,mjs,cjs,ts,mts,cts,svelte}'];
 const svelteFiles = ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'];
@@ -44,13 +45,17 @@ export default tseslint.config(
 	{
 		files: jsFiles,
 		plugins: {
-			'@stylexjs': stylexPlugin
+			'@stylexjs': stylexPlugin,
+			chef
 		},
 		rules: {
 			'@stylexjs/valid-styles': 'error',
 			'@stylexjs/enforce-extension': 'error',
 			'@stylexjs/no-nonstandard-styles': 'error',
 			'@stylexjs/no-lookahead-selectors': 'warn',
+			'chef/stylex-file-roles': 'error',
+			'chef/no-shadcn-layout': 'error',
+			'chef/shared-ui-layout': 'error',
 			'no-console': 'error'
 		}
 	},
@@ -73,12 +78,13 @@ export default tseslint.config(
 		}
 	},
 	{
-		files: ['scripts/**/*.mjs', 'tests/**/*.mjs'],
+		files: ['scripts/**/*.mjs', 'tests/**/*.mjs', 'eslint/**/*.js'],
 		languageOptions: {
 			globals: globals.node
 		},
 		rules: {
-			'no-console': 'off'
+			'no-console': 'off',
+			'compat/compat': 'off'
 		}
 	},
 	{

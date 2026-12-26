@@ -11,3 +11,7 @@
 ### Tree (paths not yet named anywhere are marked TBD)
 
 - Settled in [ADR 0078](./adr/0078-tree-paths-not-yet-named-anywhere-are-marked-tbd.md) (`2026-11-16`, `2026-12-26`).
+
+### Shared UI folders and StyleX file roles
+
+- Settled in [ADR 0212](./adr/0212-component-folder-eslint-rules.md) (`2026-12-26`).

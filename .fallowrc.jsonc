@@ -40,6 +40,10 @@
       {
         "name": "shared",
         "patterns": ["src/shared/*"]
+      },
+      {
+        "name": "chef-eslint",
+        "patterns": ["eslint/**"]
       }
     ],
     "rules": [
@@ -70,6 +74,10 @@
       {
         "from": "shared",
         "allow": ["theme"]
+      },
+      {
+        "from": "chef-eslint",
+        "allow": []
       }
     ],
     "coverage": {

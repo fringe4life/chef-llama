@@ -214,3 +214,4 @@ link here instead of restating the decision. Index: [DECISIONS.md](../DECISIONS.
 - [ADR 0209](./0209-client-error-logging.md) — Client error logging (2026-11-16)
 - [ADR 0210](./0210-popular-ingredients-counted-combinations.md) — Popular ingredients (counted combinations) (2026-11-25)
 - [ADR 0211](./0211-commit-identity-and-husky-hooks.md) — Commit identity and Husky hooks (2026-12-26)
+- [ADR 0212](./0212-component-folder-eslint-rules.md) — Component-folder ESLint rules (2026-12-26)
