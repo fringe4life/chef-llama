@@ -98,5 +98,5 @@ once they exist; they are not merge blockers yet.
 - GitHub is for tasks only: decisions live in these topic files, and a task links to the section it implements.
 
 ## Open
-- Sengi timing: from the first PR, or from when the repo goes private (GitHub-hosted runners are free while it is public). When private, the included Actions minutes are US$12 (Free) / US$18 (Pro) per billing account, shared across all private repos.
-- A CI check that fails on any range specifier in `package.json` (a few lines in `scripts/`), so the exact-version rule cannot drift.
+
+Tracked as GitHub issues labeled `doc:ci`: [#120](https://github.com/fringe4life/chef-llama/issues/120) (Sengi timing) and [#121](https://github.com/fringe4life/chef-llama/issues/121) (range-specifier check).
