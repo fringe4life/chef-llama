@@ -35,12 +35,6 @@ See [`docs/design.md`](./design.md) and the canvases in `.kombai/canvas/`, which
 - Theme: shadcn **named CSS tokens** (`--foreground`, `--primary`, `--background`, …) consumed by StyleX `defineVars` with `--` keys; resolve with `light-dark()` + `color-scheme`. Token set **Larder**: parchment/olive/paprika/cast-iron; native Dialog and Popover (no CSS anchor positioning). **No** shadcn / shadcn-svelte / bits-ui components.
 - v1 IA: pantry chips → generate → detail → saved/similar → credits/account. Photo upload and chat-to-recipe are later slots on pantry and detail.
 
-## Open decisions
-
-- Product/repo name (research elsewhere proposes `larder`; not locked here)
-- paper.design MCP vs other free-tier design tools
-- ~~Whether `svelte-clerk` can be used on SvelteKit 3~~ **closed:** Clerk rejected; Better Auth (see [auth.md](./auth.md)).
-
 ## Decisions
 
 Recorded in topic files under `docs/`. Do not reopen without new evidence.

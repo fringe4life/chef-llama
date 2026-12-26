@@ -39,7 +39,7 @@
 - First-run setup is an **`(app)` route `/onboarding`**, not a blocking dialog on `/pantry`. New Cooks land here after sign-in before the first Generate.
 - Creates Diet #1 and explains **publish defaults** clearly (free-tier recipes go to **Recent** unless opted out later as a paid Cook — see [Publish and privacy](#publish-and-privacy)). The same explanation appears on cook / pantry pages.
 - **Devices owned** drive time and feasibility: onboarding captures which cooking devices the Cook has; that informs Diet `method` / `devices`, time estimates, and whether a Generate’s steps fit the gear.
-- Cooks **choose and customise staples** (their own on-hand list — not a fixed app catalogue). Exact edit UX remains Open (see [Staples](#staples)).
+- Cooks **choose and customise staples** (their own on-hand list — not a fixed app catalogue). Exact edit UX is tracked under `doc:product` (see [Staples](#staples)).
 - Later Diet add / rename / edit / delete can reuse onboarding fields in a dialog or a short form on `/pantry` (not a second onboarding pass).
 
 ### Staples
@@ -159,7 +159,7 @@ Publish to Recent only when:
 - The Recipe is **complete** and **schema-valid** (Valibot).
 - Steps **fit the Cook’s devices and time** (from Diet / onboarding / this-run).
 - Skip **near-duplicate** canonical pantries (same sorted ingredient ID set already listed recently — exact window Open).
-- **Optional:** require a **“cooked it”** confirmation or a **rating** before listing (whether required in v1 is Open).
+- **Optional:** require a **“cooked it”** confirmation or a **rating** before listing (whether required in v1 is tracked under `doc:product`).
 
 ### Generate pending
 - Stay on `/pantry` while Generate runs, until the Valibot decode succeeds and the row has an id, then `goto('/recipes/{slug}')`. A Recipe URL is always a finished row; never land a live job there.
@@ -181,19 +181,3 @@ Publish to Recent only when:
 
 ### Automations
 - **Three scheduled Cursor Automations**: architecture hunt, **agent-friction retro every 3 days** (the third Automation) on Grok 4.6 medium, and the monthly deps review. **No slop cron**; `eslint-plugin-slop` runs in lint instead (see [lint.md](./lint.md)). Details: [factory.md](./factory.md); ops summary: [ops.md](./ops.md).
-
-## Open
-- Generate do's and don'ts (proposed): a **collapsed** disclosure under the chip list, above the Generate button, titled "How to get the most out of Chef Llama" (not a dialog, not on `/`). Keep: Diet first; leftover chips; free cooks then Credits; one Recipe per Generate; ≥3 non-staple chips / max 16; Staples (user-chosen; do not count toward minimum); avoid list always wins; this-run toggles may change flags / servings / time / kcal / skill / method / devices but never drop an avoid entry; publish defaults; an AI-untested disclaimer; Save if you like it; metric and NZ names. Still to pick: always visible vs collapsed; whether a failed Generate refunds; a lawyer pass on the avoid-list / label-disclaimer wording.
-- **Skill level labels:** the three closed levels (proposed: beginner | intermediate | advanced — not locked).
-- **Try me surfaces:** which tier(s) show on `/` by default (common only vs all three); whether dessert is required on `/`; brochure card copy for moderately common / uncommon.
-- **Staples edit UX:** how Cooks edit the staples list (onboarding only vs Diet settings); max length. (Staples are user-chosen — not a fixed app set; see [Staples](#staples).)
-- **Private recipe URL:** 404 vs signed-in-only for opted-out / unpublished rows; whether Save of a private recipe works for the owner only.
-- **Report threshold N** and reviewer workflow.
-- **“Cooked it” / rating before Recent:** required in v1 or optional later.
-- **Near-duplicate window** for canonical pantry skip.
-- Exact Llama Guard (or successor) model id on Workers AI.
-- Account page scope and usage bars (see [auth.md](./auth.md#open)).
-- Pending art and the robot design (draft).
-- Exact `/about` `/pricing` `/how-to` paths.
-- Architecture hunt cadence (see [factory.md](./factory.md#open)).
-- **Ads:** exploration only — [ads.md](./ads.md). Whether to ship any ads in v1 is Open; recommendation there is **none yet**.

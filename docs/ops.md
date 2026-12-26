@@ -9,7 +9,7 @@
 - **Request billing with Workers Cache on:** every request to the Site Worker is billed, including cache hits, static-asset requests and service-binding calls; cache storage is free. Workers Paid includes 10M requests/month, then US$0.30 per million. Details: [caching.md](./caching.md#decided).
 - **Production exceptions**: Cloudflare Workers Issues → Cursor Automation → draft fix PRs. An **event** path, not a fourth scheduled hunt. Don't poll Logs from GitHub Actions.
 - **Three scheduled Cursor Automations** (the cap is 3). Premium is required. Spend cap. PR creation off unless a run is explicitly allowed to open one draft digest. Never the cook model or Workers AI (Neurons are account-wide and would eat the gift). Details and cost: [factory.md](./factory.md).
-  1. **Architecture hunt**: Pocock `improve-codebase-architecture`, issues only. Composer 2.5 standard (Fast off) unless changed. Cadence is Open.
+  1. **Architecture hunt**: Pocock `improve-codebase-architecture`, issues only. Composer 2.5 standard (Fast off) unless changed. Cadence is tracked under `doc:factory` / `doc:ops`.
   2. **Agent-friction retro**, the third Automation: **every 3 days**, reviewer **Grok 4.6 medium**, Fast off. Agents attach a redacted transcript; this job does the `/retro`-style review. About 10 runs/month; estimated list-price overage about US$2.10–$4.60/month.
   3. **Deps review**: monthly. It also keeps the exact versions in `package.json` current (see [ci.md](./ci.md#dependencies)).
 - **Secrets manager: Infisical**, with Varlock as schema and loader (see [security.md](./security.md#secrets-and-environment-variables)). CI deploy jobs use Infisical OIDC. It holds the synthetic-check cookie (`SYNTHETIC_CHECK_COOKIE`) and preview-only secrets.
@@ -36,15 +36,3 @@
 
 ### Agent skills
 - Matt Pocock's skills, which ones and how they are installed: [skills.md](./skills.md). There is no deslop skill; ESLint does that job (see [lint.md](./lint.md#eslint-plugin-slop-kept)).
-
-## Open
-- **Domain spelling check:** confirm the exact registered spelling in the Cloudflare dashboard before anything is wired up (Custom Domains, Access, WAF, DNS/mail records, OAuth clients, Stripe webhook). The project Gmail's Cloudflare verification email (14 Nov) said `cheflamma.nz`.
-- Observability for **v2** Popular ingredients only when that ranking ships; v1 Recent needs ordinary request/D1 miss metrics, not a ranking job.
-- **Architecture hunt cadence:** fortnightly or weekly.
-- **Logging still open:** Coinnich's explicit yes on the whole C15 design beyond the decided pieces above; the C16 edge list (where `makeLoggerLive` is provided); the user-hash secret name; whether to log a short prompt hash or length instead of any prompt text; whether `Website.SvelteKit` passes `observability` through, and whether `cf-ray` is on incoming requests (check on the first preview).
-- **Recommendations** (not decisions): `Effect.withLogSpan` durations now (free on the same log object); real traces only on `pr-{n}` previews when chasing performance, via Alchemy `Cloudflare.Telemetry()` (needs compat date ≥ 2026-07-28) or `observability.traces` ([Workers tracing](https://developers.cloudflare.com/workers/observability/traces/), updated 12 Nov 2026; early beta; counts toward the same GB allowance from 1 Dec). Leave traces off on prod by default.
-- Rotation owner for Infisical secrets, and how bots get Infisical-managed values.
-- Confirm in the **web** Automations picker that Grok 4.6 + medium + Fast off is selectable for the retro.
-- Monthly deps review format: keep, replace with a browser/Kit/Cloudflare built-in, or go leaner.
-- Post-deploy `CF-Cache-Status: HIT` assert (later).
-- **Workers spend control:** a Workers spending limit (blocks new invocations at a threshold, and can stop every Worker on the account) or only an email alert. Recommendation: an email alert at launch, no hard limit.

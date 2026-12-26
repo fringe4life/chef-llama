@@ -73,13 +73,6 @@
 - Screenshots at 390×844, 768×1024 and 1280×720 (see [previews.md](./previews.md)).
 - Previews call **real Workers AI** for now (~8 neurons per generate). A stub or credit-limited QA token is a v2 question.
 
-## Open
-
-### Other open items
-- Whether the route contract should also run against production after deploy (the synthetic check already covers production).
-- Keep the < 2 s suite budget (fail > 5 s) for schema goldens?
-- Lighthouse / web-perf budgets: gate or informational?
-
 ## Candidate: TanStack Oracles
 
 Not a decision. Status: under evaluation, not adopted.

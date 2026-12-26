@@ -51,9 +51,3 @@ alchemy.run.ts                  # IaC
 ```
 - `*.hazardous.svelte` / `*.hazardous.ts` / `*.hazardous.svelte.ts` are the only files where `$effect` and `console` are allowed, colocated with their feature (see [lint.md](./lint.md)).
 - The **Jobs Worker** (DO classes Credit / Diet / Saved / pool, the queue consumer, Stripe Checkout + webhook) is a second Worker. Its folder is TBD.
-
-## Open
-- Where the Jobs Worker source lives in a single-app repo (for example a second entry beside `src/`).
-- Should `/account` stay in the `app` zone?
-- Fallow zones for public routes: later, not v1.
-- Turborepo as a later option. If reconsidered, the earlier sketch was `apps/web` (the Kit app, `svelte-check --tsgo`) plus `packages/schema` (Valibot/Recipe schemas), `packages/queries` (Drizzle queries, Miniflare tests) and `packages/credit` (Credit DO), with `turbo run check`. Known costs: Fallow `bulletproof` would need custom zones; one Kit/Vite graph still bundles SQL into the Worker, so caching only helps if queries are a separate package with hashed outputs. No trigger for reconsidering is set (for example a second app).

@@ -12,7 +12,7 @@ escalate via `needs-ruling` / `needs-clarity`. Setup: [`CONTRIBUTING.md`](./CONT
 | Settled-decision index | [`docs/DECISIONS.md`](./docs/DECISIONS.md) | looking up a locked choice |
 | Qodo review | [`REVIEW.md`](./REVIEW.md) | reviewing a PR as Qodo |
 
-Topic files (Decided / Open; no ADRs — ADR skills write inline in Decided):
+Topic files (Decided; no ADRs; open items in GitHub issues labeled `doc:<topic>`, all matching labels if shared):
 `docs/ads.md` `docs/ai.md` `docs/auth.md` `docs/caching.md` `docs/chart.md`
 `docs/ci.md` `docs/cursor-hooks.md` `docs/data.md` `docs/factory.md`
 `docs/folder-organisation.md` `docs/GLOSSARY.md` `docs/icons.md` `docs/lint.md`

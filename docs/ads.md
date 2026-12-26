@@ -1,6 +1,6 @@
 # Ads (exploration — not a decision)
 
-> Topic file. **Exploration only.** Nothing here is Decided product policy. Placement constraints below are working assumptions for research. Marked **Open** in [product.md](./product.md#open). Sources fetched **25 Nov 2026** (NZDT). No invented figures — every number has a citation; where only ranges or third-party models exist, that is stated.
+> Topic file. **Exploration only.** Nothing here is Decided product policy. Placement constraints below are working assumptions for research. Open v1 policy is tracked in GitHub issues (`doc:ads`, `doc:product`). Sources fetched **25 Nov 2026** (NZDT). No invented figures — every number has a citation; where only ranges or third-party models exist, that is stated.
 
 ## Working assumptions (not decided)
 - If ads ever ship, they sit **only on public brochure routes** such as **Recent** (`/recent`) and possibly `/` — **never** in the cook flow (`/pantry`, Generate, onboarding, Save, account).
@@ -67,8 +67,3 @@ Among established food / recipe sites (≥ ~10k visits/month), the networks most
 | Self-served text / NZ affiliates | Can stay 0 JS | Good if copy is honest | One sale > low RPM | **Revisit later** if monetisation is needed |
 
 Ship **Recent** and the free tier without ads. If monetisation is revisited, prefer **first-party or affiliate text** on `/recent` over AdSense, and treat any display network as a deliberate break of the 0-JS public contract that needs a Coinnich decision.
-
-## Open
-- Whether ads of any kind ship in v1 (default recommendation: **no**).
-- If yes: which routes (`/recent` only vs `/` too); consent UX for overseas visitors; how ads interact with Workers Cache and `publicCache` (third-party cookies / `Vary` risk).
-- Exact affiliate partners and disclosed commission copy (lawyer / FTC-style disclosure even for NZ readers).

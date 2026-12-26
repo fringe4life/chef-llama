@@ -14,7 +14,7 @@
 ### Credit packs on the page
 - **The gauge rail is the pack layout.** Four cards in one row, one per pack, each with a rail down its leading edge whose fill is the **square root** of that pack's Credit count against the 120 pack — `0.29`, `0.41`, `0.65` and `1`. Square root and not the count itself: a linear fill would put the 10-Credit rail at a twelfth of the height, where it reads as an empty slot, while the root keeps the smallest pack visible at the base and the 120 still sits full. The rail carries the count in `mono`; the price is the card's largest figure, with the per-Credit rate beneath it as the number that decides the purchase rather than a footnote.
 - **The rate follows the locked packs, and is not a second price list.** NZ$8 / NZ$16 / NZ$32 at 20 / 50 / 120 Credits is NZ$0.40 / NZ$0.32 / NZ$0.27 per Credit (see [Stripe](#stripe)); the cards print what the Prices already say.
-- **Two flags, and only where they are true.** `Best rate` on the 120 pack, `Starter, once only` on the starter card. That card is drawn at the still-open NZ$4 / 10 Credits — the layout carries a starter slot, its terms are not decided here ([Open](#open)).
+- **Two flags, and only where they are true.** `Best rate` on the 120 pack, `Starter, once only` on the starter card. That card is drawn at the proposed NZ$4 / 10 Credits — the layout carries a starter slot, while its terms are tracked under `doc:payments`.
 - **It is the landing sheet's own row, not a board arrangement.** All four palette sheets carry the same four cards at the same prices, Credit counts and per-Credit rates ([landing.canvas](../.kombai/canvas/landing.canvas)), so the layout is already in front of the palette decision and does not wait on it.
 - **Board:** `.kombai/canvas/pricing.canvas#var_94287c4604fe`. The column rail `#var_330ed00dc20f` — the same fill read in a wider column across a two-by-two grid — is kept beside it as the alternative while the landing sheets are reviewed. The provision ledger (`var_812644847b35`), counter scale (`var_a1fee29fda35`), shelf of jars (`var_6a63f9f9cac2`) and stub rail (`var_f2862ce56ea6`) are retired, and kept as HTML in `.kombai/canvas/archive/`.
 
@@ -50,9 +50,3 @@
 
 ### Receipts and refunds
 - Stripe automatic receipts carry the same Chef Llama mark. Packs are never refunded through product flows.
-
-## Open
-- Free-cook UI: the zero-balance state (no free cooks and 0 Credits means the action is top-up, not cook), and whether the "Use 1 Credit" confirmation after a lost claim lives in the Cook flow or the account page.
-- **Starter pack** (proposed): NZ$4 → 10 Credits (same per-Credit price as `pack_a`), `lookup_key` `pack_starter`, once per `user.id`, tracked by a `starter_pack_granted_at` flag on the Credit DO written in the same SQL transaction as the ledger credit (not a D1 column). Checkout Session create is refused once the flag is set; webhook retries never grant twice or clear the flag. Shown first on the exhausted dialog and `/account/packs` until used. Still to pick: NZ$4/10 vs NZ$6/15; whether to show it while free cooks remain; whether a refund clears the flag.
-- **Credit expiry and burn order.** Nothing says whether a pack expires. Neither Stripe's customer balance nor Billing credit grants (subscription-only) can hold a per-pack expiring wallet, so if packs expire, expiry and FIFO burn order live in the Credit DO and the account page needs an expiry horizon. If they don't, the ledger is just a receipt list.
-- Stripe webhook path, and which Worker serves it (Jobs or Site). Before registering it in Stripe, confirm the exact registered domain spelling in the Cloudflare dashboard (see [ops.md](./ops.md#open)).

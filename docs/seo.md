@@ -64,16 +64,3 @@
 
 ### Crawlers hit the cache, not the database
 - Crawler GETs on public pages should be Workers Cache hits, so search traffic never touches D1, KV or Vectorize on a HIT. `/recent` has a **short** TTL so misses are expected more often than for static Try me. Public pages send no `Set-Cookie` and no `Vary: Cookie`, and their bodies are the same for every visitor. Mechanism: [caching.md](./caching.md).
-
-## Open
-- **v2 Popular ingredients:** sitemap contents, purge tags, and whether any `/recipes/[slug]` is ever indexable once counted combinations ship ([v2.md](./v2.md)).
-- **CI check** that the committed `og:image` PNG matches the SVG (optional).
-- **Markdown copies of pages for agents** (later, not v1): `/recipes/{slug}.md` (and Site pages) with a canonical `Link` header and `X-Robots-Tag: noindex`, cache tag `recipe-{ulid}` so the same purge covers it, kept out of the sitemaps; plus `<link rel="alternate" type="text/markdown">` on the HTML page. Prefer a `.md` URL over `Accept: text/markdown` on the same URL, which would need `Vary: Accept` on cached pages. Cloudflare's Markdown for Agents does this conversion at the edge, but it needs the Pro plan, and it labels pages `ai-train=yes` unless the origin sends its own `Content-Signal` header.
-- **`/llms-full.txt`** (full catalog) and `<link rel="describedby">` to `/llms.txt` on every page: skip for now; revisit with markdown copies.
-- **WebMCP** (tools an agent can call on the page): v2 at the earliest. It needs client JS, and public pages are 0-JS.
-- **Titles and descriptions:** no pattern decided (for example `{recipe title} · Chef Llama` and a description built from the recipe's summary or ingredients; fixed copy for Site pages). Length limits and who writes the Site copy.
-- **`<link rel="canonical">`:** not decided. Option: a self-referencing canonical on every indexable page, matching `og:url`.
-- **Other OG and social tags:** `og:title`, `og:description`, `og:type`, `og:site_name`, `twitter:card` (`summary_large_image`). Which set, and their values.
-- **`hreflang="en-NZ"` + `x-default` on `/`:** was listed as optional. Add or skip.
-- **Preview stages:** preview Custom Domains don't send `X-Robots-Tag: noindex` automatically. Add the header on non-production stages as a backstop behind Access (see [previews.md](./previews.md)).
-- **Guest Generate (if adopted):** guest recipes stay `noindex` and out of recipe sitemaps; guest contribution to **v2** Popular ingredient counts is Open there (see [auth.md](./auth.md#open)).
