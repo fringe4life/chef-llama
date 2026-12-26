@@ -50,4 +50,4 @@
 
 ### Runtime and IaC
 
-- Settled in [ADR 0061](./adr/0061-runtime-and-iac.md) (`2026-11-16`).
+- Settled in [ADR 0061](./adr/0061-runtime-and-iac.md) (`2026-11-16`, `2026-12-26`).

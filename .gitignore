@@ -5,3 +5,8 @@ build/
 .wrangler/
 .cloudflare/
 .fallow/
+.env
+.env.*
+!.env.schema
+!.env.infisical
+.alchemy/

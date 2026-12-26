@@ -1,4 +1,4 @@
-import { dev } from '$app/env';
+import { ENV } from 'varlock/env';
 
-export const csr = dev;
+export const csr = ENV.APP_ENV === 'dev';
 export const prerender = true;

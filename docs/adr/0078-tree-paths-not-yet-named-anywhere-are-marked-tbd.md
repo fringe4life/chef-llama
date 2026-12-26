@@ -30,10 +30,11 @@ src/
     auth/redirect.ts            # redirectTo helpers (see auth.md)
     saves.remote.ts             # Save remote form() (see caching.md)
   params.ts                     # all Kit 3.2 matchers
-  env.ts                        # defineEnvVars, incl. APP_ENV
   app.html                      # blocking theme script + noscript
 routes.manifest.ts              # route → group/cache/csr contract
 .env.schema                     # Varlock schema (see security.md)
+.env.infisical                  # Infisical plugin init overlay (no secret values)
+env.d.ts                        # Varlock-generated ENV types
 scripts/synthetic-check.mjs     # synthetic check
 scripts/generate-nz-pantry.mjs  # regenerate NZ pantry seed JSON
 scripts/validate-nz-pantry.mjs  # shape check for the seed

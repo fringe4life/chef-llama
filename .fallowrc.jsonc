@@ -87,6 +87,8 @@
         "src/app.html",
         "eslint.config.js",
         "vite.config.ts",
+        "alchemy.run.ts",
+        "env.d.ts",
         "scripts/**",
         "tests/**",
         "spikes/**"

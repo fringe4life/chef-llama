@@ -26,8 +26,19 @@
 
 ### Secrets and environment variables
 
-- Settled in [ADR 0154](./adr/0154-secrets-and-environment-variables.md) (`2026-11-16`).
+- Settled in [ADR 0154](./adr/0154-secrets-and-environment-variables.md) (`2026-11-16`, `2026-12-26`).
 
 ### Lint-enforced security
 
 - Settled in [ADR 0155](./adr/0155-lint-enforced-security.md) (`2026-11-16`).
+
+## Open
+
+- Infisical Machine Identity (Universal Auth locally, GitHub Actions OIDC) is
+  not created in this repo.
+- `APP_ENV=preview` Infisical slug: per-PR environment vs one shared `preview`.
+- Rotation owner for Infisical-managed secrets and preview service tokens.
+- How bots obtain Infisical-managed values.
+- Inactive-token cleanup.
+
+Track these on [issue 127](https://github.com/fringe4life/chef-llama/issues/127).
