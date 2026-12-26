@@ -1,6 +1,6 @@
 # Usage chart: sideways CSS bars on `/account`
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. Settled decisions live here; open items live in GitHub issues (`doc:chart`). Tokens, colour and the browser floor are in [theme.md](./theme.md); `/account` scope is tracked under `doc:auth`.
+> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. Settled decisions live here; open items live in GitHub issues (`doc:chart`). Tokens, colour and the browser-floor rationale are in [theme.md](./theme.md); the machine-readable floor is the `browserslist` array in [`package.json`](../package.json). `/account` scope is tracked under `doc:auth`.
 
 ## Decided
 
