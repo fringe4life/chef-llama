@@ -30,6 +30,9 @@ Do not skip Git hooks (`--no-verify`, `HUSKY=0`); fix the lint error.
 `lint-staged` also runs the staged agents check when `AGENTS.md`, this file, or
 `docs/**/*.md` is staged. Detail and the intended full hook set:
 [docs/lint.md](./docs/lint.md#pre-commit-husky--lint-staged).
+[`.husky/prepare-commit-msg`](./.husky/prepare-commit-msg) and
+[`.husky/commit-msg`](./.husky/commit-msg) enforce commit identity
+([docs/ci.md](./docs/ci.md#commit-identity)).
 
 ### CI gates
 
@@ -56,6 +59,8 @@ Exactly one trailer, including squash and merge commits:
 `Co-authored-by: Coinnich <chefllamanz@gmail.com>`
 
 Never put a personal Proton address in a commit, the repo, or committed config.
+Husky hooks and `checks/identity` enforce this
+([docs/ci.md](./docs/ci.md#commit-identity)).
 No force-push or rebase.
 
 Before committing, `chmod a-x` any `commit-msg.cursor.co-author` and

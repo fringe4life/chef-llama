@@ -16,4 +16,4 @@ Sources (read 16 Nov 2026 NZDT): the [mattpocock/skills README](https://github.c
 
 ### Which skills
 
-- Settled in [ADR 0165](./adr/0165-which-skills.md) (`2026-11-16`).
+- Settled in [ADR 0165](./adr/0165-which-skills.md) (`2026-11-16`, `2026-12-26`).
