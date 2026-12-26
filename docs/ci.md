@@ -34,7 +34,7 @@
 
 ### Dependencies
 
-- Settled in [ADR 0042](./adr/0042-dependencies.md) (`2026-11-16`).
+- Settled in [ADR 0042](./adr/0042-dependencies.md) (`2026-11-16`, `2026-12-26`).
 
 ### Hooks
 

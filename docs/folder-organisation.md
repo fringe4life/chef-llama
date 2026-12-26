@@ -6,8 +6,8 @@
 
 ### One SvelteKit app, Fallow `bulletproof`
 
-- Settled in [ADR 0077](./adr/0077-one-sveltekit-app-fallow-bulletproof.md) (`2026-11-16`).
+- Settled in [ADR 0077](./adr/0077-one-sveltekit-app-fallow-bulletproof.md) (`2026-11-16`, `2026-12-26`).
 
 ### Tree (paths not yet named anywhere are marked TBD)
 
-- Settled in [ADR 0078](./adr/0078-tree-paths-not-yet-named-anywhere-are-marked-tbd.md) (`2026-11-16`).
+- Settled in [ADR 0078](./adr/0078-tree-paths-not-yet-named-anywhere-are-marked-tbd.md) (`2026-11-16`, `2026-12-26`).
