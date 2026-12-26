@@ -12,6 +12,7 @@ import { flag } from "../open-pr/flag";
 import { splitSections } from "../open-pr/check-pr-body";
 import { matchesAny } from "./glob";
 import { classify, DEFAULTS, parseConfig, type Tier, type TierConfig } from "./risk-tier";
+import { addPrLabels, KODY_APPLY_FALLBACK, removePrLabel } from "./labels";
 
 export type Size = "small" | "medium" | "high";
 export type Door = "one-way" | "two-way";
@@ -213,7 +214,8 @@ if (import.meta.main) {
   let callers: Callers;
   if (!bin) callers = { ok: false, reason: "fallow not installed (needs fallow and fallow-type-aware)" };
   else {
-    const st = realRun([bin, "type-aware", "status"]);
+    // Fallow 4 moved `fallow type-aware status` to `fallow setup type-aware status`; the old form exits non-zero.
+    const st = realRun([bin, "setup", "type-aware", "status"]);
     callers = st.code !== 0 ? { ok: false, reason: "fallow-type-aware companion not available" } : callerFiles(changed, (cmd) => realRun([bin, ...cmd.slice(1)]), repo);
   }
 
@@ -221,8 +223,16 @@ if (import.meta.main) {
   const diff = pr ? labelDiff(current, b.labels) : { add: [], remove: [] };
   const applied: string[] = [];
   if (pr && !dry) {
-    for (const l of diff.remove) { const r = realRun(["gh", "pr", "edit", pr, "--remove-label", l]); applied.push((r.code === 0 ? "removed " : "could not remove ") + l); }
-    for (const l of diff.add) { const r = realRun(["gh", "pr", "edit", pr, "--add-label", l]); applied.push((r.code === 0 ? "added " : "could not add ") + l); }
+    let labelWriteFailed = false;
+    for (const l of diff.remove) {
+      const r = removePrLabel(realRun, pr, l);
+      applied.push((r.ok ? "removed " : "could not remove ") + l + (r.ok ? "" : " (" + r.detail + ")"));
+      if (!r.ok) labelWriteFailed = true;
+    }
+    const added = addPrLabels(realRun, pr, diff.add);
+    for (const l of diff.add) applied.push((added.ok ? "added " : "could not add ") + l + (added.ok ? "" : " (" + added.detail + ")"));
+    if (!added.ok) labelWriteFailed = true;
+    if (labelWriteFailed) applied.push(KODY_APPLY_FALLBACK);
   }
 
   if (json) console.log(JSON.stringify({ ...b, changed, current, ...diff, applied, dryRun: dry }));
