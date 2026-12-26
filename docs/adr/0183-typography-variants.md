@@ -8,7 +8,7 @@
 
 - Named StyleX typography variants lock **`fontSize`, `fontWeight`, `lineHeight` and `letterSpacing` together**. Components compose `stylex.attrs(typography.body, styles.root)`; agents add a new variant rather than setting those properties ad hoc. This is stricter than dollar-holler `money()`.
 - `font-synthesis: none` on `:root` in `tokens.css`, repeated as `fontSynthesis: 'none'` on each variant.
-- Lint: `chef/no-adhoc-typography` (the four properties are banned outside `typography.ts`) and `chef/no-faux-font-weight` (per-family shipped-weight map). See [lint.md](../lint.md).
+- Lint: `chef/no-adhoc-typography` (the four properties are banned outside `typography.ts`) and `chef/no-faux-font-weight` (per-family shipped-weight map). See [lint.md](../lint.md). The fourteen variants live in `src/lib/theme/typography.ts`. `@stylexjs/enforce-extension` reserves `*.stylex.ts` for `defineVars` / `defineConsts` exports, so the closed set cannot sit in `typography.stylex.ts`.
 - Family names are settled in [Fonts](./0181-fonts.md), the weight map in [Type limits](./0182-type-limits.md), and the values below are no longer stand-ins.
 - **The vocabulary is closed at fourteen, and the face is inside the variant rather than beside it.** `ui` and `figure` are the same four numbers with a different face, so a family toggle would let two jobs trade places without a diff. Every cell is a rung, so the table can satisfy the rule it is subject to. Weights are 400 or 700, never 600.
 

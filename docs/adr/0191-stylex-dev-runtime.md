@@ -10,7 +10,7 @@ The official SvelteKit guide ([StyleX + SvelteKit](https://stylexjs.com/docs/lea
 
 ```svelte
 <script lang="ts">
-	import favicon from '$lib/assets/favicon.svg';
+	import favicon from '#lib/assets/favicon.svg';
 	import "../app.css";
 	if (import.meta.env.DEV) {
 		// @ts-expect-error // Virtual modules are not typed
@@ -37,8 +37,8 @@ export function stylexDevRuntime() {
 
 ```svelte
 <script lang="ts">
-  import { stylexDevRuntime } from '$lib/theme/stylex-dev-runtime.hazardous.svelte';
-  import '$lib/theme/tokens.css';
+  import { stylexDevRuntime } from '#lib/theme/stylex-dev-runtime.hazardous.svelte';
+  import '#lib/theme/tokens.css';
 
   if (import.meta.env.DEV) {
     stylexDevRuntime();

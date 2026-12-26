@@ -19,7 +19,7 @@
   | `--ease-linear` | constant | 2 | a rate, not a feel: spinners, indeterminate bars, scroll-driven reveals (scroll progress is already linear), a marquee | anything that starts and ends |
 
 - **`depart` is `arrive` played backwards, exactly.** The value is `1 − f(1 − t)` of the `arrive` stop list, so a dialog leaves on the path it came in and the pair can never drift. The consequence is a maintenance rule: `depart` has no value of its own to tune. Reversing a stop list is mechanical — mirror each time, invert each value — so change `arrive` and regenerate it rather than eyeballing a curve that looks like an exit.
-- **The values, until `src/` exists.** They go in `src/lib/theme/motion.stylex.ts` `defineVars` with the same `--` keys as the rest of the theme ([Tokens are the theme](./0172-tokens-are-the-theme.md)); while the app is not there yet, this block and `.kombai/canvas/motion/motion-sheet.html` carry the identical strings, and the sheet is regenerated after a change rather than edited by hand.
+- **The values** live in `src/lib/theme/motion.stylex.ts` `defineVars` with the same `--` keys as the rest of the theme ([Tokens are the theme](./0172-tokens-are-the-theme.md)). This block and `.kombai/canvas/motion/motion-sheet.html` carry the identical strings; the sheet is regenerated after a change rather than edited by hand.
 
   ```css
   --ease-arrive: linear(0, 0.264 6.25%, 0.38 9.375%, 0.482 12.5%, 0.571 15.625%, 0.647 18.75%, 0.765 25%, 0.829 29.688%, 0.876 34.375%, 0.937 43.75%, 0.98 57.813%, 0.998 78.906%, 1);

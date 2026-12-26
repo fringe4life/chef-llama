@@ -1,3 +1,6 @@
 .kombai/tmp/
 node_modules/
-
+.svelte-kit/
+build/
+.wrangler/
+.cloudflare/
