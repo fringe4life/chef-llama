@@ -41,7 +41,7 @@ scripts/lib/nz-pantry-shared.mjs  # shared constants + diet derivation
 data/ingredients/               # NZ pantry seed (JSON + sources + review)
 alchemy.run.ts                  # IaC
 .cursor/hooks.json  .cursor/hooks/   # agent hooks (see cursor-hooks.md)
-.husky/pre-commit  .husky/pre-push  # Git hooks (see lint.md)
+.husky/pre-commit  .husky/prepare-commit-msg  .husky/commit-msg  # Git hooks
 .agents/skills/  skills-lock.json   # agent skills (see skills.md)
 .github/workflows/  .github/workflows/actions.lock  .github/dependabot.yml
 ```

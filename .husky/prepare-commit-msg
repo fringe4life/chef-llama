@@ -1,0 +1,1 @@
+bun scripts/commit-identity.mjs prepare-commit-msg "$1" "$2" "$3"

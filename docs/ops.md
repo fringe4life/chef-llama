@@ -9,7 +9,7 @@
 - v1 public list is Recent: [ADR 0101](./adr/0101-v1-public-list-is-recent.md) (`2026-11-25`)
 - Request billing with Workers Cache on: [ADR 0102](./adr/0102-request-billing-with-workers-cache-on.md) (`2026-11-17`)
 - Production exceptions: [ADR 0103](./adr/0103-production-exceptions.md) (`2026-11-16`)
-- Three scheduled Cursor Automations: [ADR 0104](./adr/0104-three-scheduled-cursor-automations.md) (`2026-11-16`)
+- Three scheduled Cursor Automations: [ADR 0104](./adr/0104-three-scheduled-cursor-automations.md) (`2026-11-16`, `2026-12-26`)
 - Secrets manager: Infisical: [ADR 0105](./adr/0105-secrets-manager-infisical.md) (`2026-11-16`)
 - Domain: `chefllama.nz`: [ADR 0106](./adr/0106-domain-chefllamanz.md) (`2026-11-16`)
 - Synthetic check schedule (v1.1): GitHub Actions: [ADR 0107](./adr/0107-synthetic-check-schedule-v11-github-actions.md) (`2026-11-16`)
