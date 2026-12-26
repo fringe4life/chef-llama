@@ -28,7 +28,9 @@ The official SvelteKit guide ([StyleX + SvelteKit](https://stylexjs.com/docs/lea
 ```ts
 export function stylexDevRuntime() {
   $effect(() => {
-    void import('virtual:stylex:runtime');
+    import('virtual:stylex:runtime').catch((error: unknown) => {
+      console.error(error);
+    });
   });
 }
 ```
