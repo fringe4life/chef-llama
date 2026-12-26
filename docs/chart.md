@@ -1,6 +1,6 @@
 # Usage chart: sideways CSS bars on `/account`
 
-> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. **Decided** is settled; **Open** is not. Tokens, colour and the browser floor are in [theme.md](./theme.md); the `/account` page itself is in [auth.md](./auth.md#open).
+> Topic file (docs-restructure spike, 16 Nov 2026 NZDT). This file is the only place these decisions live. Settled decisions live here; open items live in GitHub issues (`doc:chart`). Tokens, colour and the browser floor are in [theme.md](./theme.md); `/account` scope is tracked under `doc:auth`.
 
 ## Decided
 
@@ -99,9 +99,3 @@ Tooltip · popover · CSS anchor positioning · the always-visible data table ·
 - StyleX, static classes only; per-mark numbers arrive as custom properties on the element (`--g`, `--t`, `--pg`, `--pt`, `--max`). A count must never share a property name with a colour token — that bug silently painted nothing once already.
 - `font-variant-numeric: tabular-nums` on every figure. `font-weight: 600` is a no-op in the current mono stack (400/500/600 render identically; only 700 differs), so do not rely on weight for emphasis.
 - The bar's `block-size` is cosmetic (fixed 11 px / 9 px); **length** encodes the value.
-
-## Open
-- The rail threshold is 560 px for a 4-bucket month. The week probably needs to switch later — the same rail takes the same 104 px and leaves seven buckets far less bar. One number to decide, not a structural question.
-- A 3 px zero tick and a 3 px segment clamp are the same width for different reasons; confirm they do not read as the same thing at 9 px bar height.
-- Whether the year silhouette deserves a separate range-level summary.
-- The chart ships with `/account`, whose scope is still open (see [auth.md](./auth.md#open)). Proposed data source: the Credit DO debit rows, bucketed by period.

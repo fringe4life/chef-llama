@@ -39,7 +39,7 @@
 | Hashed assets | immutable, 1 year |
 | `/recipes/[slug=slug]` canonical 200 (published) | browser 300, edge 2592000 (30 days), no `swr`, tag `recipe-{ulid}` |
 | `/recipes/...` 301 (wrong or missing title) and unknown-suffix 404 | `private, no-store`, never `publicCache` (otherwise the heuristic caches every typo path for 1200 s / 180 s) |
-| Deleted or unpublished / private recipe | 410 or owner-only / 404, no-store (see [product.md](./product.md#open)) |
+| Deleted or unpublished / private recipe | 410 or owner-only / 404, no-store (tracked under `doc:product` / `doc:caching`) |
 | `/recent` | **short cache:** browser 60, edge 300, swr 3600, tag `recent` (date-sorted D1 query; no cron snapshot) |
 | `/` (Try me) | browser 60, edge 3600, swr 86400, tag `try-me` (static committed list; long edge OK) |
 | `/sitemap-index.xml` | browser 60, edge 3600, swr 86400, tag `recent` (or static if only build-time sitemaps — see [seo.md](./seo.md#sitemaps)) |
@@ -50,7 +50,7 @@
 - `(static)`: `/about` `/pricing` `/how-to` `/terms` `/privacy`. Prerendered, `csr = false`, 0 `<script>`, 0 `modulepreload`. The only script is the blocking theme script in `app.html` (see [theme.md](./theme.md#light-and-dark)).
 - `(site)`: `/` `/recent` `/recipes/[slug=slug]`. Edge SSR, `csr = false`, Workers Cache. **No `/popular` in v1.**
 - **`/` and Try me:** static committed list. Keeping `/` in `(site)` with Workers Cache still works; **prerendering `/` again is natural** — Open if Coinnich wants prerender vs edge SSR.
-- **Recent** must stay edge SSR (D1 date query). Short TTL keeps new publishes visible without a purge cron; optional purge of tag `recent` on publish is Open.
+- **Recent** must stay edge SSR (D1 date query). Short TTL keeps new publishes visible without a purge cron (optional purge of tag `recent` on publish is tracked under `doc:caching`).
 - Public layouts never import auth, and `getSession` never runs on public routes. The shared `Nav.svelte` has a plain Sign in link.
 - Do not add ogygia or `OGYGIA_SECRET`. Measured: the ogygia runtime is about 22 KB brotli, against about 0.5–0.8 KB HTML + about 0.6 KB CSS for a 0-JS page.
 - Public bodies are byte-identical with and without a session cookie. Published recipe HTML never includes Diet / avoid-list / profile fields ([product.md](./product.md#publish-and-privacy)).
@@ -108,14 +108,3 @@
 - 301/404/410 are never cached (typo-path heuristic).
 - Rate-limit 429s: `Cache-Control: private, no-store`, never `publicCache` (see [security.md](./security.md#rate-limiting)).
 - Account deletion purges the `recipe-{ulid}` tags and `recent` as needed. There is no v1 Popular ingredient-set source data to scrub.
-
-## Open
-
-### Other open items
-- Purge tag `recent` on every publish / unpublish / report-hide vs rely on short TTL only.
-- Prerender `/` again vs keep edge SSR for Try me.
-- Exact `/about` `/pricing` `/how-to` paths.
-- **Purge route checks on the first preview:** that the WAF rule blocks `/__internal/*` publicly while binding calls still arrive, and that a binding-triggered purge clears a page cached by a public request.
-- Post-deploy assert of `CF-Cache-Status: HIT`; a Fallow zone for public routes. Later, not v1.
-- Storage (v2 option): a nightly near-duplicate merge with 301 + tag purge. See [v2.md](./v2.md) and [product.md](./product.md#quality-publish-gates).
-- Ads on cached public pages: [ads.md](./ads.md) (recommendation: none yet).

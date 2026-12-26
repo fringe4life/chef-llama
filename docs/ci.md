@@ -95,8 +95,4 @@ once they exist; they are not merge blockers yet.
 ### Repo
 - Public until coding starts, then private. Private stops anonymous clones of the source; it does not hide deployed JS or a copied prompt, and it is not a secrets strategy (secrets are in Infisical either way).
 - When flipping to private: Actions minutes become billed after the included amount; existing public forks stay public and detach; Dependabot version jobs still run without using minutes; stars and watchers are wiped.
-- GitHub is for tasks only: decisions live in these topic files, and a task links to the section it implements.
-
-## Open
-
-Tracked as GitHub issues labeled `doc:ci`: [#120](https://github.com/fringe4life/chef-llama/issues/120) (Sengi timing) and [#121](https://github.com/fringe4life/chef-llama/issues/121) (range-specifier check).
+- Settled decisions live in these topic files; open items and unresolved decisions live in GitHub issues labeled `doc:<topic>` (all matching labels when cross-cutting), and tasks link to the section they implement.

@@ -173,7 +173,7 @@ The three arrangements that were drawn, and the handle study, are one board: `on
 - **Handle: 22 × 56 brass, radius 3, gradient only** — no image, no icon file. A five-stop `linear-gradient(90deg)` mirrored about the centre line (cream at both edges, deep brass at the waist), a 1px cream `inset` cap on the top face and a 1px shadow cap on the bottom, a 2px cast at 14%, and a 1px ring at 8% so the edge holds against the fill. It is the tallest of the shapes explored because a finger has to land on it: 56px inside the 68px band, where a 14px strip and a 32px bead did not.
 - **States are CSS, never classes.** `:hover` lifts the handle 1px; `:active` sinks it 1px and grows it 4% taller while `:has(.rng:active)` puts a 3px `--primary` halo at 22% on the rail; `:focus-visible` draws `0 0 0 2px var(--ring)` with a 2px `--background` offset on both rail and handle. Press takes `--ease-squish`.
 - **The fill pours, it does not snap.** The filled portion is one absolutely positioned element masked at `--p`, a registered `<percentage>` (`@property`), which is what makes a gradient mask transitionable. `--p` runs 0 → value on first paint behind a still handle (`@starting-style`, `--duration-base`), and 40ms `linear` while dragging so the tip trails the handle. The pour is a one-shot fill reaching its value, so it takes **`--ease-arrive`**; a tap that moves the handle to a new station is a value travelling between two positions, so that takes **`--ease-glide`**. The 40ms is a **lag constant, not a duration token** — the ladder's smallest step stays `--duration-tick` 100ms. All of it collapses under `prefers-reduced-motion: reduce`.
-- **A track has no empty state.** Its left end is an amount, not an absence, so a value the user has not set cannot be represented by the control; that is why [product.md § Open](./product.md#open) still holds the question of what "no kcal target" means.
+- **A track has no empty state.** Its left end is an amount, not an absence, so a value the user has not set cannot be represented by the control; what "no kcal target" means is tracked in GitHub issues (`doc:product`, `doc:design`).
 
 ---
 
@@ -234,8 +234,3 @@ The mock is the canvases in `.kombai/canvas/`, one per surface: `index`, `landin
 - Do not introduce Radix/shadcn JS. Compatible **tokens only**.
 
 ---
-
-## Open
-
-- **Whether the pocket carries a graphite underdrawing of the tick.** The chip was meant to hold a faint copy of the same path at about 18% ink, so a rest state reads as "a tick will be drawn here" rather than a plain box, with the ink tick tracing over it on check. Neither the chip nor the tile has that rule in its current CSS — the clear-on-check behaviour arrived without it. One decision covers both sizes, and the two must not diverge.
-- **What opens the chip menu.** The ingredient chip's menu — *edit spelling, remove* ([§ Native browser components](#native-browser-components)) — has no trigger in the drawing: the body toggles `cooked`, the × removes, and `pantry.canvas#var_3dae9c660aaf` adds neither a `⋯` nor a hold. Two candidates, and neither is free: a 20 px `⋯` in the chip's trailing corner, which costs width on a 32 px chip and sits beside the ×; or press-and-hold on the label, which is invisible and competes with the toggle that already owns the body. Until one is chosen, no chip can reach its menu.

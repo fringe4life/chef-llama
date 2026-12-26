@@ -72,7 +72,3 @@ So the shell guard denies prod/production deploy, destroy and dev, and denies `n
 | Cursor hooks | during an agent session | edited/changed files + Fallow new-only | yes (non-Cursor tools, hook failure fails open unless `failClosed`) |
 | husky + lint-staged | `git commit` / `git push` | staged ESLint, plus (while small) `bun dedupe --check`, `bun run test`, `svelte-check --tsgo` on pre-commit; `bun audit --audit-level=high` on pre-push (same command as CI) | yes (`--no-verify`, which the shell guard denies for agents) |
 | CI | every PR | whole project | no: required checks |
-
-## Open
-- `stop` timing: is `fallow audit` fast enough on every stop once the codebase grows, or should `check.sh` run it only when `.ts`/`.svelte` files changed?
-- Confirm the `Write` tool's `tool_input` path field when wiring `eslint-report.sh`.

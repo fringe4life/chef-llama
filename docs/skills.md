@@ -39,7 +39,3 @@ Sources (read 16 Nov 2026 NZDT): the [mattpocock/skills README](https://github.c
 
 - **Not installed:** the issue-process skills (`to-spec`, `to-tickets`, `triage`, `wayfinder`, `implement`, `implement-spec`), because tasks and decisions are handled by the topic-file model; `misc/setup-pre-commit` (it sets up Prettier, and this repo's pre-commit is ESLint via lint-staged, see [lint.md](./lint.md#pre-commit-husky--lint-staged)); `misc/git-guardrails-claude-code` (Claude Code only; the Cursor shell guard covers it, see [cursor-hooks.md](./cursor-hooks.md)).
 - **No "deslop" skill.** Its job (cleaning up AI-style code) is done by **ESLint**: `eslint-plugin-slop` plus the `chef/*` rules and the rest of the config, enforced in the editor, the Cursor hooks, pre-commit and CI (see [lint.md](./lint.md#eslint-plugin-slop-kept)). It is also no longer in the upstream repo.
-
-## Open
-- Whether to add `diagnosing-bugs` and `prototype` now or when first needed.
-- Whether `/setup-matt-pocock-skills` can be told "no decision records" cleanly, or whether its output (`docs/agents/*`) needs a hand edit after it runs.
