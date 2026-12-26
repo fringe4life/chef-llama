@@ -2,6 +2,17 @@
   "name": "chef-llama",
   "private": true,
   "type": "module",
+  "browserslist": [
+    "chrome >= 133",
+    "edge >= 133",
+    "and_chr >= 133",
+    "and_ff >= 154",
+    "samsung >= 29",
+    "opera >= 118",
+    "ios_saf >= 18.3",
+    "safari >= 18.3",
+    "firefox >= 154"
+  ],
   "scripts": {
     "prepare": "husky",
     "test": "vitest run --exclude 'spikes/**'",
