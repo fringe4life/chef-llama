@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { pickNext, type Entry } from "./pick-next";
 
 // All fixture entries are queued within a day of NOW, so none is aged unless a test says so.

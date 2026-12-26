@@ -1,4 +1,4 @@
-import { describe, expect, test } from "bun:test";
+import { describe, expect, test } from "vitest";
 import { agentDoor, callerFiles, compute, doorOf, labelDiff, outsideScope, raiseTier, scopeGlobs, sizeOf, type Run } from "./blast-radius";
 import { DEFAULTS } from "./risk-tier";
 

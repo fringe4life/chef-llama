@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { decideSlot, parseLinked } from "./slot";
 
 test("no linked Ready PR: open Ready", () => {

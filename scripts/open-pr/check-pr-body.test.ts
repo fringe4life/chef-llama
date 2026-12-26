@@ -1,5 +1,10 @@
-import { expect, test } from "bun:test";
+import { spawn } from "node:child_process";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { expect, test } from "vitest";
 import { checkBody, splitSections } from "./check-pr-body";
+
+const dir = dirname(fileURLToPath(import.meta.url));
 
 const good = [
   "## Context",
@@ -72,8 +77,16 @@ test("HTML comments and fenced headings do not count as sections", () => {
 
 test("CLI exits 1 with errors and 0 when clean", async () => {
   const run = async (body: string) => {
-    const p = Bun.spawn(["bun", import.meta.dir + "/check-pr-body.ts", "-"], { stdin: new Blob([body]), stdout: "pipe" });
-    return { code: await p.exited, out: await new Response(p.stdout).text() };
+    const p = spawn("bun", [dir + "/check-pr-body.ts", "-"], { stdio: ["pipe", "pipe", "pipe"] });
+    p.stdin.write(body);
+    p.stdin.end();
+    const chunks: Buffer[] = [];
+    p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    const code = await new Promise<number>((resolve, reject) => {
+      p.on("error", reject);
+      p.on("close", (c) => resolve(c ?? 1));
+    });
+    return { code, out: Buffer.concat(chunks).toString() };
   };
   const bad = await run("## Summary\nx");
   expect(bad.code).toBe(1);

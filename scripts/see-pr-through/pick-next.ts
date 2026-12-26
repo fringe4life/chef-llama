@@ -11,6 +11,7 @@
 // Usage: bun scripts/see-pr-through/pick-next.ts <entries.json|-> [--json] [--now <iso>] [--age-days <n>]
 // Age is measured from queuedAt to now. Default age limit: 1 day.
 // Entry: { pr, state: "waiting"|"ready"|"merged"|"closed", draft, blocked?, baseIsDefault?, blockedByOpen?, priority?, blast?, linesChanged?, queuedAt }
+import { flag } from "../open-pr/flag";
 
 export type Priority = "low" | "normal" | "high" | "urgent";
 export type Entry = {
@@ -28,45 +29,50 @@ export type Entry = {
 
 const PRIORITY: Record<Priority, number> = { urgent: 0, high: 1, normal: 2, low: 3 };
 const SIZE = { small: 0, medium: 1, high: 2 } as const;
-export const AGE_LIMIT_DAYS = 1;
+const AGE_LIMIT_DAYS = 1;
 const DAY_MS = 86_400_000;
 
-export function aged(e: Entry, now: number, ageDays = AGE_LIMIT_DAYS): boolean {
-  return now - Date.parse(e.queuedAt) > ageDays * DAY_MS;
+function ineligibility(e: Entry): string | undefined {
+  if (e.state !== "waiting") return "state " + e.state;
+  if (!e.draft) return "not a Draft";
+  if (e.blocked) return "blocked (needs-ruling or needs-clarity)";
+  if (e.baseIsDefault === false) return "base is not the default branch";
+  if (e.blockedByOpen) return "work item blockedBy unfinished work";
+  return undefined;
 }
 
-export function eligible(e: Entry): boolean {
-  return e.state === "waiting" && e.draft && !e.blocked && e.baseIsDefault !== false && !e.blockedByOpen;
+function sortKey(e: Entry, now: number, ageDays: number): number[] {
+  const queued = Date.parse(e.queuedAt);
+  const aged = now - queued > ageDays * DAY_MS ? 1 : 0;
+  return [
+    PRIORITY[e.priority ?? "normal"],
+    1 - aged,
+    aged ? queued : 0,
+    SIZE[e.blast ?? "high"],
+    e.linesChanged ?? Number.POSITIVE_INFINITY,
+    queued,
+    e.pr,
+  ];
 }
 
-export function compare(a: Entry, b: Entry, now = Date.now(), ageDays = AGE_LIMIT_DAYS): number {
-  const aa = aged(a, now, ageDays);
-  const ba = aged(b, now, ageDays);
-  return (
-    PRIORITY[a.priority ?? "normal"] - PRIORITY[b.priority ?? "normal"] ||
-    Number(ba) - Number(aa) ||
-    (aa && ba ? Date.parse(a.queuedAt) - Date.parse(b.queuedAt) : 0) ||
-    SIZE[a.blast ?? "high"] - SIZE[b.blast ?? "high"] ||
-    (a.linesChanged ?? Infinity) - (b.linesChanged ?? Infinity) ||
-    Date.parse(a.queuedAt) - Date.parse(b.queuedAt) ||
-    a.pr - b.pr
-  );
+function compareKeys(a: number[], b: number[]): number {
+  for (let i = 0; i < a.length; i++) {
+    const d = a[i] - b[i];
+    if (d) return d;
+  }
+  return 0;
 }
 
 export function pickNext(entries: Entry[], now = Date.now(), ageDays = AGE_LIMIT_DAYS): { pick: Entry | null; order: number[]; skipped: { pr: number; reason: string }[] } {
   const skipped: { pr: number; reason: string }[] = [];
+  const waiting: Entry[] = [];
   for (const e of entries) {
-    if (eligible(e)) continue;
-    const reason =
-      e.state !== "waiting" ? "state " + e.state
-      : !e.draft ? "not a Draft"
-      : e.blocked ? "blocked (needs-ruling or needs-clarity)"
-      : e.baseIsDefault === false ? "base is not the default branch"
-      : "work item blockedBy unfinished work";
-    if (e.state === "waiting") skipped.push({ pr: e.pr, reason });
+    const why = ineligibility(e);
+    if (!why) waiting.push(e);
+    else if (e.state === "waiting") skipped.push({ pr: e.pr, reason: why });
   }
-  const order = entries.filter(eligible).sort((a, b) => compare(a, b, now, ageDays));
-  return { pick: order[0] ?? null, order: order.map((e) => e.pr), skipped };
+  waiting.sort((a, b) => compareKeys(sortKey(a, now, ageDays), sortKey(b, now, ageDays)));
+  return { pick: waiting[0] ?? null, order: waiting.map((e) => e.pr), skipped };
 }
 
 if (import.meta.main) {
@@ -74,9 +80,8 @@ if (import.meta.main) {
   const file = args.find((a) => !a.startsWith("--"));
   const text = file && file !== "-" ? await Bun.file(file).text() : await Bun.stdin.text();
   const entries = JSON.parse(text) as Entry[];
-  const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-  const nowArg = opt("--now");
-  const ageArg = opt("--age-days");
+  const nowArg = flag(args, "--now");
+  const ageArg = flag(args, "--age-days");
   const r = pickNext(entries, nowArg ? Date.parse(nowArg) : Date.now(), ageArg ? Number(ageArg) : AGE_LIMIT_DAYS);
   if (args.includes("--json")) console.log(JSON.stringify(r));
   else {

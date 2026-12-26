@@ -3,12 +3,13 @@
 // Usage: bun scripts/babysit-pr/init.ts [--repo <dir>] [--github <owner/name>]
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
+import { flag } from "../open-pr/flag";
 import { DEFAULTS } from "./risk-tier";
 
 export type Run = (cmd: string[]) => { code: number; out: string; err: string };
 
 export const CONFIG_PATH = "docs/agents/pr-tiers.json";
-export const LABELS = [
+const LABELS = [
   { name: "needs-ruling", description: "PR requires a human ruling between options", color: "D93F0B" },
   { name: "needs-clarity", description: "PR intent, scope, or linked docs are unclear", color: "FBCA04" },
   // Blast radius labels, written only by scripts/babysit-pr/blast-radius.ts.
@@ -24,7 +25,7 @@ const realRun: Run = (cmd) => {
   return { code: r.exitCode, out: r.stdout.toString(), err: r.stderr.toString() };
 };
 
-export function inferGithub(repo: string, run: Run = realRun): string | undefined {
+function inferGithub(repo: string, run: Run = realRun): string | undefined {
   const r = run(["git", "-C", repo, "remote", "get-url", "origin"]);
   if (r.code !== 0) return undefined;
   const m = r.out.trim().match(/github\.com[:/]([^/]+)\/([^/\s]+?)(?:\.git)?\/?$/);
@@ -76,8 +77,7 @@ export function initRepo(opts: { repo: string; github?: string; run?: Run }): st
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
-  for (const line of initRepo({ repo: opt("--repo") ?? ".", github: opt("--github") })) {
+  for (const line of initRepo({ repo: flag(args, "--repo") ?? ".", github: flag(args, "--github") })) {
     console.log(line);
   }
 }

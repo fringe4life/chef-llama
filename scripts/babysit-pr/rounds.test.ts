@@ -1,4 +1,4 @@
-import { expect, test } from "bun:test";
+import { expect, test } from "vitest";
 import { parseRounds, stopCheck } from "./rounds";
 
 const notes = (...t: [number, number][]) => t.map(([c, th], i) => "round " + (i + 1) + ": checks=" + c + " threads=" + th);

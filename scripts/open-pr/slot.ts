@@ -5,6 +5,7 @@
 // other bot PRs) are ignored. A linked PR that is still a Draft does not hold the slot.
 // Usage: gh pr list --state open --json number,isDraft | bun scripts/open-pr/slot.ts --linked 12,15 [--json]
 //   or:  bun scripts/open-pr/slot.ts --linked 12,15 --prs <file.json>
+import { flag } from "./flag";
 
 export type OpenPr = { number: number; isDraft: boolean };
 
@@ -21,9 +22,9 @@ export function parseLinked(s: string | undefined): number[] {
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
-  const val = (f: string) => (args.includes(f) ? args[args.indexOf(f) + 1] : undefined);
-  const linked = parseLinked(val("--linked"));
-  const text = val("--prs") ? await Bun.file(val("--prs")!).text() : await Bun.stdin.text();
+  const linked = parseLinked(flag(args, "--linked"));
+  const prs = flag(args, "--prs");
+  const text = prs ? await Bun.file(prs).text() : await Bun.stdin.text();
   const open = JSON.parse(text || "[]") as OpenPr[];
   const r = decideSlot(open, linked);
   if (args.includes("--json")) console.log(JSON.stringify(r));
