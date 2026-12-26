@@ -21,11 +21,6 @@ function importLooksLikeRune(source) {
 /**
  * @param {string} posix
  * @param {string} kind
- * @param {string | null} importerFolder
- */
-/**
- * @param {string} posix
- * @param {string} kind
  */
 function sharedUiKindIssue(posix, kind) {
 	if (!isUnderSharedUi(posix)) return null;
