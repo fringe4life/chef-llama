@@ -1,9 +1,19 @@
 # Transcript store
 
 - Status: Accepted
-- Date: 2026-11-18
+- Date: 2026-11-18, 2026-12-26
 - Topic: [docs/factory.md#decided](../factory.md#decided)
+- Issue pointers: #128
 
 ## Decision
 
-- **Transcript store:** redacted files under **`.agents/retros/` on the PR branch**. Layout: `.agents/retros/<date>-<pr-or-sha>-<agent_id>.jsonl` plus a matching `.meta.yml` (pointers, hashes, redaction status). Short pointer in the PR body only (GitHub’s practical body cap is about **65,536** characters — too small for a transcript). Do **not** merge `.agents/retros/` to `main` (keeps docs few; the reviewer reads the PR head ref). Optional Actions artifact backup (`retention-days: 30`; platform default is 90 days). Not a gist or a long-lived extra branch.
+- Trace and transcript friction analysis lives in **Langfuse**
+  (`tq-my44o4zq-0l310`), not in Git. Do **not** commit `.agents/retros/` (or
+  matching `.meta.yml` files) to any branch. That removes the pre-merge
+  cleanup step.
+- Redact **before** uploading traces or transcripts to Langfuse. Optional R2
+  archives of raw material are allowed only after the same redaction
+  ([ADR 0069](./0069-redact-first.md)).
+- Cloud Agent hook transcripts (`CURSOR_TRANSCRIPT_PATH`) are verified when
+  Langfuse is wired, not stored in the repo.
+- GitHub PR bodies stay short. They are not a transcript store.

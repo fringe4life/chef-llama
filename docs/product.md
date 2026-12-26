@@ -82,4 +82,4 @@
 
 ### Automations
 
-- Settled in [ADR 0148](./adr/0148-automations.md) (`2026-11-16`).
+- Settled in [ADR 0148](./adr/0148-automations.md) (`2026-11-16`, `2026-12-26`).

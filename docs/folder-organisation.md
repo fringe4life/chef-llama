@@ -14,4 +14,4 @@
 
 ### Shared UI folders and StyleX file roles
 
-- Settled in [ADR 0211](./adr/0211-component-folder-eslint-rules.md) (`2026-12-26`).
+- Settled in [ADR 0212](./adr/0212-component-folder-eslint-rules.md) (`2026-12-26`).

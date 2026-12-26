@@ -1,9 +1,13 @@
 # Reviewer model availability
 
 - Status: Accepted
-- Date: 2026-11-16
+- Date: 2026-11-16, 2026-12-26
 - Topic: [docs/factory.md#decided](../factory.md#decided)
+- Issue pointers: #128
 
 ## Decision
 
-- **Reviewer model availability:** official Automations docs say “You can select which model the cloud agent uses for your automation” ([Automations](https://cursor.com/docs/cloud-agent/automations)). The Grok 4.6 help page lists it as available in Automations ([help](https://cursor.com/help/models-and-usage/grok-4-6)). On Premium, **Fast is the default** speed tier and must be turned **off**. Effort **medium** must be set explicitly (named-model default is **high**). Confirm the **web** picker at cursor.com/automations when first wired; if medium is missing, pick Grok 4.6 standard at the lowest offered effort and record the gap — do not silently fall back to Composer 2.5 without OK.
+- The scheduled retro Automation that needed a web Automations picker check
+  is dropped. `retro` is human-invoked. Weekly `correct` is `pstack`, not
+  that Cursor Automation. Do not revive a scheduled architecture hunt or
+  3-day retro on Composer 2.5 or Grok 4.6 without a new decision.
