@@ -1,0 +1,19 @@
+# Stack
+
+- Status: Accepted
+- Date: 2026-11-16
+- Topic: [docs/lint.md#stack](../lint.md#stack)
+
+## Decision
+
+- **ESLint 10+** flat `eslint.config.js` + **Fallow** (project graph) + **`svelte-check --tsgo`** (type gate). Not Oxlint/Biome, not `@antfu/eslint-config`. MCP: `@eslint/mcp` + `fallow-mcp`.
+- Plugins:
+  - `eslint-plugin-svelte` (recommended)
+  - `@stylexjs/eslint-plugin`
+  - `@effect/eslint-plugin` (barrels only)
+  - `eslint-plugin-slop` (`createSlopConfig()`), **kept** (see § eslint-plugin-slop below)
+  - `eslint-plugin-compat` (`compat/compat` at `error`, `lintAllEsApis: true`) on `*.{js,ts,svelte}` via `svelte-eslint-parser`
+  - `@eslint/css` (`css/use-baseline` at `error` with `{ available: 2024 }` on `*.css`)
+  - local `chef/*`
+- No `recommendedTypeChecked` in v1 (slow and noisy with Effect).
+- Fallow `bulletproof` (see [folder-organisation.md](../folder-organisation.md)). Fallow is currently `3.43.1`; pin it exactly when coding starts (see [ci.md](../ci.md#dependencies)).

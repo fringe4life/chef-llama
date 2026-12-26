@@ -1,93 +1,53 @@
 # Data: IDs, slugs, Drizzle, D1, Durable Objects, KV, Queues, Vectorize
 
-> Settled decisions live here. Open items: GitHub issues labelled `doc:data`. Index: [DECISIONS.md](./DECISIONS.md).
+> Settled decisions live in ADRs; this file links to them. Open items: GitHub issues labelled `doc:data`. Index: [DECISIONS.md](./DECISIONS.md).
 
 ## Decided
 
 ### IDs (accepted 15 Nov 2026)
-- Every internal primary key is a **ULID, TEXT, lowercase Crockford** `[0-9a-hjkmnp-tv-z]{26}`. That includes the Better Auth `user`/`session`/`account`/`verification` tables via `advanced.database.generateId: () => newId()`. Session tokens stay Better Auth's default random string.
-- `newId()` (`src/lib/id.ts`) wraps `ulid@3` `monotonicFactory()`, always lowercased. Drizzle `text("id").primaryKey().$defaultFn(() => newId())`. It is monotonic per isolate only, and the monotonic factory is required.
-- This replaces the earlier UUIDv7 draft and Better Auth's default base62 IDs.
+
+- Settled in [ADR 0050](./adr/0050-ids-accepted-15-nov-2026.md) (`2026-11-15`).
 
 ### Recipe slugs
-- `/recipes/[slug=slug]`, slug = `{title-slug}-{8-char lowercase Crockford suffix}`. Title part: NFKD, ASCII-fold, lowercase, non-alphanumerics → single hyphen, trimmed, max 50. Fallback `recipe-{suffix}`.
-- `UNIQUE(slug)` and `UNIQUE(slug_suffix)`. On conflict, retry the suffix only, never the ULID. Minted at creation and immutable in v1.
-- Lookup by `slug_suffix`. A non-canonical param (bare suffix, wrong or missing title) → `redirect(301, '/recipes/' + slug)` in SvelteKit, not Cloudflare Redirect Rules. Unknown → 404, deleted → 410. All `no-store` (see [caching.md](./caching.md#headers-by-route)).
-- Cache tags use the ULID: `recipe-{ulid}`. Saved DO lists hold ULIDs. `save_ledger(recipe_id, saver_hash)` with `saver_hash = HMAC(secret, userId)` (Save still uses the ledger; v1 public list is **Recent**, brochure pantry seeds are **Try me** — see [product.md](./product.md#recent)).
-- Matchers: a single `src/params.ts` with `defineParams` and the Valibot brands `RecipeSlug` / `RecipeId` / `UserId` / `DietId` (see [caching.md](./caching.md#kit-32-param-matchers)). Mirrors dollar-holler `src/params.ts` + `#lib/schemas/cursor-id.ts`.
+
+- Settled in [ADR 0051](./adr/0051-recipe-slugs.md) (`2026-11-16`).
 
 ### Brands enter by a guard
-- Four Valibot brands are named: **`RecipeId`**, **`UserId`**, **`DietId`** (each validating lowercase Crockford ULID `[0-9a-hjkmnp-tv-z]{26}` with distinct Valibot brand tags so entity IDs cannot be swapped) and **`RecipeSlug`**. Their schemas live in `#lib/schemas/*`, and `src/params.ts` uses them through `defineParams` (see [caching.md](./caching.md#kit-32-param-matchers)). There is no single `Ulid` brand.
-- **A brand enters a value only through its schema.** A guard is the schema run with a matcher, `parse`, `safeParse`, or `is`. **No cast to a brand exists anywhere**: `value as RecipeId`, `as unknown as UserId`, and `<DietId>value` are erased at runtime, so they assert a check nobody ran, and the value then crosses every other module branded on the strength of it. A `toRecipeId` that returns its argument is a comment wearing a type.
-- A schema that carries a brand must be able to fail. A brand after a bare `string()` checks nothing.
-- **Mints check their own output.** `newId()` / per-entity ID mints and the recipe slug builder produce branded values by passing their output through the same schema, never by casting it. The ULID regex is lowercase-only because `newId()` lowercases.
-- Guard failures land in the decided lanes: matcher miss → 404 before load; non-canonical slug → 301; unknown → 404; deleted → 410; remote-function args → validation error. Never a 500.
-- Serialization erases a brand. A remote-function arg, `form()` field, Queue message, DO RPC argument, or JSON body is parsed again where it is received.
-- A validator may run in the browser; `src/params.ts` and client files still never import `#lib/server/*`.
-- Enforcement: the local ESLint rule `chef/no-brand-cast` (see [lint.md](./lint.md)), landing with the app scaffold.
+
+- Settled in [ADR 0052](./adr/0052-brands-enter-by-a-guard-entity-ids-recipeid-userid-dietid-pl.md) (`2026-12-13`).
 
 ### Query layer and validation
-- **Drizzle** on D1 (`Drizzle.D1`) and on SQLite DOs (`Drizzle.DurableObject`), copying dollar-holler's Worker stub pattern. **Valibot** (Standard Schema) for remote-function args, Recipe JSON, Diet fields and `drizzle-orm/valibot`.
-- **Not** Effect SQL or `effect/Schema`. Effect is used for typed errors (see [lint.md](./lint.md#effect)). Reylo is parked.
-- **Superforms is not used.** Forms go through Kit **remote functions** with Valibot schemas in `#lib/schemas/*` (see also [ai.md](./ai.md#decided)).
-- Diet cooking gear (canonical schema; product intent [product.md](./product.md#diet); prompt [ai.md](./ai.md#prompt)):
 
-  ```ts
-  method: v.picklist(['fry-pan','saucepan','oven','air-fryer','slow-cooker','pressure-cooker','grill','no-cook'])
-  devices: v.optional(v.pipe(v.array(methodEnum), v.maxLength(3)))
-  ```
-
-  Intent: primary `method` plus an optional second device; schema `devices` max length is 3.
+- Settled in [ADR 0053](./adr/0053-query-layer-and-validation.md) (`2026-11-16`).
 
 ### Databases and region
-- Two D1s: **`AUTH_DB`** (Better Auth tables only) and **`RECIPES_DB`** (recipes with publish/visibility, save ledger, Vectorize source of truth). No cross-DB foreign keys. Popular ingredient-set source rows are **v2** ([v2.md](./v2.md)).
-- Both D1s `primaryLocationHint: "oc"`. Do **not** set `placement.region` to `aws:ap-southeast-2`.
-- Binding names: `AI`, `AUTH_DB`, `RECIPES_DB`, `RECIPES_INDEX` (Vectorize), `JOBS` (Queue), `CREDITS`, `DIET`, `SAVED` (DO). KV `POPULAR` is **not required in v1** (Recent is a D1 date query; Try me is committed code). Omit until v2 Popular ingredients.
+
+- Settled in [ADR 0054](./adr/0054-databases-and-region.md) (`2026-11-16`).
 
 ### Durable Objects
-- One DO per coordination atom; no kitchen-sink per-user DO.
-- Per-user **Credit** SQLite DO, `getByName(userId)`: append-only ledger **plus materialized** `remaining`, `pack_sum`, recent debits and pack history, all updated in the same SQL write. `/account` never scans `RECIPES_DB` or SUMs the ledger. The ledger `id` is unique for the Stripe `event.id` and the generation `jobId`.
-- Per-user **Saved** DO: a ULID list pointing at public rows. No D1 saves list, no dual-write.
-- **Pool DO** for the shared daily free-cook cap (not a KV UTC counter). Day key and reset alarm at **00:00 UTC**.
-- Per-email **OTP-send DO** for the exact send cap (see [security.md](./security.md#rate-limiting)).
-- DO classes and the queue consumer live on a **Jobs Worker**. The adapter does not support DO classes in the Kit Worker locally.
+
+- Settled in [ADR 0055](./adr/0055-durable-objects.md) (`2026-11-16`).
 
 ### Diet lives in a Durable Object
-- "Diet" is the canonical term (not Kitchen, not Profile, which collides with auth, and not Pantry prefs, since Pantry is the chips).
-- Per-user **Diet** SQLite DO, `getByName(userId)`. It holds the Diet rows (name, flags, avoid list, **user-chosen staples**, default kcal, servings, **skill**, **method**, optional **devices**) and `active_diet_id`. There is **no** D1 `kitchens`/`diets` table and **no** `cooks.active_diet_id`. Diet is not on the Credit DO.
-- Generate calls `getActive()` and reads one row; it never refetches a whole profile list.
-- **v1 supports multiple Diets.** UX, onboarding, and switcher: [product.md](./product.md#diet). The site itself stays public.
-- **Skill** (three levels) and **method / devices** are v1 Diet columns; this-run toggles may override them for one Generate. Prompt effect: [ai.md](./ai.md#prompt).
-- **Avoid list wins over pantry chips.** Matching, Swap, labels, and this-run rules: [product.md](./product.md#diet). Recipe JSON: [ai.md](./ai.md#recipe-json).
-- **Staples** are stored on the Diet. Product rules and UI: [product.md](./product.md#staples). The prompt lists each ingredient once.
-- Each Recipe row records `diet_id` in `RECIPES_DB`. Public HTML: [product.md](./product.md#publish-and-privacy).
-- The Fallow module is `src/features/diet/`. (Multi-Diet was parked as v2; **superseded 21 Nov 2026** — see [product.md](./product.md#diet); the old park note remains in [v2.md](./v2.md).)
+
+- Settled in [ADR 0056](./adr/0056-diet-lives-in-a-durable-object.md) (`2026-11-16`).
 
 ### Recent (v1) vs Try me vs Popular ingredients (v2)
-- **v1 Recent:** [product.md](./product.md#recent). Cache: [caching.md](./caching.md#headers-by-route).
-- **v1 Try me:** [product.md](./product.md#try-me).
-- **v2 Popular ingredients:** [v2.md](./v2.md).
+
+- Settled in [ADR 0057](./adr/0057-recent-v1-vs-try-me-vs-popular-ingredients-v2.md) (`2026-11-25`).
 
 ### Canonical NZ pantry ingredients (seed)
-- Committed seed: `data/ingredients/nz-pantry.json` (~300–500 everyday NZ items). Sources, licences, NZFCD decision, and regenerate steps: [`data/ingredients/SOURCES.md`](../data/ingredients/SOURCES.md). Manual review queue: [`data/ingredients/MANUAL_REVIEW.md`](../data/ingredients/MANUAL_REVIEW.md).
-- **Shape (planned `RECIPES_DB` ingredients table + chip map):** stable `slug` (UNIQUE, kebab-case); ULID `id` minted on D1 load; `name`; `aliases[]`; `category`; optional `parent` (`dairy` | `wheat` — group expansion; bakery may use `wheat` parent with `intrinsic.dairy`); `intrinsic` `{ meat, fish, dairy, egg, animal_derived }`; derived `diets` `{ vegan, vegetarian }` only. No curated `allergens[]` / `allergen_uncertain` / per-item `gluten_free` | `keto` | `halal` | `paleo`. Avoid-list matching + parent expansion + label disclaimer: [`SOURCES.md`](../data/ingredients/SOURCES.md). Valibot field sketch lives there (to land under `#lib/schemas/*` with app code). Validate: `node scripts/validate-nz-pantry.mjs`. Regenerate: `node scripts/generate-nz-pantry.mjs`.
 
-- **Vectorize:** later embed `name` + `aliases` with metadata `slug` (and ULID after D1 load). Distinct from the `recipes` index.
-- Feeds the in-process chip synonym map ([ai.md](./ai.md#chips)) and Try me label → canonical ID wiring when that lands. Publish gates already require canonical ingredient IDs ([product.md](./product.md#moderation-approach)).
+- Settled in [ADR 0058](./adr/0058-canonical-nz-pantry-ingredients-seed.md) (`2026-11-27`).
 
 ### Write path (v1)
-- Session → Diet DO `getActive()` → Credit DO **`hold(n, idempotencyKey)`** (coalesced SQL, no `await` between writes, no AI inside the DO) → Workers AI granite → Valibot → moderation / quality gates → D1 `batch()` insert of the Recipe (including `diet_id`, publish/visibility) → **`settle`**. **`release`** if AI or Valibot fails, or on cancel. Then Queue `index_recipe` (bge embed + Vectorize upsert + Analytics Engine) for rows that may appear publicly. Credits are always held first, then settled or released; never a one-shot debit before AI. (Persisting a sorted canonical ingredient ID set for Popular ranking is **v2**.)
-- D1 stays the store: Generate is one INSERT. Turso/libSQL, Postgres + Hyperdrive (v2) and Basin Pipelines (v3) are parked.
-- **Publish defaults** and visibility columns: [product.md](./product.md#publish-and-privacy).
-- Account deletion **deletes** recipes and saves, removes them from Vectorize as applicable, purges tags (`recipe-{ulid}`, `recent`) and wipes the per-user DOs. Old public URLs → 410.
+
+- Settled in [ADR 0059](./adr/0059-write-path-v1.md) (`2026-11-16`).
 
 ### KV, Queues, Vectorize
-- KV `POPULAR` (ranking snapshots) is **not required for v1**. Omit until v2 Popular ingredients.
-- One queue with a typed payload: `generate_recipe` (only if inference may exceed the request budget / `rejectIfBusy`) and `index_recipe`. Synchronous Generate on the request path is fine for v1.
-- Vectorize `recipes`, 768-d cosine, `@cf/baai/bge-base-en-v1.5`. Batch upserts (never one-vector inserts). Fallback `bge-small` 384-d if cost bites.
-- R2 `ingredients` for photos is v2.
+
+- Settled in [ADR 0060](./adr/0060-kv-queues-vectorize.md) (`2026-11-16`).
 
 ### Runtime and IaC
-- Alchemy v2 `Alchemy.Stack` + `Cloudflare.Website.SvelteKit` (`cache: { enabled: true }`). Fallback: adapter-cloudflare + `wrangler.jsonc`.
-- Effect v4 runs only at server edges (see [lint.md](./lint.md#effect)); tagged errors map to 402/503/502.
-- Alchemy, like every dependency, is pinned to an **exact version** in `package.json` (no `^`, `~` or `*`), picked as the latest v2 when coding starts and kept current by the deps review (see [ci.md](./ci.md#dependencies)).
+
+- Settled in [ADR 0061](./adr/0061-runtime-and-iac.md) (`2026-11-16`).

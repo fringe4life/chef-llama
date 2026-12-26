@@ -13,8 +13,8 @@ Kody MCP, so do not invent those instructions from this file.
 Do not raise findings about:
 
 - files under `.kombai/canvas/archive/**` (archived exploratory design canvases);
-- settled choices already documented in `docs/` (`## Decided` sections and
-  [`docs/DECISIONS.md`](./docs/DECISIONS.md)). Do not restate or relitigate them
+- settled choices already documented in `docs/adr/` and
+  [`docs/DECISIONS.md`](./docs/DECISIONS.md). Do not restate or relitigate them
   unless the diff has an actual bug or a genuinely new angle (a new risk, a
   contradiction, or a missing gate);
 - documented `Open` WIP UX items in those topic files, unless the diff brings
